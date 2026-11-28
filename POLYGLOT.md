@@ -132,6 +132,7 @@ The public and private repo root poms build. J2ME-style client code builds inclu
 | [C#](https://learn.microsoft.com/en-us/dotnet/csharp/) / [repo](https://github.com/AllBinary/AllBinary-Platform-CSharp) | Managed VM | Desktop | .NET CLR. NativeAOT could make a true native build later. Runs MSWV via SWT |
 | [Erlang](https://www.erlang.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Erlang) | Managed VM | Desktop | BEAM VM, built through `escript`. Runs MSWV via SWT |
 | [Lua](https://www.lua.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Lua) | Interpreted | Desktop | Runs MSWV via SWT | 
+| [Python](https://www.python.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Python) | Interpreted | Desktop | Runs MSWV via SWT |
 
 ### Tier 3 – Public root pom build (with 5 private libraries)
 
@@ -171,7 +172,6 @@ The public repo root pom builds, with 5 private libraries it needs.
 | [Objective-C](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) / [repo](https://github.com/AllBinary/AllBinary-Platform-Objective-C) | Native | Desktop (macOS first), Mobile (iOS) |  |  |
 | [Odin](https://odin-lang.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Odin) | Native | Desktop | Data-oriented programming; maintained OpenGL, SDL2, and raylib bindings in its vendor library. | Converter, runtime, and poms in progress; checked with `odin check` (dev-2026-11). |
 | [Perl](https://www.perl.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Perl) | Interpreted | Desktop |  | Integration builds |
-| [Python](https://www.python.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Python) | Interpreted | Desktop |  | Integration builds |
 | [Racket](https://racket-lang.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Racket) | Native (Chez Scheme backend) | Desktop | Includes 2D graphics libraries. Standalone apps via `raco exe` and `raco distribute`. |  |
 | [Ruby](https://www.ruby-lang.org/en/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Ruby) | Interpreted | Desktop |  | Integration builds |
 | [Rust](https://www.rust-lang.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Rust) | Native | Desktop |  |  |
