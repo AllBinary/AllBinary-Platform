@@ -132,6 +132,7 @@ The public and private repo root poms build. J2ME-style client code builds inclu
 | [C#](https://learn.microsoft.com/en-us/dotnet/csharp/) / [repo](https://github.com/AllBinary/AllBinary-Platform-CSharp) | Managed VM | Desktop | .NET CLR. NativeAOT could make a true native build later. Runs MSWV via SWT |
 | [Erlang](https://www.erlang.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Erlang) | Managed VM | Desktop | BEAM VM, built through `escript`. Runs MSWV via SWT |
 | [Lua](https://www.lua.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Lua) | Interpreted | Desktop | Runs MSWV via SWT | 
+| [Perl](https://www.perl.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Perl) | Interpreted | Desktop |  | Runs MSWV via SWT |
 | [Python](https://www.python.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Python) | Interpreted | Desktop | Runs MSWV via SWT |
 | [Ruby](https://www.ruby-lang.org/en/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Ruby) | Interpreted | Desktop | Runs MSWV via SWT |
 
@@ -173,7 +174,6 @@ The public repo root pom builds, with 5 private libraries it needs.
 | [Object Pascal](https://www.freepascal.org/docs.html) / [repo](https://github.com/AllBinary/AllBinary-Platform-ObjectPascal) | Native | Desktop | Free Pascal |  |
 | [Objective-C](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html) / [repo](https://github.com/AllBinary/AllBinary-Platform-Objective-C) | Native | Desktop (macOS first), Mobile (iOS) |  |  |
 | [Odin](https://odin-lang.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Odin) | Native | Desktop | Data-oriented programming; maintained OpenGL, SDL2, and raylib bindings in its vendor library. | Converter, runtime, and poms in progress; checked with `odin check` (dev-2026-11). |
-| [Perl](https://www.perl.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Perl) | Interpreted | Desktop |  | Integration builds |
 | [Racket](https://racket-lang.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Racket) | Native (Chez Scheme backend) | Desktop | Includes 2D graphics libraries. Standalone apps via `raco exe` and `raco distribute`. |  |
 | [Rust](https://www.rust-lang.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Rust) | Native | Desktop |  | Integration builds |
 | [Scala](https://www.scala-lang.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Scala) | JVM | Desktop (J2SE) | Scala Native is a possible later step. | |
@@ -500,6 +500,7 @@ Grouped by language type. For planned languages.  If your language is not in the
 | [Self](https://github.com/github-linguist/linguist/blob/v9.0.0/lib/linguist/languages.yml#L6722) | Prototype-based language | Self VM | Candidate for object-model experiments in its own runtime. | |
 | [Shen](https://github.com/github-linguist/linguist/blob/v9.0.0/lib/linguist/languages.yml#L6837) | Functional language | Backend-dependent | Choose a host implementation before evaluating runtime and UI interop. | |
 | [Slash](https://github.com/github-linguist/linguist/blob/v9.0.0/lib/linguist/languages.yml#L6875) | Web application language | Web application host | Evaluate as a server-side application language, not a browser runtime. | |
+| [Unison](https://www.unison-lang.org/docs/) | Functional language (Unison bytecode runtime) | Desktop (Windows, Linux, macOS) | [UCM runs directly on Windows](https://www.unison-lang.org/docs/install-instructions/) and [compiles portable bytecode](https://www.unison-lang.org/docs/usage-topics/running-programs/). Evaluate generated game logic first. Graphics and input would need a host bridge, and the [FFI is still evolving](https://www.unison-lang.org/docs/usage-topics/general-faqs/). | Not evaluated. |
 | [Uno](https://github.com/fuse-open/uno) | Compiled C# dialect (Fuse) | Desktop, Mobile | Evaluate the Fuse toolchain as a separate UI route from C#. | |
 | [Whiley](https://github.com/github-linguist/linguist/blob/v9.0.0/lib/linguist/languages.yml#L7936) | Compiled language | Backend-dependent | Evaluate generated-code compatibility and runtime interop. | |
 | [wisp](https://github.com/github-linguist/linguist/blob/v9.0.0/lib/linguist/languages.yml#L8701) | Lisp-like language compiled to JavaScript | Web, JavaScript hosts | Evaluate the JavaScript output as a route to existing web bindings. | |
