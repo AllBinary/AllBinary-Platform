@@ -26,7 +26,7 @@ running the generator themselves. Language names link to information about the l
 | 2021 | GDevelop JSON support, a no-code path to creating apps and games with the AllBinary Platform |
 | 2025 | Kotlin |
 | 2026 | ArkTS, Web via 100% GWT with PlayN 2, Web via 1% GWT with PlayN 2 |
-| Late 2026 | C#, Erlang, Lua, Perl, Python, Ruby, Clojure, Elixir, Gleam, Go, Groovy, Zig, Haskell, Janet can run MiniSpaceWars Minimal on Windows with SWT |
+| Late 2026 | All languages in Tier 2 can run MiniSpaceWars Minimal on Windows with SWT |
 
 ### Future
 
@@ -289,9 +289,7 @@ The public repo root pom builds, with 5 private libraries it needs.
 
 Tier - 5 This is just a placeholder list of planned planned next languages
 
-Roc
-Carbon
-Emacs Lisp
+Roc, Carbon, Emacs Lisp
 
 If you want the AllBinary Platform in a language that is not listed above feel free to email me at: travisberthelot@allbinary.com
 
