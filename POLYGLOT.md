@@ -153,7 +153,7 @@ The public and private repo root poms build. J2ME-style client code builds inclu
 | [Elixir](https://elixir-lang.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Elixir) | Managed VM | Desktop | BEAM. Shares a runtime with Erlang. Runs MiniSpaceWars Minimal/Sprite on Windows via SWT. |
 | [Gleam](https://gleam.run/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Gleam) | Managed VM (BEAM), JS engine | Desktop (BEAM), Web (JavaScript) | Targets BEAM and JavaScript. The Windows SWT game runs on BEAM. Runs MiniSpaceWars Minimal on Windows via SWT. |
 | [Go](https://go.dev/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Go) | Native | Desktop | Runs MiniSpaceWars Minimal/Sprite on Windows via SWT. |
-| [Groovy](https://groovy-lang.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Groovy) | JVM | Desktop (J2SE) | Runs MiniSpaceWars Minimal on Windows via SWT. |
+| [Groovy](https://groovy-lang.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Groovy) | JVM | Desktop (J2SE) | Runs MiniSpaceWars Minimal/Sprite on Windows via SWT. |
 | [Scala](https://www.scala-lang.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Scala) | JVM | Desktop (J2SE) | Scala Native is a possible later step. Runs MiniSpaceWars Minimal on Windows via SWT. |
 | [D Lang](https://dlang.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-D) | Native (LLVM via LDC) | Desktop | Object-oriented systems language with garbage collection and C interoperability. Runs MiniSpaceWars Minimal/Sprite on Windows via SWT with LDC. |
 | [Rust](https://www.rust-lang.org/) / [repo](https://github.com/AllBinary/AllBinary-Platform-Rust) | Native | Desktop | [Upstream macOS support](https://doc.rust-lang.org/rustc/platform-support/apple-darwin.html) is Tier 1 on Apple silicon and Tier 2 with host tools on Intel. Lean 4: [Charon](https://github.com/AeneasVerif/charon) and [Aeneas](https://github.com/AeneasVerif/aeneas) translate Rust into pure Lean 4 code for proofs, and [hax](https://github.com/cryspen/hax)'s Lean backend runs that pipeline. Languages implemented in Rust that have Lean 4 formal models include [Cedar](https://github.com/cedar-policy/cedar-spec), [Noir](https://github.com/reilabs/lampe) (Lampe), and [Cairo](https://github.com/starkware-libs/formal-proofs). Runs MiniSpaceWars Minimal/Sprite on Windows via SWT. |
@@ -291,7 +291,7 @@ The public repo root pom builds, with 5 private libraries it needs.
 
 Tier - 5 This is just a placeholder list of planned planned next languages
 
-Carbon
+Carbon, Jai if I get into the Beta
 
 If you want the AllBinary Platform in a language that is not listed above feel free to email me at: travisberthelot@allbinary.com
 
