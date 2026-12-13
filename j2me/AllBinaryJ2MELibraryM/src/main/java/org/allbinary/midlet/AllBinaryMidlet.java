@@ -88,6 +88,9 @@ implements CommandListener
         if (newDisplay != NullCanvas.NULL_CANVAS)
         {
             title = newDisplay.getTitle();
+            if (title == null) {
+                title = StringUtil.getInstance().EMPTY_STRING;
+            }
             
 //            if (title != null)
 //            {
