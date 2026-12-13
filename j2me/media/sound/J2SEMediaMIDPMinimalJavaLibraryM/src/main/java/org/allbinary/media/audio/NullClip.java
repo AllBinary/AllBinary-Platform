@@ -21,7 +21,8 @@ import javax.sound.sampled.BooleanControl;
 import javax.sound.sampled.Clip;
 import javax.sound.sampled.Control;
 import javax.sound.sampled.Control.Type;
-import javax.sound.sampled.Line.Info;
+//import javax.sound.sampled.Line.Info;
+import javax.sound.sampled.DataLine.Info;
 import javax.sound.sampled.LineListener;
 import javax.sound.sampled.LineUnavailableException;
 
