@@ -55,7 +55,7 @@ public class AllBinaryGameLayer extends AllBinaryLayer
         return NullPaintable.getInstance();
     }
 
-    private final Paintable paintable = createPaintable();
+    private final Paintable paintable = AllBinaryGameLayer.createPaintable();
 
     private final BasicArrayList gameKeyEventList = new BasicArrayListD();
 
