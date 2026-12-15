@@ -14,6 +14,12 @@
 package org.allbinary.logic.system.os;
 
 //ActualPlatform
+import org.allbinary.logic.communication.log.PreLogUtil;
+import org.allbinary.logic.string.StringMaker;
+import org.allbinary.logic.string.StringUtil;
+import org.allbinary.string.CommonSeps;
+import org.allbinary.string.CommonStrings;
+
 public class SystemProperties {
 
     private static final SystemProperties instance = new SystemProperties();
@@ -26,6 +32,8 @@ public class SystemProperties {
         return SystemProperties.instance;
     }
 
+    protected final CommonStrings commonStrings = CommonStrings.getInstance();
+    
     private final String OS_NAME = "os.name";
     private final String OS_ARCH = "os.arch";
     private final String OS_VERSION = "os.version";
@@ -89,4 +97,75 @@ public class SystemProperties {
         return System.getProperty(this.USER_HOME);
     }
 
+    //ActualPlatform
+    public String getJavaHome() //throws Exception
+    {
+        try {
+            return System.getProperty("java.java.home");
+        } catch (Exception e) {
+            PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, "getJavaHome()", e);
+            return StringUtil.getInstance().NULL_STRING;
+        }
+    }
+
+    //ActualPlatform
+    public String getTempDir() 
+        ///throws Exception
+   {
+      try {
+            return System.getProperty("java.io.tmpdir");
+        } catch (Exception e) {
+            PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, "getTempDir()", e);
+            return StringUtil.getInstance().NULL_STRING;
+        }
+    }
+
+    //ActualPlatform
+    public String getLibraryPath() //throws Exception
+    {
+        try {
+            return System.getProperty("java.library.path");
+        } catch (Exception e) {
+            PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, "getLibraryPath()", e);
+            return StringUtil.getInstance().NULL_STRING;
+        }
+    }
+
+    public String getClassPath() //throws Exception
+    {
+        try {
+            return System.getProperty("java.class.path");
+        } catch (Exception e) {
+
+            PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, "getClassPath()", e);
+            return StringUtil.getInstance().NULL_STRING;
+        }
+    }
+
+    //ActualPlatform
+    public String getUserHome()// throws Exception
+    {
+        try {
+            return System.getProperty("user.home");
+        } catch (Exception e) {
+            PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, "getUserHome()", e);
+            return StringUtil.getInstance().NULL_STRING;
+        }
+    }
+
+    //ActualPlatform
+    public String getUserDir()// throws Exception
+    {
+        try {
+            return System.getProperty("user.dir");
+        } catch (Exception e) {
+            PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, "getUserDir()", e);
+            return StringUtil.getInstance().NULL_STRING;
+        }
+    }
+
+    //ActualPlatform
+    public void printUsage(final Object object) {
+        System.out.println(new StringMaker().append("Usage: java -cp ").append(this.getClassPath()).append(CommonSeps.getInstance().SPACE).append(object.getClass().getName()).toString());
+    }
 }
