@@ -19,6 +19,7 @@ import org.allbinary.logic.communication.log.PreLogUtil;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.time.TimeDelayHelper;
 import org.microemu.device.playn.PlaynImage;
+import playn.core.CoreImage;
 
 public class ImageCompleteUtil {
     //protected final LogUtil logUtil = LogUtil.getInstance();
@@ -50,7 +51,7 @@ public class ImageCompleteUtil {
     public boolean isReady(final Image image, final String name, final TimeDelayHelper timeDelayHelper)
         throws Exception {
         final PlaynImage playnImage = (PlaynImage) image;
-        final playn.core.Image playnCoreImage = (playn.core.Image) playnImage.getImage();
+        final CoreImage playnCoreImage = (CoreImage) playnImage.getImage();
         
         //if(!playnCoreImage.isReady()) PreLogUtil.put("core Image Ready: " + image.getName() + " " + playnCoreImage.width() + playnCoreImage.height(), this, ISREADY);
         if (!playnCoreImage.isReady() || playnCoreImage.width() + playnCoreImage.height() <= 0)

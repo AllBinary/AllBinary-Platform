@@ -23,6 +23,7 @@ import org.allbinary.time.TimeDelayHelper;
 import org.allbinary.util.ABHashtable;
 import org.allbinary.util.HashtableUtil;
 import org.microemu.device.playn.PlaynImage;
+import playn.core.CoreImage;
 
 /**
  *
@@ -62,7 +63,7 @@ public class ImageWaitCompleteUtil extends ImageCompleteUtil {
             throws Exception
     {
         final PlaynImage playnImage = (PlaynImage) image;
-        final playn.core.Image playnCoreImage = (playn.core.Image) playnImage.getImage();
+        final CoreImage playnCoreImage = (CoreImage) playnImage.getImage();
         
         //if(!playnCoreImage.isReady()) PreLogUtil.put("core Image Ready: " + image.getName() + " " + playnCoreImage.width() + playnCoreImage.height(), this, ISREADY);
         while(!playnCoreImage.isReady() || playnCoreImage.width() + playnCoreImage.height() <= 0)

@@ -20,7 +20,7 @@ import org.allbinary.image.ImageCache;
 import org.microemu.device.playn.PlaynImmutableImage;
 import org.microemu.device.playn.PlaynMutableImage;
 
-import playn.core.Canvas;
+import playn.core.CoreCanvas;
 import playn.core.CoreImage;
 import playn.core.ImageImpl;
 
@@ -104,7 +104,7 @@ public class ImageScaleUtil
 
             final PlaynMutableImage htmlImage = (PlaynMutableImage) image;
             final ImageImpl canvasImage = (ImageImpl) htmlImage.getImage();
-            final Canvas canvas = this.playnUtil.getCanvas(canvasImage);
+            final CoreCanvas canvas = this.playnUtil.getCanvas(canvasImage);
 
             //canvasSurface.translate(-3, 3);
             //canvasSurface.drawImage(originalPlayNImage, 0, 0, image.getWidth() + 3, image.getHeight(), 0, 0, originalImage.getWidth(), originalImage.getHeight());

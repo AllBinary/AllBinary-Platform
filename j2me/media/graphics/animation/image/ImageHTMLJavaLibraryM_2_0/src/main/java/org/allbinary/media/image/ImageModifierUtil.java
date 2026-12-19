@@ -25,7 +25,7 @@ import org.microemu.device.playn.PlaynImage;
 import org.microemu.device.ResourceCallbackStrings;
 
 import playn.core.Callback;
-import playn.core.Canvas;
+import playn.core.CoreCanvas;
 import playn.core.CoreImage;
 import playn.core.ImageImpl;
 
@@ -90,7 +90,7 @@ public class ImageModifierUtil {
                         //this.logUtil.putF("alpha: " + alpha, this, "setAlpha");
                         final CoreImage originalPlaynImage = (CoreImage) ((PlaynImage) originalImage).getImage();
 //                        if(originalPlaynImage != null) {
-                            final Canvas canvas = this.playnUtil.getCanvas(canvasImage);
+                            final CoreCanvas canvas = this.playnUtil.getCanvas(canvasImage);
                             canvas.clear();
                             canvas.setAlpha(alpha);
                             canvas.draw(originalPlaynImage, 0, 0);
@@ -117,7 +117,7 @@ public class ImageModifierUtil {
         final float alphaFloat = alphaF / 255;
         final PlaynImage htmlImage = (PlaynImage) image;
         final ImageImpl canvasImage = (ImageImpl) htmlImage.getImage();
-        final Canvas canvas = this.playnUtil.getCanvas(canvasImage);
+        final CoreCanvas canvas = this.playnUtil.getCanvas(canvasImage);
         canvas.setAlpha(alphaFloat);
     }
     

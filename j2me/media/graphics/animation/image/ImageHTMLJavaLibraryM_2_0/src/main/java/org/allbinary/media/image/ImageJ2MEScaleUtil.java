@@ -19,7 +19,7 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.microemu.device.playn.PlaynImmutableImage;
 import org.microemu.device.playn.PlaynMutableImage;
 
-import playn.core.Canvas;
+import playn.core.CoreCanvas;
 import playn.core.CoreImage;
 import playn.core.ImageImpl;
 import playn.core.PlayN;
@@ -78,7 +78,7 @@ public class ImageJ2MEScaleUtil {
         final PlaynMutableImage htmlImage = (PlaynMutableImage) scaledImage;
         final ImageImpl scaledPlayNImage = (ImageImpl) htmlImage.getImage();
 
-        final Canvas canvas = ((HtmlGraphics) PlayN.getInstance().graphics()).get((HtmlImage) scaledPlayNImage);
+        final CoreCanvas canvas = ((HtmlGraphics) PlayN.getInstance().graphics()).get((HtmlImage) scaledPlayNImage);
         //((ImageImpl) originalPlayNImage).draw(canvas.gc(), 0, 0, scaledImage.getWidth(), scaledImage.getHeight(), 0, 0, image.getWidth(), image.getHeight());
         //Canvas.drawScale calls ImageImpl.draw(gc(), ...) and is available to the JS build
         canvas.drawScale(originalPlayNImage, 0, 0, scaledImage.getWidth(), scaledImage.getHeight(), 0, 0, image.getWidth(), image.getHeight());

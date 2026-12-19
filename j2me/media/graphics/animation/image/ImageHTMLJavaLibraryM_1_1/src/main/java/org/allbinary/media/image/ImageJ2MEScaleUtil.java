@@ -20,6 +20,7 @@ import org.microemu.device.playn.PlaynImmutableImage;
 import org.microemu.device.playn.PlaynMutableImage;
 import playn.core.CanvasImage;
 import playn.core.CanvasSurface;
+import playn.core.CoreImage;
 
 /**
  *
@@ -59,16 +60,16 @@ public class ImageJ2MEScaleUtil {
             throws Exception
     {
 
-        playn.core.Image originalPlayNImage = null;
+        CoreImage originalPlayNImage = null;
         if (image.isMutable()) {
             //PreLogUtil.put("3a", this, "createImage");
             final PlaynMutableImage originalHTMLImage = (PlaynMutableImage) image;
-            originalPlayNImage = (playn.core.Image) originalHTMLImage.getImage();
+            originalPlayNImage = (CoreImage) originalHTMLImage.getImage();
             //PreLogUtil.put(CommonPhoneStrings.getInstance().FOUR, this, "createImage");
         } else {
             //PreLogUtil.put("3b", this, "createImage");
             final PlaynImmutableImage originalHTMLImage = (PlaynImmutableImage) image;
-            originalPlayNImage = (playn.core.Image) originalHTMLImage.getImage();
+            originalPlayNImage = (CoreImage) originalHTMLImage.getImage();
             //PreLogUtil.put("4b", this, "createImage");
         }
 

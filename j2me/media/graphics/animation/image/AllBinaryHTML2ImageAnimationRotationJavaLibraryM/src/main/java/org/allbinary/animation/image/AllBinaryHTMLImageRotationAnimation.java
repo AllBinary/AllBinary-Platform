@@ -24,7 +24,7 @@ import org.allbinary.media.image.ImageModifierUtil;
 import org.allbinary.media.image.ImageRotationUtil;
 
 import org.microemu.device.playn.PlaynMutableImage;
-import playn.core.Canvas;
+import playn.core.CoreCanvas;
 import playn.core.ImageImpl;
 import playn.core.PlayN;
 import playn.html.HtmlGraphics;
@@ -50,7 +50,7 @@ extends ImageBaseRotationAnimation
     private final Image originalImage;
     
     private final Image[] twoImages = new Image[2];
-    private final Canvas[] canvasSurfaceArray = new Canvas[2];
+    private final CoreCanvas[] canvasSurfaceArray = new CoreCanvas[2];
     
     private Image imageToShow;
     private int bufferedImageIndex;
@@ -85,12 +85,12 @@ extends ImageBaseRotationAnimation
         //this.logUtil.putF(this.toString(), this, this.commonStrings.CONSTRUCTOR);
     }
 
-    public Canvas getCanvasSurface(final Image image) {
+    public CoreCanvas getCanvasSurface(final Image image) {
         final PlaynMutableImage htmlImage = (PlaynMutableImage) image;
         final ImageImpl canvasImage = (ImageImpl) htmlImage.getImage();
         final PlayN playN = PlayN.getInstance();
         final HtmlGraphics htmlGraphics = (HtmlGraphics) playN.graphics();
-        final Canvas canvas = htmlGraphics.get((HtmlImage) canvasImage);
+        final CoreCanvas canvas = htmlGraphics.get((HtmlImage) canvasImage);
         canvas.translate(this.originalImage.getWidth() / 2, this.originalImage.getHeight() / 2);
         return canvas;
     }
@@ -137,7 +137,7 @@ extends ImageBaseRotationAnimation
     }
 
     private void updateImage() {
-        final Canvas canvasSurface = this.canvasSurfaceArray[this.bufferedImageIndex];
+        final CoreCanvas canvasSurface = this.canvasSurfaceArray[this.bufferedImageIndex];
         canvasSurface.save();
         this.imageRotationUtil.rotateImageCanvasSurfaceClear(this.originalImage, this.twoImages[this.bufferedImageIndex], canvasSurface, this.angleInfo.getAngle() + 90);
         this.alphaProcessor.setAlpha(this.imageModifierUtil, this.originalImage, this.twoImages[this.bufferedImageIndex], this.alphaP);

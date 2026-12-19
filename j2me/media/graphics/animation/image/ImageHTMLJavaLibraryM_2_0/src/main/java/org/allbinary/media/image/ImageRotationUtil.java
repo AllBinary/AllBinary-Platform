@@ -18,7 +18,7 @@ import javax.microedition.lcdui.Image;
 import org.microemu.device.playn.PlaynImmutableImage;
 import org.microemu.device.playn.PlaynMutableImage;
 
-import playn.core.Canvas;
+import playn.core.CoreCanvas;
 import playn.core.CoreImage;
 import playn.core.ImageImpl;
 
@@ -46,7 +46,7 @@ private final HTMLPlaynUtil playnUtil = HTMLPlaynUtil.getInstance();
         {
             final PlaynMutableImage htmlImage = (PlaynMutableImage) image;
             final ImageImpl canvasImage = (ImageImpl) htmlImage.getImage();
-            final Canvas canvas = this.playnUtil.getCanvas(canvasImage);
+            final CoreCanvas canvas = this.playnUtil.getCanvas(canvasImage);
             // HtmlCanvas translate/rotate compose onto the persistent Context2d transform;
             // without save/restore each call accumulates on top of the last, drifting the
             // draw outside this sprite's small backing canvas on some frames.
@@ -62,7 +62,7 @@ private final HTMLPlaynUtil playnUtil = HTMLPlaynUtil.getInstance();
         }
     }
     
-    public Image rotateImageCanvasSurfaceClear(final Image originalImage, final Image image, final Canvas canvasSurface, final int totalAngle) {
+    public Image rotateImageCanvasSurfaceClear(final Image originalImage, final Image image, final CoreCanvas canvasSurface, final int totalAngle) {
         if (image.isMutable())
         {
             canvasSurface.translate(-originalImage.getWidth() / 2, -originalImage.getHeight() / 2);
@@ -75,7 +75,7 @@ private final HTMLPlaynUtil playnUtil = HTMLPlaynUtil.getInstance();
         }
     }
     
-    public Image rotateImageCanvasSurface(final Image originalImage, final Image image, final Canvas canvasSurface, final int totalAngle) {
+    public Image rotateImageCanvasSurface(final Image originalImage, final Image image, final CoreCanvas canvasSurface, final int totalAngle) {
         if (image.isMutable())
         {            
             canvasSurface.rotate((float) Math.toRadians(totalAngle));
@@ -88,7 +88,7 @@ private final HTMLPlaynUtil playnUtil = HTMLPlaynUtil.getInstance();
         }
     }
 
-    public void drawImage(final Image originalImage, final Image image, final Canvas canvasSurface) {
+    public void drawImage(final Image originalImage, final Image image, final CoreCanvas canvasSurface) {
         CoreImage originalPlayNImage = null;
         if (originalImage.isMutable()) {
             //PreLogUtil.put("3a", this, "createRotatedImage");

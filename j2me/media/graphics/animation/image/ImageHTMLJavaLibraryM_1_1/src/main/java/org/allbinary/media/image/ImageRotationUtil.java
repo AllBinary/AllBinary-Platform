@@ -19,6 +19,7 @@ import org.microemu.device.playn.PlaynImmutableImage;
 import org.microemu.device.playn.PlaynMutableImage;
 import playn.core.CanvasImage;
 import playn.core.CanvasSurface;
+import playn.core.CoreImage;
 
 public class ImageRotationUtil
 {
@@ -78,16 +79,16 @@ public class ImageRotationUtil
     }
 
     public void drawImage(final Image originalImage, final Image image, final CanvasSurface canvasSurface) {
-        playn.core.Image originalPlayNImage = null;
+        CoreImage originalPlayNImage = null;
         if (originalImage.isMutable()) {
             //PreLogUtil.put("3a", this, "createRotatedImage");
             final PlaynMutableImage originalHTMLImage = (PlaynMutableImage) originalImage;
-            originalPlayNImage = (playn.core.Image) originalHTMLImage.getImage();
+            originalPlayNImage = (CoreImage) originalHTMLImage.getImage();
             //PreLogUtil.put(CommonPhoneStrings.getInstance().FOUR, this, "createRotatedImage");
         } else {
             //PreLogUtil.put("3b", this, "createRotatedImage");
             final PlaynImmutableImage originalHTMLImage = (PlaynImmutableImage) originalImage;
-            originalPlayNImage = (playn.core.Image) originalHTMLImage.getImage();
+            originalPlayNImage = (CoreImage) originalHTMLImage.getImage();
             //PreLogUtil.put("4b", this, "createRotatedImage");
         }
 
