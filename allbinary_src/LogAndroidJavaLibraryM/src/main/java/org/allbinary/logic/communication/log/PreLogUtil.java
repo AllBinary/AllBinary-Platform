@@ -15,6 +15,7 @@ package org.allbinary.logic.communication.log;
 
 import org.allbinary.logic.NullUtil;
 import org.allbinary.logic.communication.log.LogFormatUtil;
+import android.util.Log;
 
 //ActualPlatform
 public class PreLogUtil
@@ -80,7 +81,7 @@ public class PreLogUtil
             className, functionName, specialMessage, exception);
         
         //android.util.Log.i(className, LOG_SUCCESS + message);
-        android.util.Log.i(PreLogUtil.LABEL, message);
+        Log.i(PreLogUtil.LABEL, message);
         //android.util.Log.i(className, message);
         //System.out.print(LOG_SUCCESS);
         //System.out.println(message);
@@ -106,7 +107,7 @@ public class PreLogUtil
             className, functionName, specialMessage, exception);
         
         //android.util.Log.i(className, LOG_SUCCESS + message);
-        android.util.Log.i(className, message);
+        Log.i(className, message);
         //System.out.print(LOG_SUCCESS);
         //System.out.println(message);
     }

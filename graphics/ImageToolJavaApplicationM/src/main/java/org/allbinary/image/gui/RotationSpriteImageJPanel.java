@@ -37,6 +37,8 @@ import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import org.jdesktop.layout.GroupLayout;
+import org.jdesktop.layout.LayoutStyle;
 
 public class RotationSpriteImageJPanel extends JPanel
         implements ImageProcessorInputCompositeInterface {
@@ -170,14 +172,14 @@ public class RotationSpriteImageJPanel extends JPanel
       this.jPanel3 = new JPanel();
       this.jLabel2 = new JLabel();
 
-      org.jdesktop.layout.GroupLayout jPanel1Layout = new org.jdesktop.layout.GroupLayout(this.jPanel1);
+      GroupLayout jPanel1Layout = new GroupLayout(this.jPanel1);
       this.jPanel1.setLayout(jPanel1Layout);
       jPanel1Layout.setHorizontalGroup(
-         jPanel1Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+         jPanel1Layout.createParallelGroup(GroupLayout.LEADING)
          .add(0, 436, Short.MAX_VALUE)
       );
       jPanel1Layout.setVerticalGroup(
-         jPanel1Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+         jPanel1Layout.createParallelGroup(GroupLayout.LEADING)
          .add(0, 227, Short.MAX_VALUE)
       );
 
@@ -204,70 +206,70 @@ public class RotationSpriteImageJPanel extends JPanel
       //writeOverOriginalJCheckBox.setSelected(true);
       this.writeOverOriginalJCheckBox.setText("Write Over Original");
 
-      org.jdesktop.layout.GroupLayout jPanel2Layout = new org.jdesktop.layout.GroupLayout(this.jPanel2);
+      GroupLayout jPanel2Layout = new GroupLayout(this.jPanel2);
       this.jPanel2.setLayout(jPanel2Layout);
       jPanel2Layout.setHorizontalGroup(
-         jPanel2Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+         jPanel2Layout.createParallelGroup(GroupLayout.LEADING)
          .add(jPanel2Layout.createSequentialGroup()
             .add(8, 8, 8)
             .add(jLabel1)
-            .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-            .add(totalFramesJComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-            .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
+            .addPreferredGap(LayoutStyle.RELATED)
+            .add(totalFramesJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+            .addPreferredGap(LayoutStyle.RELATED)
             .add(jLabel3)
-            .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-            .add(totalAngleJComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-            .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
+            .addPreferredGap(LayoutStyle.RELATED)
+            .add(totalAngleJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+            .addPreferredGap(LayoutStyle.RELATED)
             .add(writeOverOriginalJCheckBox)
-            .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
+            .addPreferredGap(LayoutStyle.RELATED)
             .add(generateJButton)
-            .addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
       );
       jPanel2Layout.setVerticalGroup(
-         jPanel2Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-         .add(jPanel2Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)
+         jPanel2Layout.createParallelGroup(GroupLayout.LEADING)
+         .add(jPanel2Layout.createParallelGroup(GroupLayout.BASELINE)
             .add(jLabel1)
-            .add(totalFramesJComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+            .add(totalFramesJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
             .add(generateJButton)
-            .add(totalAngleJComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+            .add(totalAngleJComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
             .add(jLabel3)
             .add(writeOverOriginalJCheckBox))
       );
 
       this.jLabel2.setText("Results:");
 
-      org.jdesktop.layout.GroupLayout jPanel3Layout = new org.jdesktop.layout.GroupLayout(this.jPanel3);
+      GroupLayout jPanel3Layout = new GroupLayout(this.jPanel3);
       this.jPanel3.setLayout(jPanel3Layout);
       jPanel3Layout.setHorizontalGroup(
-         jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+         jPanel3Layout.createParallelGroup(GroupLayout.LEADING)
          .add(jPanel3Layout.createSequentialGroup()
             .add(jLabel2)
             .addContainerGap(377, Short.MAX_VALUE))
       );
       jPanel3Layout.setVerticalGroup(
-         jPanel3Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+         jPanel3Layout.createParallelGroup(GroupLayout.LEADING)
          .add(jLabel2)
       );
 
-      org.jdesktop.layout.GroupLayout layout = new org.jdesktop.layout.GroupLayout(this);
+      GroupLayout layout = new GroupLayout(this);
       this.setLayout(layout);
       layout.setHorizontalGroup(
-         layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-         .add(org.jdesktop.layout.GroupLayout.TRAILING, jPanel2, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+         layout.createParallelGroup(GroupLayout.LEADING)
+         .add(GroupLayout.TRAILING, jPanel2, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
          .add(layout.createSequentialGroup()
             .addContainerGap()
-            .add(jPanel3, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .add(jPanel3, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addContainerGap())
-         .add(jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+         .add(jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
       );
       layout.setVerticalGroup(
-         layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+         layout.createParallelGroup(GroupLayout.LEADING)
          .add(layout.createSequentialGroup()
-            .add(jPanel2, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-            .addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)
-            .add(jPanel3, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-            .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-            .add(jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .add(jPanel2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+            .addPreferredGap(LayoutStyle.UNRELATED)
+            .add(jPanel3, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+            .addPreferredGap(LayoutStyle.RELATED)
+            .add(jPanel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
       );
    }// </editor-fold>//GEN-END:initComponents
     private void generateJButtonActionPerformed(ActionEvent evt) {//GEN-FIRST:event_generateJButtonActionPerformed
