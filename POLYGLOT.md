@@ -300,7 +300,7 @@ The public repo root pom builds, with 5 private libraries it needs.
 
 Tier - 5 This is just a placeholder list of planned planned next languages
 
-Rattle, N Lang, SQL with function calls
+Rattle, Valea, Zero, Truss, N Lang, SQL with function calls
 
 If you want the AllBinary Platform in a language that is not listed above feel free to email me at: travisberthelot@allbinary.com
 
