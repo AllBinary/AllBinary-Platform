@@ -126,7 +126,12 @@ public class OpenGLCapabilities
             this.glVersionString = gl.glGetString(GL10.GL_VERSION);
             
             final int GL_SHADING_LANGUAGE_VERSION = 0x8b8c;
-            this.glShaderVersionString = gl.glGetString(GL_SHADING_LANGUAGE_VERSION);
+            // The shading language enum is invalid on fixed-function ES 1.x contexts.
+            final boolean fixedES = this.glVersionString != null
+                    && (this.glVersionString.startsWith("OpenGL ES-CM 1.") ||
+                        this.glVersionString.startsWith("OpenGL ES-CL 1.") ||
+                        this.glVersionString.startsWith("OpenGL ES 1."));
+            this.glShaderVersionString = fixedES ? null : gl.glGetString(GL_SHADING_LANGUAGE_VERSION);
             //GL_NV_gpu_program4: SM 4.0 or better.
             //GL_NV_vertex_program3: SM 3.0 or better.
             //GL_ARB_fragment_program: SM 2.0 or better.            
@@ -220,6 +225,14 @@ public class OpenGLCapabilities
             } else if (this.glVersionString.indexOf(" 1.1") >= 0)
             {
                 this.glVersion = this.VERSION_1_1;
+            } else if (this.glVersionString.startsWith("OpenGL ES 2.0")) {
+                this.glVersion = this.VERSION_2_0;
+            } else if (this.glVersionString.startsWith("OpenGL ES 3.0")) {
+                this.glVersion = this.VERSION_3_0;
+            } else if (this.glVersionString.startsWith("OpenGL ES 3.1")) {
+                this.glVersion = this.VERSION_3_1;
+            } else if (this.glVersionString.startsWith("OpenGL ES 3.2")) {
+                this.glVersion = this.VERSION_3_2;
             } else
             {
                 this.glVersion = this.VERSION_UNK;
