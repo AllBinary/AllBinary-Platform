@@ -17,13 +17,8 @@ public class BaseAdaptiveQuality {
     private final String NEXT_LAUNCH = " nextLaunch=";
     private final String MEASURE_METHOD = "measure";
 
-    public interface Scene {
-        int scene();
-        int targetMs();
-    }
-
     private final FrameQuality sampler = new FrameQuality();
-    private final Scene source;
+    private final BaseRenderQualitySource source;
     private final String tag;
     private int saved;
     private int qualityLevel;
@@ -31,7 +26,7 @@ public class BaseAdaptiveQuality {
     private int lastScene;
     private boolean pendingLegacy;
 
-    protected BaseAdaptiveQuality(final Scene source, final String tag) {
+    protected BaseAdaptiveQuality(final BaseRenderQualitySource source, final String tag) {
         this.source = source;
         this.tag = tag;
     }
