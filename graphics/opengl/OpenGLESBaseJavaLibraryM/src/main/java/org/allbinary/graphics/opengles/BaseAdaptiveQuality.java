@@ -10,7 +10,6 @@ public class BaseAdaptiveQuality {
     private final String MEASURED = " measured=";
     private final String SCENE = " scene=";
     private final String DEMO = "demo";
-    private final String RACE = "race";
     private final String AVERAGE_MS = " averageMs=";
     private final String TARGET_MS = " targetMs=";
     private final String LATE_PERCENT = " latePercent=";
@@ -28,7 +27,7 @@ public class BaseAdaptiveQuality {
     private final String tag;
     private int saved;
     private int qualityLevel;
-    private boolean settled;
+    private boolean reportedStable;
     private int lastScene;
     private boolean pendingLegacy;
 
@@ -58,9 +57,22 @@ public class BaseAdaptiveQuality {
         this.qualityLevel = Math.min(maximum, this.qualityLevel);
         this.sampler.reset();
         this.lastScene = FrameQuality.NONE;
-        this.settled = false;
+        this.reportedStable = false;
         LogUtil.getInstance().putF(new StringMaker().append(this.tag).append(this.QUALITY).append(FrameQuality.name(this.qualityLevel))
                 .append(this.CACHED).appendboolean(this.saved == this.qualityLevel).toString(), this, this.START_METHOD);
+    }
+
+    // Gate the platform clock and discard partial windows when the demo ends.
+    protected final boolean samplingDemo() {
+        if (this.source.scene() == FrameQuality.DEMO) {
+            return true;
+        }
+        if (this.lastScene != FrameQuality.NONE) {
+            this.lastScene = FrameQuality.NONE;
+            this.sampler.reset();
+            this.reportedStable = false;
+        }
+        return false;
     }
 
     protected final boolean measure(final long now, final boolean drewScene, final boolean canRestartDemo) {
@@ -70,10 +82,10 @@ public class BaseAdaptiveQuality {
         final int scene = drewScene ? this.source.scene() : FrameQuality.NONE;
         if (scene != this.lastScene) {
             this.lastScene = scene;
-            this.settled = false;
+            this.reportedStable = false;
             this.sampler.reset();
         }
-        if (this.settled || scene == FrameQuality.NONE) {
+        if (scene != FrameQuality.DEMO) {
             return false;
         }
         final int target = this.source.targetMs();
@@ -82,18 +94,20 @@ public class BaseAdaptiveQuality {
             return false;
         }
         final boolean stable = result == this.qualityLevel;
-        this.pendingLegacy = result == FrameQuality.LEGACY && (!canRestartDemo || scene == FrameQuality.GAME_START);
+        // Continue sampling throughout the demo, but suppress repeated stable log lines and writes.
+        if (stable && this.reportedStable) {
+            return false;
+        }
+        this.reportedStable = stable;
+        this.pendingLegacy = result == FrameQuality.LEGACY && !canRestartDemo;
         LogUtil.getInstance().putF(new StringMaker().append(this.tag).append(this.MEASURED).append(FrameQuality.name(this.qualityLevel))
-                .append(this.SCENE).append(scene == FrameQuality.DEMO ? this.DEMO : this.RACE)
+                .append(this.SCENE).append(this.DEMO)
                 .append(this.AVERAGE_MS).appendint(this.sampler.averageMs()).append(this.TARGET_MS).appendint(target)
                 .append(this.LATE_PERCENT).appendint(this.sampler.latePercent()).append(this.QUALITY).append(FrameQuality.name(result))
                 .append(this.STABLE).appendboolean(stable).append(this.NEXT_LAUNCH).appendboolean(this.pendingLegacy).toString(), this, this.MEASURE_METHOD);
-        if (stable || result == FrameQuality.LEGACY) {
-            this.settled = true;
-            if (result != this.saved) {
-                this.save(result);
-                this.saved = result;
-            }
+        if (result != this.saved) {
+            this.save(result);
+            this.saved = result;
         }
         if (stable || this.pendingLegacy) {
             return false;

@@ -12,6 +12,9 @@ public final class FrameQuality {
     public static final int GAME_START = 2;
     private static final String[] NAMES = {"Legacy", "Low", "Medium", "High", "Ultra"};
     private static final int WINDOW_MS = 3000;
+    // A 30 fps frame spans 33 or 34 whole milliseconds on a millisecond clock.
+    private static final int CLOCK_TOLERANCE_MS = 1;
+    private static final int LATE_LIMIT_PERCENT = 20;
     private int scene;
     private long previous;
     private long readyAt;
@@ -37,7 +40,7 @@ public final class FrameQuality {
     int sample(final long now, final int currentScene, final int targetMs, final int level) {
         final long delta = now - this.previous;
         this.previous = now;
-        if (currentScene == FrameQuality.NONE || currentScene != this.scene || delta <= 0 || delta > 500) {
+        if (currentScene != FrameQuality.DEMO || currentScene != this.scene || delta <= 0 || delta > 500) {
             this.scene = currentScene;
             this.readyAt = now + FrameQuality.WINDOW_MS;
             this.elapsed = 0;
@@ -51,7 +54,7 @@ public final class FrameQuality {
         }
         this.elapsed += delta;
         this.count++;
-        if (delta > targetMs + targetMs / 5) {
+        if (delta > targetMs + FrameQuality.CLOCK_TOLERANCE_MS) {
             this.late++;
         }
         if (this.elapsed < FrameQuality.WINDOW_MS) {
@@ -59,7 +62,10 @@ public final class FrameQuality {
         }
         this.averageMs = (int) ((this.elapsed + this.count / 2) / this.count);
         this.latePercent = this.late * 100 / this.count;
-        final boolean slow = this.elapsed * 10 > 11L * targetMs * this.count && this.late * 4 >= this.count;
+        // Frequent misses matter even if short frames keep the mean below the target.
+        // A single long hitch must not permanently lower the saved quality.
+        final boolean slow = this.latePercent >= FrameQuality.LATE_LIMIT_PERCENT
+                || (this.latePercent >= 10 && this.averageMs > targetMs + FrameQuality.CLOCK_TOLERANCE_MS);
         this.elapsed = 0;
         this.count = 0;
         this.late = 0;
@@ -68,8 +74,8 @@ public final class FrameQuality {
             return level;
         }
         this.slowWindows++;
-        // A real race has sporadic stalls, so require a second slow window there.
-        if (currentScene == FrameQuality.GAME_START && this.slowWindows < 2) {
+        // Confirm marginal misses over two windows. A severely slow demo can step down sooner.
+        if (this.slowWindows < 2 && this.averageMs < targetMs * 3 / 2) {
             return -1;
         }
         this.slowWindows = 0;
