@@ -32,6 +32,25 @@ import org.allbinary.graphics.form.item.ABCustomItem;
 public class CommandCurrentSelectionForm extends ScrollCurrentSelectionForm
     implements UpdateMyFontInterface
 {
+    private static final int BUTTON_GAP = 3;
+
+    // Command menus reserve a left inset, but their right edge is the full display width.
+    private int centeredLeft(final int width) {
+        return (this.rectangle.getMaxX() - width) / 2;
+    }
+
+    @Override
+    int getXVerticalForm(final int index, final ABCustomItem item, final int dx, final int dy) {
+        final int buttonWidth = item.getMinimumWidth() + this.border - CommandCurrentSelectionForm.BUTTON_GAP;
+        // Painting adds dx and the background animation subtracts its border offset.
+        return this.centeredLeft(buttonWidth) - dx + this.halfBorder + CommandCurrentSelectionForm.BUTTON_GAP;
+    }
+
+    @Override
+    public int getSelectedIndexForPointVerticalDx(final int index, final ABCustomItem item, final int dx, final int dy) {
+        return this.centeredLeft(item.getMinimumWidth() + this.border);
+    }
+
     protected final Animation[] selectedAnimationArray = new Animation[16];
     protected final Animation[] unSelectedAnimationArray = new Animation[16];
 
@@ -87,7 +106,7 @@ public class CommandCurrentSelectionForm extends ScrollCurrentSelectionForm
         int height = item.getMinimumHeight();
 
         //TWB - Adjust gap between menu items rectangles
-        int adjustedBorder = 3;
+        int adjustedBorder = CommandCurrentSelectionForm.BUTTON_GAP;
             
         final int offset = -(this.halfBorder + adjustedBorder);
 
@@ -141,7 +160,7 @@ public class CommandCurrentSelectionForm extends ScrollCurrentSelectionForm
         final int height = item.getMinimumHeight();
 
         //TWB - Adjust gap between menu items rectangles
-        int adjustedBorder = 3;
+        int adjustedBorder = CommandCurrentSelectionForm.BUTTON_GAP;
             
         final int offset = -(this.halfBorder + adjustedBorder);
 
