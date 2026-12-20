@@ -101,7 +101,9 @@ public class AndroidHardware implements HardwareInterface
             //this.logUtil.putF("Found Hardware Device: " + componentInterfaceVector.size(), this, this.commonStrings.INIT);
 
             nextLine = lineNumberReader.readLine();
-            this.componentInterfaceVector.add(new UnknownHardware(nextLine));
+            if(nextLine != null) {
+                this.componentInterfaceVector.add(new UnknownHardware(nextLine));
+            }
         }
         //}
         /*
