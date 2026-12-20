@@ -1,0 +1,111 @@
+package org.allbinary.graphics.opengles;
+
+import org.allbinary.logic.string.StringMaker;
+import org.allbinary.logic.communication.log.LogUtil;
+
+public class BaseAdaptiveQuality {
+    private final String QUALITY = " quality=";
+    private final String CACHED = " cached=";
+    private final String START_METHOD = "start";
+    private final String MEASURED = " measured=";
+    private final String SCENE = " scene=";
+    private final String DEMO = "demo";
+    private final String RACE = "race";
+    private final String AVERAGE_MS = " averageMs=";
+    private final String TARGET_MS = " targetMs=";
+    private final String LATE_PERCENT = " latePercent=";
+    private final String STABLE = " stable=";
+    private final String NEXT_LAUNCH = " nextLaunch=";
+    private final String MEASURE_METHOD = "measure";
+
+    public interface Scene {
+        int scene();
+        int targetMs();
+    }
+
+    private final FrameQuality sampler = new FrameQuality();
+    private final Scene source;
+    private final String tag;
+    private int saved;
+    private int level;
+    private boolean settled;
+    private int lastScene;
+    private boolean pendingLegacy;
+
+    protected BaseAdaptiveQuality(final Scene source, final String tag) {
+        this.source = source;
+        this.tag = tag;
+    }
+
+    protected final void restore(final int saved) {
+        this.saved = saved;
+        this.level = saved >= FrameQuality.LEGACY && saved <= FrameQuality.ULTRA ? saved : FrameQuality.ULTRA;
+    }
+
+    protected void save(final int level) {
+        
+    }
+
+    public final int level() {
+        return this.level;
+    }
+
+    public final boolean legacy() {
+        return this.level == FrameQuality.LEGACY;
+    }
+
+    protected final void start(final int maximum) {
+        this.level = Math.min(maximum, this.level);
+        this.sampler.reset();
+        this.lastScene = FrameQuality.NONE;
+        this.settled = false;
+        LogUtil.getInstance().putF(new StringMaker().append(this.tag).append(this.QUALITY).append(FrameQuality.name(this.level))
+                .append(this.CACHED).appendboolean(this.saved == this.level).toString(), this, this.START_METHOD);
+    }
+
+    protected final boolean measure(final long now, final boolean drewScene, final boolean canRestartDemo) {
+        if (this.legacy() || this.pendingLegacy) {
+            return false;
+        }
+        final int scene = drewScene ? this.source.scene() : FrameQuality.NONE;
+        if (scene != this.lastScene) {
+            this.lastScene = scene;
+            this.settled = false;
+            this.sampler.reset();
+        }
+        if (this.settled || scene == FrameQuality.NONE) {
+            return false;
+        }
+        final int target = this.source.targetMs();
+        final int result = this.sampler.sample(now, scene, target, this.level);
+        if (result < 0) {
+            return false;
+        }
+        final boolean stable = result == this.level;
+        this.pendingLegacy = result == FrameQuality.LEGACY && (!canRestartDemo || scene == FrameQuality.GAME_START);
+        LogUtil.getInstance().putF(new StringMaker().append(this.tag).append(this.MEASURED).append(FrameQuality.name(this.level))
+                .append(this.SCENE).append(scene == FrameQuality.DEMO ? this.DEMO : this.RACE)
+                .append(this.AVERAGE_MS).appendint(this.sampler.averageMs()).append(this.TARGET_MS).appendint(target)
+                .append(this.LATE_PERCENT).appendint(this.sampler.latePercent()).append(this.QUALITY).append(FrameQuality.name(result))
+                .append(this.STABLE).appendboolean(stable).append(this.NEXT_LAUNCH).appendboolean(this.pendingLegacy).toString(), this, this.MEASURE_METHOD);
+        if (stable || result == FrameQuality.LEGACY) {
+            this.settled = true;
+            if (result != this.saved) {
+                this.save(result);
+                this.saved = result;
+            }
+        }
+        if (stable || this.pendingLegacy) {
+            return false;
+        }
+        this.level = result;
+        return true;
+    }
+
+    public static int scaledSize(final int size, final int level) {
+        if (level == FrameQuality.LOW || level == FrameQuality.MEDIUM) {
+            return Math.max(1, size * (level == FrameQuality.MEDIUM ? 3 : 2) / 4);
+        }
+        return size;
+    }
+}
