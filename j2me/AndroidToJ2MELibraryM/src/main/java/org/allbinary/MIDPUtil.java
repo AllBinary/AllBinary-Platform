@@ -16,12 +16,12 @@ package org.allbinary;
 import java.io.IOException;
 import java.io.InputStream;
 
-import javax.microedition.lcdui.Form;
 import javax.microedition.lcdui.Image;
 import javax.microedition.lcdui.Item;
 import javax.microedition.media.Manager;
 import javax.microedition.media.MediaException;
 import javax.microedition.media.Player;
+import org.allbinary.graphics.displayable.screen.CommandForm;
 
 //Android
 //The MIDP methods that are overloaded. This platform calls the microemu methods with the names that are not overloaded,
@@ -53,7 +53,7 @@ public class MIDPUtil {
         return Manager.createPlayerFromInputStream(inputStream, type);
     }
 
-    public int appendItem(final Form form, final Item item) {
+    public int appendItem(final CommandForm form, final Item item) {
         return form.appendItem(item);
     }
 
