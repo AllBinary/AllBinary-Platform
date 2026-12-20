@@ -160,6 +160,7 @@ public class PlayerGameNotificationHud extends GameNotificationHud
     {
         this.string = (String) this.gameNotification.stringList.removeAt(0);
         this.processor = this.setAndRemoveProcessor;
+        this.myFontProcessor = this.updateMyFontProcessor;
     }
 
     void setAndRemoveProcess()
@@ -190,6 +191,7 @@ public class PlayerGameNotificationHud extends GameNotificationHud
         final int index = this.circularIndexUtil.getIndex();
         this.string = (String) this.permanentGameNotification.stringList.objectArray[index];
         this.processor = this.nextUnremoveableProcessor;
+        this.myFontProcessor = this.updateMyFontProcessor;
     }
 
     void setNextUnremoveableProcess()
