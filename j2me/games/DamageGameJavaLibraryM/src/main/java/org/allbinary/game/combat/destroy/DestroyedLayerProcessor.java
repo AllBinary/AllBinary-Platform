@@ -89,6 +89,9 @@ public class DestroyedLayerProcessor extends BasicLayerProcessor
 
                 // Notify Listeners of Destroyed Layer
                 destroyedEventHandler.fireEvent(destroyedEvent);
+
+                //Nothing owns the layer after this unless it is pooled or reset (those keep release empty)
+                layerInterface.release();
             } else {
                 final CommonStrings commonStrings = CommonStrings.getInstance();
                 //final StringMaker stringBuilder = new StringMaker();

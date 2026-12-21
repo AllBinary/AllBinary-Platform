@@ -422,7 +422,7 @@ public class DiveAndDirectionalTrackingAI extends BasicAI implements
         {
             TrackingEventHandler.getInstance().removeListener(this);
             DestroyedEventHandler.getInstance().removeListener(this);
-            // this.list.clear();
+            this.list.clear();
         }
     }
 

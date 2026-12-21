@@ -151,6 +151,14 @@ implements LayerInterface
 
     }
 
+    //Called once a destroyed layer was removed from the layer manager and its destroyed event was fired.
+    //Ownership of the layer ends here. Layers that are created per use override this to clear the lists
+    //and references they hold so languages without a garbage collector can free them.
+    //Layers that are pooled or reset and appended again must keep this empty.
+    public void release() throws Exception
+    {
+    }
+
     @Override
     public int getX2()
     {
