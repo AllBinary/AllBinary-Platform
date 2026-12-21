@@ -13,7 +13,7 @@
  */
 package org.allbinary.graphics.displayable.screen;
 
-import org.allbinary.graphics.paint.NullPaintable;
+import org.allbinary.game.paint.FullScreenPaintable;
 import org.allbinary.graphics.paint.Paintable;
 
 /**
@@ -31,5 +31,5 @@ public class FullScreenPaintableFactory {
         return FullScreenPaintableFactory.instance;
     }
     
-    public Paintable paintable = NullPaintable.getInstance();
+    public Paintable paintable = FullScreenPaintable.getInstance();
 }
