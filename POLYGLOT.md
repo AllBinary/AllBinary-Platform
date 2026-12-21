@@ -77,7 +77,7 @@ Each language in the tables below is described two ways:
 ### Tier 2 – Games run but not currently deployed
 
 - Web via WebAssembly (WASM) (via AssemblyScript)
-- J2ME/MIDP (currently limited to 2d legacy AllBinary games) - legacy games on various J2ME stores even a few on Blackberry's App Store
+- J2ME/MIDP (currently limited to 2d legacy AllBinary games) - legacy games were or are on various J2ME stores including Blackberry's App Store
 - Android Fire OS for Amazon Fire TV - legacy games were on Amazon App store at one point
 - Android XR - needs polish
 - Android TV / Google TV - needs polish and newer API usage
