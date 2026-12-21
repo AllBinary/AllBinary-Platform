@@ -47,7 +47,7 @@ The AllBinary Game Engine is a Multi-Platform Multi-Language game engine for 2D/
 - Fullscreen and Windowed Support (Does not require restart to toggle between)
 - Scene editor support for GDevelop - https://github.com/AllBinary/AllBinary-Platform-Game-With-GDevelop
 - Real Time Strategy (Building, Waypoints, Geographic Resources, and More)
-- OpenGL Support (3.0, 2.0, 1.5 and 1.0+) with various 2d, 2d/3d, and 3d renderers along with GLSL support for Android and JOGL
+- OpenGL Support (3.0, 2.0, 1.5 and 1.0+) with various 2d, 2d/3d, and 3d renderers along with GLSL shader support for Android and JOGL
 - Game Object Placement (Maps, Levels, Enemy Positions and More)
 - Genre Specific Libraries (Racing, Scroller, Map Based, and More)
 - Network Libraries (Licensing, Remote Scores, and More)
