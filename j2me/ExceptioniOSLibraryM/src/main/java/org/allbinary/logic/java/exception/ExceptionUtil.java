@@ -42,15 +42,17 @@ public class ExceptionUtil
     //ActualPlatform
     public String getStackTrace(Throwable e)
     {
-        final ByteArrayOutputStream bs = new ByteArrayOutputStream();
+        if(e != null) {
+            final ByteArrayOutputStream bs = new ByteArrayOutputStream();
 
-        e.printStackTrace();
+            e.printStackTrace();
 
-        final String output = bs.toString();
-        if (output != null) {
-            return new String(output);
+            final String output = bs.toString();
+            if (output != null) {
+                return new String(output);
+            }
         }
-        
+
         return this.NONE;
     }
 }

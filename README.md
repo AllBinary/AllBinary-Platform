@@ -226,3 +226,9 @@ Parts Development using all off the self technologies for the following in order
 * Navigation
 * Repair
 * Communications
+
+<!-- polyglot-cards -->
+## Language Honors
+
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/JamesGosling_Java.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/JamesGosling_Java.png" width="400" alt="James Gosling — Java"></a>
+<!-- /polyglot-cards -->

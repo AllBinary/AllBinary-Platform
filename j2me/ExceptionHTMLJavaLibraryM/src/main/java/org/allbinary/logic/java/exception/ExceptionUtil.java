@@ -42,7 +42,9 @@ public class ExceptionUtil
     //ActualPlatform
     public String getStackTrace(Throwable e)
     {
-        e.printStackTrace();
+        if(e != null) {
+            e.printStackTrace();
+        }
 
         return this.NONE;
     }
