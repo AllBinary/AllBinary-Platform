@@ -2,7 +2,7 @@
 
 ### About
 
-AllBinary Game Engine / AllBinary Polyglot (Example Games: https://allbinary.conm).  This repository contains the core AllBinary Platform code (https://github.com/AllBinary/AllBinary-Platform). Kotlin, TypScript, JavaScript, C#, and the other polyglot repos are in: https://github.com/AllBinary/AllBinary-Platform/blob/master/POLYGLOT.md 
+AllBinary Game Engine / AllBinary Polyglot (Example Games: https://allbinary.com).  This repository contains the core AllBinary Platform code (https://github.com/AllBinary/AllBinary-Platform). Kotlin, TypScript, JavaScript, C#, and the other polyglot repos are in: https://github.com/AllBinary/AllBinary-Platform/blob/master/POLYGLOT.md 
 
 ### What is in AllBinary Platform?
 
@@ -33,7 +33,7 @@ Travis Berthelot travisberthelot@allbinary.com
 
 ### What games use the AllBinary Game Engine?
 
-- Android, HTML5, Windows Native, Kotlin/KMP: https://allbinary.conm
+- Android, HTML5, Windows Native, Kotlin/KMP: https://allbinary.com
 - Legacy J2SE and J2ME: https://games.allbinary.com
 
 Game Template Project: https://github.com/AllBinary/AllBinary-Platform-Game-Template and https://github.com/AllBinary/AllBinary-Platform-Game-Template-Parent
