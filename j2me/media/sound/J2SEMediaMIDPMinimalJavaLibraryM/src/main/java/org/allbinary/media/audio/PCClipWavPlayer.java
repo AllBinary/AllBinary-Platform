@@ -21,6 +21,7 @@ import java.io.InputStream;
 import javax.microedition.media.Control;
 
 import javax.microedition.media.MediaException;
+import javax.microedition.media.Player;
 import javax.microedition.media.PlayerListener;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
@@ -41,6 +42,23 @@ public class PCClipWavPlayer extends BasicPlayer implements LineListener
 
     private final AudioInputStream audioInputStream;
     private final Clip clip;
+    private long nextStartMicros;
+
+    @Override
+    public long getMediaTime() {
+        return this.clip.getMicrosecondPosition();
+    }
+
+    @Override
+    public synchronized long setMediaTime(final long micros) throws MediaException {
+        final long position = Math.max(0L, Math.min(micros, this.clip.getMicrosecondLength()));
+        if (this.clip.isRunning()) {
+            this.clip.setMicrosecondPosition(position);
+        } else {
+            this.nextStartMicros = position;
+        }
+        return position;
+    }
 
     public PCClipWavPlayer(InputStream inputStream)
     {
@@ -100,11 +118,15 @@ public class PCClipWavPlayer extends BasicPlayer implements LineListener
     @Override
     public synchronized void start() throws MediaException
     {
+        // The request is visible to a same-frame channel query before the worker runs.
+        this.setState(Player.STARTED);
+        final long startMicros = this.nextStartMicros;
+        this.nextStartMicros = 0;
         MusicThreadPool.getInstance().runTask(new ARunnable() {
             @Override
             public void run() {
                 try {
-                    start2();
+                    PCClipWavPlayer.this.start2(startMicros);
                 } catch (Exception e) {
                     PreLogUtil.putOE(commonStrings.EXCEPTION, this, commonStrings.PROCESS, e);
                 }
@@ -113,8 +135,12 @@ public class PCClipWavPlayer extends BasicPlayer implements LineListener
         );
     }
 
-    private void start2() throws Exception {
-        this.clip.setFramePosition(0);
+    private void start2(final long startMicros) throws Exception {
+        if (startMicros > 0) {
+            this.clip.setMicrosecondPosition(startMicros);
+        } else {
+            this.clip.setFramePosition(0);
+        }
         this.clip.loop(this.getLoopCount());
         this.clip.start();
         super.start();
@@ -185,7 +211,8 @@ public class PCClipWavPlayer extends BasicPlayer implements LineListener
             throw new IllegalArgumentException("Volume: " + volume);
         }
         final FloatControl masterGainFloatControl = (FloatControl) this.clip.getControl(FloatControl.Type.MASTER_GAIN);
-        masterGainFloatControl.setValue(20f * (float) Math.log10(volume));
+        final float gain = volume == 0 ? masterGainFloatControl.getMinimum() : 20f * (float) Math.log10(volume);
+        masterGainFloatControl.setValue(Math.max(masterGainFloatControl.getMinimum(), Math.min(gain, masterGainFloatControl.getMaximum())));
     }
 
     @Override
@@ -199,12 +226,15 @@ public class PCClipWavPlayer extends BasicPlayer implements LineListener
         //this.logUtil.putF("LineEvent: " + event.getType(), this, "update");
         if (event.getType().equals(LineEvent.Type.STOP))
         {
-            //this.close();
+            if (this.clip.isRunning() || this.clip.getFramePosition() < this.clip.getFrameLength()) {
+                return;
+            }
+            this.setState(Player.PREFETCHED);
 
             final int size = this.listenersList.size();
             for (int index = 0; index < size; index++)
             {
-                PlayerListener listener = (PlayerListener) this.listenersList.get(size);
+                final PlayerListener listener = (PlayerListener) this.listenersList.get(index);
                 listener.playerUpdate(this, PlayerListener.END_OF_MEDIA, null);
             }
 
