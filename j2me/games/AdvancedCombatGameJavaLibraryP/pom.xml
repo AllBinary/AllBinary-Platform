@@ -75,6 +75,9 @@
 
         <module>../Resources/images/GameImageLowResourcesJavaLibraryM</module>
         <module>../Resources/images/GameImageMediumResourcesJavaLibraryM</module>
+        <module>../Resources/fonts/GameFontSwingJavaLibraryM</module>
+        <module>../Resources/fonts/GameFontSwtJavaLibraryM</module>
+        <module>../Resources/fonts/GameFontAndroidJavaLibraryM</module>
 
     </modules>
 

@@ -23,6 +23,49 @@ before the OpenGL view is created:
     // GDGames: BBText and styled labels, with or without OpenGL
     GDFreeTypeRichText.install();
 
+OpenGL programs without other font files can use Russo One (SIL Open Font License 1.1, free for commercial use):
+add OpenGLESFreeTypeJavaLibrary to the pom, the font to the resources and call
+
+    final OpenGLESFreeTypeResourceFont resourceFont = OpenGLESFreeTypeResourceFont.getInstance();
+    resourceFont.install("Russo One", "/russo_one_regular_ttf");
+
+Do not copy font files with Maven filtering, since that damages them.
+
+Programs without FreeType draw the same font file with the text drawing of their platform. The legacy games do this:
+
+| Program | Module | Call |
+| --- | --- | --- |
+| Swing | GameFontSwingJavaLibrary | SwingResourceFont.install |
+| SWT, Avian | GameFontSwtJavaLibrary | SwtResourceFont.install |
+| Android, with or without OpenGL | GameFontAndroidJavaLibrary | AndroidResourceFont.install, the font is an asset |
+| PlayN War | none | FontAsStringUtil or PlaynHtmlFont.setFaceName, the page loads it from its fonts folder |
+
+Each legacy game has its own font in its Resources/fonts folder, with the license next to it. All are free for
+commercial use. The font is copied like the images, sounds and shaders:
+
+| Build | Copied by | To |
+| --- | --- | --- |
+| Swing, SWT, Avian | copy-fonts of the project that writes the application | src/main/resources of the application |
+| Android | copy-fonts of the project that writes the application | src/main/assets of the application |
+| War | webResources of the War project or its parent | fonts folder of the War |
+
+LegacyGameFreeTypeInstaller, LegacyGameAndroidFontInstaller and LegacyGameWebFontInstaller of LLMToolsJavaLibraryM
+add the font code to a game, LegacyGameFontResourceInstaller the copying. LegacyGameFontSelector changes the font.
+
+| Game | Font | License |
+| --- | --- | --- |
+| Santas World War, Evil Kitty 3D | Mountains of Christmas | Apache 2.0 |
+| ZeptoRacer, ZeptoRacer 3D | Racing Sans One | OFL 1.1 |
+| ZeptoTanks | Black Ops One | OFL 1.1 |
+| Tank Massacre 3D | Saira Stencil One | OFL 1.1 |
+| Zepto Wars | Quantico | OFL 1.1 |
+| MiniSpaceWars Minimal and Sprites | Wallpoet | OFL 1.1 |
+| Space War | Aldrich | OFL 1.1 |
+| Neon Puck 3D | Audiowide | OFL 1.1 |
+| Government Stimulus | Bangers | OFL 1.1 |
+| Do Not Lose Your Balls | Titan One | OFL 1.1 |
+| Zepto Towers | Russo One | OFL 1.1 |
+
 - The first registered font is used for all names that are not registered.
 - Register the bold and italic files with their styles when there are any. Otherwise they are made from the plain font.
 - On Android OpenGL text is drawn with FreeType, but Font.stringWidth still measures the platform font, since
