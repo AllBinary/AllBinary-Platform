@@ -45,6 +45,7 @@
         <module>../j2me/media/graphics/ImageCacheOpenGLESJavaLibraryM</module>
         <module>../graphics/opengl/Min3dForNullJavaLibraryM</module>
         <module>../graphics/opengl/OpenGLESFileConfigurationJavaLibraryM</module>
+        <module>../graphics/FreeTypeFontJavaLibraryM</module>
         <module>../graphics/opengl/OpenGLESJavaLibraryM</module>
         <module>../j2me/media/graphics/animation/vector/SVGToAllBinaryJavaLibraryM</module>
         <module>../j2me/media/graphics/animation/image/ImageSwtJ2SEJavaLibraryM</module>

@@ -34,6 +34,13 @@ public class TextAnimation extends IndexedAnimation
     implements UpdateMyFontInterface
 {
 
+    //The JOGL font texture draws two lines too low. Fonts drawn at y turn this off.
+    private static boolean fontTextureOffset = true;
+
+    public static void setFontTextureOffset(final boolean fontTextureOffset) {
+        TextAnimation.fontTextureOffset = fontTextureOffset;
+    }
+
     //private final int WIDTH = 13;
     //private final int HEIGHT = 8;
     
@@ -62,7 +69,7 @@ public class TextAnimation extends IndexedAnimation
         final Font font = graphics.getFont();
         this.fontHeight = font.getHeight();
         final int adjustedFontHeight = (int) -(this.fontHeight * 2.00);
-        this.offsetY = SWTJOGLProcessor.getInstance().isJOGL() ? adjustedFontHeight : 0;
+        this.offsetY = TextAnimation.fontTextureOffset && SWTJOGLProcessor.getInstance().isJOGL() ? adjustedFontHeight : 0;
         this.textChangeListener.onMeasure();
         this.textChangeListener = TextChangeListener.getInstance();
         this.myFontProcessor = MyFontProcessor.getInstance();
