@@ -18,6 +18,7 @@ import javax.microedition.lcdui.Graphics;
 
 import org.allbinary.AndroidUtil;
 import org.allbinary.J2MEUtil;
+import org.allbinary.animation.text.TextAnimation;
 import org.allbinary.graphics.Anchor;
 import org.allbinary.graphics.opengles.OpenGLFeatureUtil;
 import org.allbinary.logic.NullUtil;
@@ -54,7 +55,10 @@ public class DrawVerticalStringUtil
         this.charHeight = font.getHeight();
         
         this.offsetY = 0;
-        if(J2MEUtil.isHTML()) {
+        final boolean isExact = !TextAnimation.isFontTextureOffset();
+        if(isExact) {
+            //The letters are drawn where they are measured
+        } else if(J2MEUtil.isHTML()) {
             this.charHeight += 1;
         } else if(openGLFeatureUtil.isAnyThreed()) {
             this.charHeight += 2;
@@ -71,7 +75,10 @@ public class DrawVerticalStringUtil
         {
             aChar = string.charAt(index);
 
-            if(openGLFeatureUtil.isAnyThreed()) {
+            if(isExact) {
+                //The letters are centered on x
+                offsetXArray[index] = -(font.charWidth(aChar) >> 1);
+            } else if(openGLFeatureUtil.isAnyThreed()) {
                 offsetXArray[index] = font.charWidth(aChar) / 2;
             }
         }

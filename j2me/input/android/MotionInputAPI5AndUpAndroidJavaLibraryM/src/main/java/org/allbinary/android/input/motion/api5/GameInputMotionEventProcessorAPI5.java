@@ -55,7 +55,7 @@ public class GameInputMotionEventProcessorAPI5 extends
 
         this.motionRecognizerArray = new AllMotionRecognizer[size];
 
-        this.TOTAL_MINUS_ONE = size;
+        this.TOTAL_MINUS_ONE = size - 1;
 
         for (int index = 0; index < size; index++)
         {
@@ -93,7 +93,8 @@ public class GameInputMotionEventProcessorAPI5 extends
             // " x: " + motionEvent.getX() + " y: " + motionEvent.getY(), this,
             // commonStrings.PROCESS);
 
-            final int action = motionEvent.getAction();
+            //The second and later fingers go down and up with their pointer index in the action
+            final int action = motionEvent.getAction() & MotionEvent.ACTION_MASK;
 
             int total = this.motionRecognizerArray.length;
 
@@ -108,6 +109,32 @@ public class GameInputMotionEventProcessorAPI5 extends
             }
 
             final int totalMinusOne = total - 1;
+
+            if (action == MotionEvent.ACTION_POINTER_DOWN
+                    || action == MotionEvent.ACTION_POINTER_UP)
+            {
+                final int pointerIndex = (motionEvent.getAction() & MotionEvent.ACTION_POINTER_ID_MASK) >> MotionEvent.ACTION_POINTER_ID_SHIFT;
+                final int pointerId = motionEvent.getPointerId(pointerIndex);
+
+                if (this.isValid(pointerId))
+                {
+                    final ScalableListener scalableListener = this.displayInfo.getScalableListener();
+                    final int x = (int) ((motionEvent.getX(pointerIndex) - this.displayInfo.getLeft()) / scalableListener.getRatio(this.displayInfo.getRatio()));
+                    final int y = (int) ((motionEvent.getY(pointerIndex) - this.displayInfo.getTop())  / scalableListener.getRatio(this.displayInfo.getRatio()));
+
+                    if (action == MotionEvent.ACTION_POINTER_DOWN)
+                    {
+                        this.motionRecognizerArray[pointerId]
+                                .processStartMotionEvent(x, y, motionEvent.getDeviceId(), 0);
+                    }
+                    else
+                    {
+                        this.motionRecognizerArray[pointerId]
+                                .processEndMotionEvent(x, y, motionEvent.getDeviceId(), 0);
+                    }
+                }
+                return;
+            }
 
             /*
             for(int pointerIndex = totalMinusOne; pointerIndex >= 0; pointerIndex--)

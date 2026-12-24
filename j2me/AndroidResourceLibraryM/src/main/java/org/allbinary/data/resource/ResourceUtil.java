@@ -13,6 +13,7 @@
 */
 package org.allbinary.data.resource;
 
+import java.io.IOException;
 import java.io.InputStream;
 
 import android.app.Activity;
@@ -35,6 +36,9 @@ import org.allbinary.util.HashtableUtil;
 //Android
 public class ResourceUtil
 {
+
+    private static final String[] RAW_FIRST = {"raw", "drawable"};
+    private static final String[] DRAWABLE_FIRST = {"drawable", "raw"};
 
     private static final ResourceUtil instance = new ResourceUtil();
 
@@ -147,6 +151,35 @@ public class ResourceUtil
     //final String GETTING = "Getting Resource: ";
     //final String RESOURCE = "Resource Found";
 
+    /**
+     * Files without an entry in the table (fonts, shaders and world files of a game) are found by their name in raw and drawable.
+     */
+    private int getId(final String resource) throws Exception
+    {
+        if (this.hashMap.containsKey(resource))
+        {
+            return ((Integer) this.hashMap.get(resource)).intValue();
+        }
+
+        final int start = resource.lastIndexOf('/') + 1;
+        final int dot = resource.indexOf('.', start);
+        final String name = dot < 0 ? resource.substring(start) : resource.substring(start, dot);
+        final Resources resources = ((Resources) this.resources);
+        final String packageName = this.getContext().getPackageName();
+        //A picture and a sound can have the same name: a file with a type is looked for among the pictures first
+        final String[] typeArray = dot < 0 ? RAW_FIRST : DRAWABLE_FIRST;
+        int id = resources.getIdentifier(name, typeArray[0], packageName);
+        if (id == 0)
+        {
+            id = resources.getIdentifier(name, typeArray[1], packageName);
+        }
+        if (id == 0)
+        {
+            throw new IOException(new StringMaker().append("No resource: ").append(resource).toString());
+        }
+        return id;
+    }
+
     public InputStream getResourceAsStream(final String resource) // , Object emulatorObject)
         throws Exception
     {   
@@ -155,8 +188,7 @@ public class ResourceUtil
         // Try getting resource with normal resource access
         // AssetManager assetManager = resources.getAssets();
         // InputStream inputStream = assetManager.open(resourcePath);
-        final Integer integer = (Integer) this.hashMap.get(resource);
-        final int id = integer.intValue();
+        final int id = this.getId(resource);
         final Resources resources = ((Resources) this.resources);
         final InputStream inputStream = resources.openRawResource(id);
 

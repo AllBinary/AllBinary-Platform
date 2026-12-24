@@ -37,6 +37,11 @@ public class TextAnimation extends IndexedAnimation
     //The JOGL font texture draws two lines too low. Fonts drawn at y turn this off.
     private static boolean fontTextureOffset = true;
 
+    /** False when the font is drawn exactly where it is measured, like the FreeType fonts. */
+    public static boolean isFontTextureOffset() {
+        return TextAnimation.fontTextureOffset;
+    }
+
     public static void setFontTextureOffset(final boolean fontTextureOffset) {
         TextAnimation.fontTextureOffset = fontTextureOffset;
     }

@@ -21,6 +21,7 @@ import org.allbinary.AndroidUtil;
 import org.allbinary.J2MEUtil;
 import org.allbinary.animation.Animation;
 import org.allbinary.animation.NullAnimationFactory;
+import org.allbinary.animation.text.TextAnimation;
 import org.allbinary.animation.vector.RectangleFilledAnimation;
 import org.allbinary.game.configuration.feature.Features;
 import org.allbinary.game.layer.SWTUtil;
@@ -134,6 +135,12 @@ public class BasicPopupMenuPaintable extends Paintable implements UpdateMyFontIn
         }
 
         this.offset = (this.heightOffset >> 1) + (SWTJOGLProcessor.getInstance().isJOGL() ? 4 : 0);
+
+        if (!TextAnimation.isFontTextureOffset()) {
+            //The font is drawn where it is measured, so the label is centered without corrections
+            this.BORDER = this.rectangle.getWidth() >> 1;
+            this.offset = (this.rectangle.getHeight() - (font.getHeight() * this.label.length())) >> 1;
+        }
         
         this.myFontProcessor = MyFontProcessor.getInstance();
     }
