@@ -14,6 +14,7 @@
 package org.allbinary.canvas;
 
 
+import org.allbinary.logic.communication.log.PreLogUtil;
 import org.allbinary.logic.math.PrimitiveLongSingleton;
 import org.allbinary.logic.math.ScaleFactorFactory;
 import org.allbinary.logic.string.StringMaker;
@@ -72,9 +73,74 @@ public class BaseGameStatistics
         this.totalFrames++;
     }
 
+    //Testing only (not committed): paint timing printed every PAINT_REPORT_MS for GameFrameRateProbe.
+    // private final long PAINT_REPORT_MS = 5000;
+    // private final long PAINT_GAP_MS = 100;
+    // private final String PAINT_STATS = "PaintStatistics";
+    // private final String NEXT_REFRESH = "nextRefresh";
+    // private final String PAINT_PAINTS = "paint_stats paints ";
+    // private final String PAINT_FRAMES = " frames ";
+    // private final String PAINT_MS = " ms ";
+    // private final String PAINT_MAX_GAP = " max_gap_ms ";
+    // private final String PAINT_OVER = " gaps_over_100ms ";
+    // private final String PAINT_TOTAL = " total_paints ";
+    // private long paintReportStartTime;
+    // private long lastPaintTime;
+    // private long paintReportPaints;
+    // private long paintReportFrames;
+    // private long paintReportMaxGap;
+    // private long paintReportOverGaps;
+    // private long paintTotal;
+
     public void nextRefresh()
     {
         this.totalRefreshes++;
+
+        // final long currentTime = System.currentTimeMillis();
+        // if (this.paintReportStartTime == 0)
+        // {
+        //     this.paintReportStartTime = currentTime;
+        //     this.lastPaintTime = currentTime;
+        //     this.paintReportFrames = this.totalFrames;
+        // }
+
+        // final long gap = currentTime - this.lastPaintTime;
+        // if (gap > this.paintReportMaxGap)
+        // {
+        //     this.paintReportMaxGap = gap;
+        // }
+        // if (gap > this.PAINT_GAP_MS)
+        // {
+        //     this.paintReportOverGaps++;
+        // }
+        // this.lastPaintTime = currentTime;
+        // this.paintReportPaints++;
+        // this.paintTotal++;
+
+        // final long elapsed = currentTime - this.paintReportStartTime;
+        // if (elapsed >= this.PAINT_REPORT_MS)
+        // {
+        //     final StringMaker stringMaker = new StringMaker();
+        //     stringMaker.append(this.PAINT_PAINTS);
+        //     stringMaker.appendlong(this.paintReportPaints);
+        //     stringMaker.append(this.PAINT_FRAMES);
+        //     stringMaker.appendlong(this.totalFrames - this.paintReportFrames);
+        //     stringMaker.append(this.PAINT_MS);
+        //     stringMaker.appendlong(elapsed);
+        //     stringMaker.append(this.PAINT_MAX_GAP);
+        //     stringMaker.appendlong(this.paintReportMaxGap);
+        //     stringMaker.append(this.PAINT_OVER);
+        //     stringMaker.appendlong(this.paintReportOverGaps);
+        //     stringMaker.append(this.PAINT_TOTAL);
+        //     stringMaker.appendlong(this.paintTotal);
+        //     PreLogUtil.put(stringMaker.toString(), this.PAINT_STATS, this.NEXT_REFRESH);
+
+        //     this.paintReportStartTime = currentTime;
+        //     this.paintReportPaints = 0;
+        //     this.paintReportFrames = this.totalFrames;
+        //     this.paintReportMaxGap = 0;
+        //     this.paintReportOverGaps = 0;
+        // }
     }
 
     private final int DEFAULT_SCALE_FACTOR = 
