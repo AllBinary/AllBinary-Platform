@@ -133,6 +133,8 @@ public class MusicManager {
                 final long duration = (long) this.currentSongSound.getDuration();
 
                 this.timeDelayHelper.delay = (int) duration;
+                //Also when a game chose the song before the last one was over
+                this.timeDelayHelper.setStartTime(this.gameTickTimeDelayHelper.startTime);
 
                 if(duration <= 0) {
                     //Handle HTML5 duration with media not playing

@@ -62,6 +62,21 @@ public class ModernGL
         return 0;
     }
 
+    /**
+     * A hint that createProgram comes later with the same texts. A browser compiles in the background until then; others need not do anything.
+     */
+    public void startProgram(final String vertexShader, final String fragmentShader, final String[] attributeArray)
+    {
+    }
+
+    /**
+     * @return false while a program of startProgram is not compiled yet, so that createProgram would have to wait
+     */
+    public boolean isProgramReady(final String vertexShader, final String fragmentShader)
+    {
+        return true;
+    }
+
     public void deleteProgram(final int program)
     {
     }
