@@ -27,9 +27,12 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.logic.system.security.crypt.DatabaseEncoder;
 import org.allbinary.logic.system.security.crypt.WeakCrypt;
 import org.allbinary.string.CommonLabels;
+import org.allbinary.thread.SynchObject;
 
 public class LicenseInitInfoUtil
 {
+    private final SynchObject lockObject = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     private static final LicenseInitInfoUtil instance = new LicenseInitInfoUtil();
@@ -47,14 +50,17 @@ public class LicenseInitInfoUtil
 
     private String filePath = this.stringUtil.EMPTY_STRING;
 
-    public synchronized void setFilePath(String filePath)
+    public void setFilePath(String filePath)
     {
+        synchronized (this.lockObject) {
         this.filePath = filePath;
+        }
     }
 
-    public synchronized void write(LicenseInitInfo initData)
+    public void write(LicenseInitInfo initData)
             throws Exception
     {
+        synchronized (this.lockObject) {
         if (this.filePath == this.stringUtil.EMPTY_STRING)
         {
             this.filePath = URLGLOBALS.getMainPath() + PATH_GLOBALS.getInstance().INIT_PATH;
@@ -95,11 +101,14 @@ public class LicenseInitInfoUtil
 
             throw e;
         }
+        }
     }
 
-    public synchronized LicenseInitInfo read() throws Exception
+    public LicenseInitInfo read() throws Exception
     {
+        synchronized (this.lockObject) {
         return this.readAgain(0);
+        }
     }
 
     //This does not work on Android LOL
@@ -113,9 +122,10 @@ public class LicenseInitInfoUtil
     }
     */
 
-    public synchronized LicenseInitInfo readAgain(int initializeCounter)
+    public LicenseInitInfo readAgain(int initializeCounter)
             throws Exception
     {
+        synchronized (this.lockObject) {
         final String METHOD_NAME = "readAgain";
 
         if (this.filePath == this.stringUtil.EMPTY_STRING)
@@ -205,6 +215,7 @@ public class LicenseInitInfoUtil
                 // }
             }
             throw new Exception("LicenseInitInfo Read Error: " + this.INITFILENAME);
+        }
         }
     }
 

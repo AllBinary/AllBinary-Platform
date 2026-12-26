@@ -14,12 +14,14 @@
 package org.allbinary.logic.system.security.licensing;
 
 import javax.microedition.lcdui.CommandListener;
+import org.allbinary.thread.SynchObject;
 
 /**
  *
  * @author user
  */
 public class LicenseUtil {
+    private final SynchObject lockObject = new SynchObject();
 
     private static final LicenseUtil instance = new LicenseUtil();
 
@@ -40,13 +42,17 @@ public class LicenseUtil {
     {
     }
 
-    public synchronized boolean isRunning()
+    public boolean isRunning()
     {
+        synchronized (this.lockObject) {
         return false;
+        }
     }
 
-    public synchronized void setRunning(boolean running)
+    public void setRunning(boolean running)
     {
+        synchronized (this.lockObject) {
+        }
     }
     
     public boolean shouldWait(CommandListener commandListener)

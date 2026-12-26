@@ -19,10 +19,12 @@ import org.allbinary.game.configuration.feature.InputFeatureFactory;
 import org.allbinary.game.input.event.GameKeyEvent;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.thread.SynchObject;
 import org.allbinary.util.BasicArrayList;
 
 
 public class GameInput {
+    protected final SynchObject lockObject = new SynchObject();
     
     protected final LogUtil logUtil = LogUtil.getInstance();
 
@@ -41,7 +43,8 @@ public class GameInput {
               InputFeatureFactory.getInstance().REMOVE_DUPLICATE_KEY_PRESSES);
    }
 
-   public synchronized void add(GameKeyEvent gameKeyEvent) {
+   public void add(GameKeyEvent gameKeyEvent) {
+      synchronized (this.lockObject) {
 
       //TODO TWB - fix all null and duplicate issue for better performance
       if(this.isRemoveDuplicateKeyPresses && this.gameKeyEventList.contains(gameKeyEvent))
@@ -55,22 +58,30 @@ public class GameInput {
       } else {
           this.logUtil.putF("Danger Passed Null GameKeyEvent", this, this.commonStrings.ADD);
       }
+      }
    }
 
-   public synchronized void addForRemoval(GameKeyEvent gameKeyEvent) {
+   public void addForRemoval(GameKeyEvent gameKeyEvent) {
+      synchronized (this.lockObject) {
       this.removalGameKeyEventList.add(gameKeyEvent);
+      }
    }
 
-   public synchronized boolean isForRemoval(GameKeyEvent gameKeyEvent) {
+   public boolean isForRemoval(GameKeyEvent gameKeyEvent) {
+      synchronized (this.lockObject) {
       return this.removalGameKeyEventList.contains(gameKeyEvent);
+      }
    }
 
-   public synchronized void clear() {
+   public void clear() {
+      synchronized (this.lockObject) {
       this.gameKeyEventList.clear();
+      }
    }
 
-   public synchronized void removeNonAIInputGameKeyEvents()
+   public void removeNonAIInputGameKeyEvents()
    {
+       synchronized (this.lockObject) {
        BasicArrayList list = this.gameKeyEventList;
        
        //System.out.println("List Size Before: " + list.size());
@@ -84,6 +95,7 @@ public class GameInput {
           }
        }
        //System.out.println("List Size After: " + list.size());
+       }
    }
    
    /*
@@ -99,7 +111,8 @@ public class GameInput {
    }
    */
 
-   public synchronized void update() {
+   public void update() {
+      synchronized (this.lockObject) {
 
       BasicArrayList removeList = this.removalGameKeyEventList;
       BasicArrayList list = this.gameKeyEventList;
@@ -117,6 +130,7 @@ public class GameInput {
       //this.gameKeyEventList.remove();
       
       removeList.clear();
+      }
    }
 
     /**

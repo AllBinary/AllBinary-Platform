@@ -34,8 +34,9 @@ public class GameInputProcessorComposite extends PlayerGameInput
     }
 
     @Override
-    public synchronized void update()
+    public void update()
     {
+        synchronized (this.lockObject) {
         try
         {
             BasicArrayList list = this.getGameKeyEventList();
@@ -44,6 +45,7 @@ public class GameInputProcessorComposite extends PlayerGameInput
         catch(Exception e)
         {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.UPDATE, e);
+        }
         }
     }
     

@@ -18,28 +18,36 @@ import org.allbinary.util.BasicArrayListD;
 
 public class BasicQueue
 {
+   protected final Object lockObject = new Object();
+
    protected final BasicArrayList queueVector = new BasicArrayListD();
 
    protected BasicQueue()
    {
    }
 
-   protected synchronized boolean offer(Object object)
+   protected boolean offer(Object object)
       throws Exception
    {
+      synchronized (this.lockObject) {
       this.queueVector.add(object);
       return true;
+      }
    }
 
-   protected synchronized void remove(Object object)
+   protected void remove(Object object)
    {
+      synchronized (this.lockObject) {
       this.queueVector.remove(object);
+      }
    }
 
-   protected synchronized Object removeLast()
+   protected Object removeLast()
    {
+      synchronized (this.lockObject) {
       Object object = this.queueVector.get(this.queueVector.size() - 1);
       this.queueVector.remove(object);
       return object;
+      }
    }
 }

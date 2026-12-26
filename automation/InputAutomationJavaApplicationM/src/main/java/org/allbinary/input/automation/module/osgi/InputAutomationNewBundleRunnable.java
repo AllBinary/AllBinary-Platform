@@ -35,6 +35,7 @@ import org.allbinary.logic.io.file.filter.BasicFileFilterUtil;
 import org.allbinary.string.CommonLabels;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.thread.RunnableInterface;
+import org.allbinary.thread.SynchObject;
 import org.allbinary.time.TimeDelayHelper;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
@@ -42,6 +43,8 @@ import org.allbinary.util.BasicArrayListD;
 public class InputAutomationNewBundleRunnable
     implements RunnableInterface
 {
+    private final SynchObject lockObject = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     protected final CommonStrings commonStrings = CommonStrings.getInstance();
@@ -69,14 +72,18 @@ public class InputAutomationNewBundleRunnable
         
     }
 
-    public synchronized boolean isRunning()
+    public boolean isRunning()
     {
+        synchronized (this.lockObject) {
         return this.running;
+        }
     }
     
-    public synchronized void setRunning(boolean running)
+    public void setRunning(boolean running)
     {
+        synchronized (this.lockObject) {
         this.running = running;
+        }
     }
     
     //1. Look in directory for all modules

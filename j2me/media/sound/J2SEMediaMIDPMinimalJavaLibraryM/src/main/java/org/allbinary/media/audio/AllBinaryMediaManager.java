@@ -31,9 +31,12 @@ import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory;
 import org.allbinary.logic.NullUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.thread.SynchObject;
 
 //J2SEMediaMIDPMinimalJavaLibrary
 public class AllBinaryMediaManager {
+    private static final SynchObject CLASS_LOCK_OBJECT = new SynchObject();
+
     //protected final LogUtil logUtil = LogUtil.getInstance();
 
 
@@ -124,9 +127,11 @@ public class AllBinaryMediaManager {
        throw new MediaException("No Impl");
     }
 
-    public synchronized static void playTone(final int frequency, final int time, final int volume)
+    public static void playTone(final int frequency, final int time, final int volume)
             throws MediaException {
+       synchronized (AllBinaryMediaManager.CLASS_LOCK_OBJECT) {
        throw new MediaException("No Impl");
+       }
     }
 
     public static boolean isInitialized() {

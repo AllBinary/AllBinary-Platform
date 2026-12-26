@@ -24,6 +24,7 @@ import org.freetype.FTFace;
  * at startup. The first one is the default font.
  */
 public class FreeTypeFontFactory {
+    private final Object lockObject = new Object();
 
     private static final FreeTypeFontFactory instance = new FreeTypeFontFactory();
 
@@ -58,11 +59,13 @@ public class FreeTypeFontFactory {
      * @param style FreeTypeFont.STYLE_PLAIN or the styles that the file already has. Other styles are made from it.
      * @param data the font file
      */
-    public synchronized void register(final String name, final int style, final byte[] data) throws Exception {
+    public void register(final String name, final int style, final byte[] data) throws Exception {
+        synchronized (this.lockObject) {
         this.faces.put(FreeTypeFontFactory.key(name, style & FreeTypeFontFactory.STYLE_MASK), new FTFace(data));
         this.clear();
         if (this.defaultName.length() == 0) {
             this.defaultName = name;
+        }
         }
     }
 
@@ -82,23 +85,31 @@ public class FreeTypeFontFactory {
         }
     }
 
-    public synchronized boolean isAvailable() {
+    public boolean isAvailable() {
+        synchronized (this.lockObject) {
         return this.faces.size() > 0;
+        }
     }
 
-    public synchronized boolean isRegistered(final String name) {
+    public boolean isRegistered(final String name) {
+        synchronized (this.lockObject) {
         return this.findStyle(name, FreeTypeFont.STYLE_PLAIN) >= 0;
+        }
     }
 
-    public synchronized void setDefaultName(final String name) {
+    public void setDefaultName(final String name) {
+        synchronized (this.lockObject) {
         this.defaultName = name;
         this.clear();
+        }
     }
 
     /** Percent to change the size of all fonts by. Font sizes are the em size in pixels at 100. */
-    public synchronized void setSizePercent(final int sizePercent) {
+    public void setSizePercent(final int sizePercent) {
+        synchronized (this.lockObject) {
         this.sizePercent = sizePercent;
         this.clear();
+        }
     }
 
     /** Style of the file to make the style from, -1 when the name is not registered. */
@@ -116,7 +127,8 @@ public class FreeTypeFontFactory {
     }
 
     /** The default font is used for names that are not registered. */
-    public synchronized FreeTypeFont getFont(final String name, final int style, final int size) {
+    public FreeTypeFont getFont(final String name, final int style, final int size) {
+        synchronized (this.lockObject) {
         final int fontStyle = style & FreeTypeFontFactory.STYLE_MASK;
         final String fontKey = new StringBuffer().append(size).append(' ')
             .append(FreeTypeFontFactory.key(name, fontStyle)).toString();
@@ -141,9 +153,11 @@ public class FreeTypeFontFactory {
         }
         this.fonts.put(fontKey, font);
         return font;
+        }
     }
 
-    public synchronized FreeTypeFont getFont(final int style, final int size) {
+    public FreeTypeFont getFont(final int style, final int size) {
+        synchronized (this.lockObject) {
         final Integer key = Integer.valueOf(size * 4 + (style & FreeTypeFontFactory.STYLE_MASK));
         if (this.defaultFonts.containsKey(key)) {
             return this.defaultFonts.get(key);
@@ -151,5 +165,6 @@ public class FreeTypeFontFactory {
         final FreeTypeFont font = this.getFont(this.defaultName, style, size);
         this.defaultFonts.put(key, font);
         return font;
+        }
     }
 }

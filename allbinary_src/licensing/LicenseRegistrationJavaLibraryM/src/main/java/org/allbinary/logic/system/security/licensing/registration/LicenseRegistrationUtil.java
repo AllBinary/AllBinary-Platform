@@ -18,18 +18,22 @@ import org.allbinary.logic.communication.log.PreLogUtil;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.canvas.SpecialMessageUtil;
 import org.allbinary.string.CommonLabels;
+import org.allbinary.thread.SynchObject;
 import org.allbinary.util.ABHashtable;
 
 public class LicenseRegistrationUtil
 {
+    private static final SynchObject CLASS_LOCK_OBJECT = new SynchObject();
+
     //protected final LogUtil logUtil = LogUtil.getInstance();
 
     private LicenseRegistrationUtil()
     {
     }
 
-    public synchronized static void process(final AbeClientInformationInterface abeClientInformation, final String registrationId)
+    public static void process(final AbeClientInformationInterface abeClientInformation, final String registrationId)
     {
+        synchronized (LicenseRegistrationUtil.CLASS_LOCK_OBJECT) {
         try
         {
             final CommonStrings commonStrings = CommonStrings.getInstance();
@@ -48,6 +52,7 @@ public class LicenseRegistrationUtil
         catch (Exception e)
         {
             PreLogUtil.putOE("License Registration Exception", "LicenseRegistrationUtil", "License Registration", e);
+        }
         }
     }
 }

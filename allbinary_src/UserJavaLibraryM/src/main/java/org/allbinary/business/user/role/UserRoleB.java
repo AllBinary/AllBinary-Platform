@@ -19,6 +19,7 @@ import org.allbinary.util.BasicArrayListD;
 import org.allbinary.business.user.UserFactoryInterface;
 import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.string.StringValidationUtil;
+import org.allbinary.thread.SynchObject;
 
 /**
  *
@@ -26,6 +27,8 @@ import org.allbinary.logic.string.StringValidationUtil;
  */
 public class UserRoleB extends UserRole
 {
+    private static final SynchObject CLASS_LOCK_OBJECT = new SynchObject();
+
     public static BasicArrayList roleVector = new BasicArrayListD();
 
     protected UserRoleB(
@@ -37,8 +40,9 @@ public class UserRoleB extends UserRole
         UserRoleB.roleVector.add(this);
    }
 
-   public static synchronized UserRole getRole(String role) throws Exception
+   public static UserRole getRole(String role) throws Exception
    {
+      synchronized (UserRoleB.CLASS_LOCK_OBJECT) {
       UserRoleFactory.getInstance();
       if(!StringValidationUtil.getInstance().isEmpty(role))
       {
@@ -55,6 +59,7 @@ public class UserRoleB extends UserRole
          }
       }
       throw new Exception("Unable to get role - Unknown Role = " + role);
+      }
    }
 
    public static BasicArrayList getAll()

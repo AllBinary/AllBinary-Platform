@@ -19,6 +19,8 @@ import org.allbinary.string.CommonStrings;
 
 public class OperatingSystemFactory
 {
+    private final Object lockObject = new Object();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     private static final OperatingSystemFactory instance = new OperatingSystemFactory();
@@ -37,8 +39,9 @@ public class OperatingSystemFactory
     {
     }
     
-    public synchronized GenericOperatingSystem getOperatingSystemInstance()
+    public GenericOperatingSystem getOperatingSystemInstance()
     {
+        synchronized (this.lockObject) {
         final CommonStrings commonStrings = CommonStrings.getInstance();
         try
         {
@@ -60,5 +63,6 @@ public class OperatingSystemFactory
             //}
         }
         return this.genericOperatingSystem;
+        }
     }
 }

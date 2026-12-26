@@ -34,13 +34,17 @@ public class NoMenuInputProcessor extends BasicMenuInputProcessor
     }
 
     @Override
-    public synchronized void onDownGameKeyEvent(GameKeyEvent gameKeyEvent)
+    public void onDownGameKeyEvent(GameKeyEvent gameKeyEvent)
     {
+        synchronized (this.lockObject) {
+        }
     }
 
     @Override
-    public synchronized void onUpGameKeyEvent(GameKeyEvent gameKeyEvent)
+    public void onUpGameKeyEvent(GameKeyEvent gameKeyEvent)
     {
+        synchronized (this.lockObject) {
+        }
     }
 
     @Override

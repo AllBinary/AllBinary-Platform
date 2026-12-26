@@ -23,12 +23,15 @@ import org.allbinary.logic.java.bool.BooleanFactory;
 import org.allbinary.logic.system.security.crypt.jcehelper.NoCrypt;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.thread.SynchObject;
 import org.allbinary.util.ABHashtable;
 import org.allbinary.util.HashtableUtil;
 
 public class RemoteHighScoresProcessor 
    implements RemoteHighScoresProcessorInterface
 {
+    private final SynchObject lockObject = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
 
@@ -41,9 +44,10 @@ public class RemoteHighScoresProcessor
    }
    
    //String customerUserName,
-   public synchronized void process(final RemoteHighScores remoteHighScores, final AbeClientInformationInterface abeClientInformation, final GameInfo gameInfo)
+   public void process(final RemoteHighScores remoteHighScores, final AbeClientInformationInterface abeClientInformation, final GameInfo gameInfo)
            throws Exception
    {
+      synchronized (this.lockObject) {
       this.logUtil.putF("Begin Remote HighScores Retrieval", this, this.commonStrings.PROCESS);
 
       final GameInfoData gameInfoData = GameInfoData.getInstance();
@@ -80,6 +84,7 @@ public class RemoteHighScoresProcessor
                   "highscoresservicessl.php", "HighScoresService.process").get(hashtable, this.noCrypt);
 
           remoteHighScores.update(resultHashtable);
+      }
       }
    }
 }

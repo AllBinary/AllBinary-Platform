@@ -21,11 +21,14 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.util.event.AllBinaryEventObject;
 import org.allbinary.string.CommonLabels;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.thread.SynchObject;
 import org.allbinary.time.TimeDelayHelper;
 
 public class SaveImageComparisonWorker
     implements ImageComparisonResultsListener
 {
+    private final SynchObject lockObject = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     protected final CommonStrings commonStrings = CommonStrings.getInstance();
@@ -50,14 +53,18 @@ public class SaveImageComparisonWorker
         this.onImageComparisonResultsEvent((ImageComparisonResultsEvent) allBinaryEventObject);
     }
     
-    public synchronized boolean isRunning()
+    public boolean isRunning()
     {
+        synchronized (this.lockObject) {
         return this.running;
+        }
     }
 
-    public synchronized void setRunning(final boolean running)
+    public void setRunning(final boolean running)
     {
+        synchronized (this.lockObject) {
         this.running = running;
+        }
     }
     
     public void run()

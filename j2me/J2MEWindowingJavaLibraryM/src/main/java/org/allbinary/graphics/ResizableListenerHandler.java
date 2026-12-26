@@ -14,6 +14,7 @@
 package org.allbinary.graphics;
 
 public class ResizableListenerHandler {
+    private final Object lockObject = new Object();
 
     private static final ResizableListenerHandler instance =
         new ResizableListenerHandler();
@@ -40,8 +41,10 @@ public class ResizableListenerHandler {
         //this.resizableListenerInterface.onResizable(isFullScreen);
     }
 
-    public synchronized void fireEvent(boolean value)
+    public void fireEvent(boolean value)
             throws Exception
     {
+        synchronized (this.lockObject) {
+        }
     }
 }

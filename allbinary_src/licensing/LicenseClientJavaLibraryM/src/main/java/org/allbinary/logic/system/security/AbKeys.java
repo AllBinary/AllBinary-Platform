@@ -18,9 +18,12 @@ import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.logic.system.security.licensing.AbeLicenseInterfaceFactory;
 import org.allbinary.logic.system.security.licensing.LicensingException;
+import org.allbinary.thread.SynchObject;
 
 public class AbKeys
 {
+    private final SynchObject lockObject = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     private static final AbKeys instance = new AbKeys();
@@ -33,8 +36,9 @@ public class AbKeys
    {
    }
 
-   public synchronized String getKey(final AbeClientInformationInterface abeClientInformation, final String keyName) throws LicensingException
+   public String getKey(final AbeClientInformationInterface abeClientInformation, final String keyName) throws LicensingException
    {
+      synchronized (this.lockObject) {
       try
       {
          //if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().LOADER))
@@ -64,6 +68,7 @@ public class AbKeys
             this.logUtil.put("Licensing Failure", this, "getKey()", e);
          //}
          throw new LicensingException("Unknown License Failure");
+      }
       }
    }
 }

@@ -24,6 +24,8 @@ import javax.swing.JTextArea;
 
 public class GuiLog
 {
+    private final Object lockObject = new Object();
+
     //protected final LogUtil logUtil = LogUtil.getInstance();
 
     private static final GuiLog instance = new GuiLog();
@@ -44,8 +46,9 @@ public class GuiLog
    {
    }
    
-   public synchronized void showDialog(String msg)
+   public void showDialog(String msg)
    {
+      synchronized (this.lockObject) {
       JDialog error = new JDialog();
       int size = msg.length() * 9;      
       int x = size;
@@ -66,22 +69,26 @@ public class GuiLog
          error.getContentPane().add(new JScrollPane(new JLabel(msg)));
       }      
       error.show();      
+      }
    }
          
-   public synchronized String put(
+   public String put(
    String specialMessage,
    Object object,
    String functionName)
    {
+      synchronized (this.lockObject) {
       return this.put(specialMessage,object,functionName,null);
+      }
    }
    
-   public synchronized String put(
+   public String put(
    String specialMessage,
    Object object,
    String functionName,
    Exception exception)
    {
+      synchronized (this.lockObject) {
       try
       {
          String data = this.logFormatUtil.get(specialMessage, 
@@ -95,22 +102,26 @@ public class GuiLog
           PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, "put", e);
          return "Logging Error";
       }
+      }
    }
 
-   public synchronized String put(
+   public String put(
    String specialMessage,
    String className,
    String functionName)
    {
+      synchronized (this.lockObject) {
       return this.put(specialMessage, className, functionName, null);
+      }
    }
    
-   public synchronized String put(
+   public String put(
    String specialMessage,   
    String className,
    String functionName,
    Exception exception)
    {      
+      synchronized (this.lockObject) {
       try
       {
          String data = this.logFormatUtil.get(specialMessage, 
@@ -123,6 +134,7 @@ public class GuiLog
       {
           PreLogUtil.putOE(this.commonStrings.EXCEPTION, this, "put", e);
          return "Logging Error";
+      }
       }
    }
 }

@@ -40,6 +40,8 @@ import org.allbinary.string.CommonStrings;
 
 public class InitSql
 {
+    private final Object lockObject = new Object();
+
     //protected final LogUtil logUtil = LogUtil.getInstance();
 
     protected final StringUtil stringUtil = StringUtil.getInstance();
@@ -213,8 +215,9 @@ public class InitSql
         }
     }
 
-    public synchronized void updateWhere(String key, String value, HashMap updatedKeyValuePairs)
+    public void updateWhere(String key, String value, HashMap updatedKeyValuePairs)
     {
+        synchronized (this.lockObject) {
         StringMaker stringBuffer = new StringMaker();
 
         stringBuffer.append(this.sqlStrings.UPDATE);
@@ -271,6 +274,7 @@ public class InitSql
                 PreLogUtil.putOE(this.FAILED_SQL_STATEMENT + stringBuffer, this.INIT_SQL, METHOD_UPDATE_WHERE, e);
             }
         }
+        }
     }
       
     public void insert(BasicArrayList values)
@@ -315,14 +319,16 @@ public class InitSql
         }
     }
 
-    private synchronized String getValue(String value)
+    private String getValue(String value)
     {
+        synchronized (this.lockObject) {
         if (StringValidationUtil.getInstance().isEmpty(value))
         {
             return this.stringUtil.EMPTY_STRING;
         } else
         {
             return value;
+        }
         }
     }
 

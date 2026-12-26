@@ -85,9 +85,11 @@ public class AbeClassLoader extends ClassLoader
         return (Class)AbeClassLoader.classes.get(name);
     }
     
-    public synchronized Class loadClass(String name) throws ClassNotFoundException
+    public Class loadClass(String name) throws ClassNotFoundException
     {
+        synchronized (this) {
         return this.loadClass(name,false);
+        }
     }
 
     /*
@@ -111,9 +113,10 @@ public class AbeClassLoader extends ClassLoader
     }
     */
     
-    public synchronized Class loadClass(
+    public Class loadClass(
         String name, boolean resolve) throws ClassNotFoundException
     {
+        synchronized (this) {
         String loadedWith = "findLoadedClass1";
         
         LogBuffer logBuffer = new LogBuffer();
@@ -206,6 +209,7 @@ public class AbeClassLoader extends ClassLoader
             }
             return null;
         }
+        }
     }
         
     private byte[] loadClassBytesFromFile(String name)
@@ -291,9 +295,10 @@ public class AbeClassLoader extends ClassLoader
    }
     */
     
-    public synchronized Class oldLoadClass(
+    public Class oldLoadClass(
         String name, boolean resolve) throws ClassNotFoundException
     {
+        synchronized (this) {
         String loadedWith = "findLoadedClass1";
         
         try
@@ -495,6 +500,7 @@ public class AbeClassLoader extends ClassLoader
             }
             
             return null;
+        }
         }
     }
     

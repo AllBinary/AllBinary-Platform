@@ -23,10 +23,13 @@ import org.allbinary.graphics.color.BasicColor;
 import org.allbinary.math.AngleInfo;
 import org.allbinary.media.image.AndroidImageUtil;
 import org.allbinary.media.image.ImageModifierUtil;
+import org.allbinary.thread.SynchObject;
 
 public class AllBinaryFlickerAndroidImageRotationAnimation 
 extends ImageBaseRotationAnimation
 {
+    private final SynchObject lockObject = new SynchObject();
+
     //protected final LogUtil logUtil = LogUtil.getInstance();
 
     private final ImageModifierUtil imageModifierUtil = ImageModifierUtil.getInstanceOrCreate();
@@ -69,12 +72,14 @@ extends ImageBaseRotationAnimation
     private boolean paintChanged;
 
     @Override
-    public synchronized void setBasicColorP(final BasicColor basicColor) {
+    public void setBasicColorP(final BasicColor basicColor) {
+        synchronized (this.lockObject) {
         if (this.getBasicColorP() == null || this.getBasicColorP().intValue() != basicColor.intValue()) {
             this.imageModifierUtil.setColor(this.originalImage, this.getImage(), 0, basicColor);
             this.paintChanged = true;
         }
         super.setBasicColorP(basicColor);
+        }
     }
 
     @Override
@@ -83,31 +88,40 @@ extends ImageBaseRotationAnimation
     }
 
     @Override
-    public synchronized void setAlpha(final int alpha) {
+    public void setAlpha(final int alpha) {
+        synchronized (this.lockObject) {
         if (this.alphaP != alpha) {
             this.paintChanged = true;
         }
         super.setAlpha(alpha);
         this.imageModifierUtil.setAlpha(this.originalImage, this.getImage(), 0, this.alphaP);
+        }
     }
 
     @Override
-    public synchronized void nextRotation() {
+    public void nextRotation() {
+        synchronized (this.lockObject) {
         super.nextRotation();
+        }
     }
 
     @Override
-    public synchronized void previousRotation() {
+    public void previousRotation() {
+        synchronized (this.lockObject) {
         super.previousRotation();
+        }
     }
 
     @Override
-    public synchronized void setFrame(final int index) {
+    public void setFrame(final int index) {
+        synchronized (this.lockObject) {
         super.setFrame(index);
+        }
     }
 
     @Override
-    public synchronized void paintXY(final Graphics graphics, final int x, final int y) {
+    public void paintXY(final Graphics graphics, final int x, final int y) {
+        synchronized (this.lockObject) {
         // Android can replay a recorded draw after paintXY returns. Only the
         // rendering thread may clear and redraw the bitmap handed to Canvas.
         final int frame = this.getFrame();
@@ -120,6 +134,7 @@ extends ImageBaseRotationAnimation
             this.paintChanged = false;
         }
         super.paintXY(graphics, x, y);
+        }
     }
     
 }

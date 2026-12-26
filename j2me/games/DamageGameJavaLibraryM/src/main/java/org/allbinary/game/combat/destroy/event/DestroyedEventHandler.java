@@ -18,18 +18,22 @@ import org.allbinary.logic.util.event.AllBinaryEventObject;
 import org.allbinary.logic.util.event.EventListenerInterface;
 import org.allbinary.logic.util.event.EventStrings;
 import org.allbinary.logic.util.event.handler.BasicEventHandler;
+import org.allbinary.thread.SynchObject;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
 public class DestroyedEventHandler extends BasicEventHandler
 {
+   private static final SynchObject CLASS_LOCK_OBJECT = new SynchObject();
 
    private static final DestroyedEventHandler instance = 
       new DestroyedEventHandler();
 
-   public synchronized static DestroyedEventHandler getInstance()
+   public static DestroyedEventHandler getInstance()
    {
+      synchronized (DestroyedEventHandler.CLASS_LOCK_OBJECT) {
       return DestroyedEventHandler.instance;
+      }
    }
    
    private final BasicArrayList list = new BasicArrayListD();
@@ -47,17 +51,21 @@ public class DestroyedEventHandler extends BasicEventHandler
    }
 
    @Override
-   public synchronized void removeAllListeners()
+   public void removeAllListeners()
    {
+       synchronized (this.lockObject) {
        this.list.clear();
        super.removeAllListeners();
+       }
    }
 
    @Override
-   public synchronized void removeListener(EventListenerInterface eventListenerInterface)
+   public void removeListener(EventListenerInterface eventListenerInterface)
    {
+       synchronized (this.lockObject) {
        this.list.remove(eventListenerInterface);
        super.removeListener(eventListenerInterface);
+       }
    }
 
    @Override

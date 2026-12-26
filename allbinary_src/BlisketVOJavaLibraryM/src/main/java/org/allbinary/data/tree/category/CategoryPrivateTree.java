@@ -24,9 +24,12 @@ import org.allbinary.string.CommonStrings;
 import org.w3c.dom.Document;
 import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
 import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
+import org.allbinary.thread.SynchObject;
 
 public class CategoryPrivateTree
 {
+    protected final SynchObject lockObject = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
    protected CategoryFactoryInterface categoryFactoryInterface;
@@ -42,9 +45,10 @@ public class CategoryPrivateTree
       this.categoryFactoryInterface = categoryFactoryInterface;
    }
 
-   protected synchronized void save(CategoryInterface categoryInterface)
+   protected void save(CategoryInterface categoryInterface)
       throws Exception
    {
+      synchronized (this.lockObject) {
       if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().SQLLOGGING))
       {
          this.logUtil.putF("Saving Category File: " + categoryInterface.getFilePath(), this, "save()");
@@ -64,11 +68,13 @@ public class CategoryPrivateTree
       {
          this.logUtil.putF("end", this, "save()");
       }
+      }
    }
 
-   protected synchronized void delete(CategoryInterface categoryInterface)
+   protected void delete(CategoryInterface categoryInterface)
       throws Exception
    {
+      synchronized (this.lockObject) {
       if(categoryInterface.isLeaf())
       {
          AbFile categoryFile = AbFile.createAbFileFromAbPath(categoryInterface.getFilePath());
@@ -89,6 +95,7 @@ public class CategoryPrivateTree
          {
             this.logUtil.putF("Not a leaf unable to remove", this, "delete(CategoryInterface)");
          }
+      }
       }
    }
 

@@ -25,9 +25,12 @@ import org.allbinary.logic.visual.media.MediaTypeData;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
 import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
+import org.allbinary.thread.SynchObject;
 
 public class UploadMediaSingleton
 {
+    private static final SynchObject CLASS_LOCK_OBJECT = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     protected final CommonStrings commonStrings = CommonStrings.getInstance();
@@ -85,14 +88,16 @@ public class UploadMediaSingleton
         }
    }
 
-   public static synchronized UploadMediaSingleton getInstance()
+   public static UploadMediaSingleton getInstance()
    {
+      synchronized (UploadMediaSingleton.CLASS_LOCK_OBJECT) {
       if(UploadMediaSingleton.uploadMedia == null)
       {
          UploadMediaSingleton.uploadMedia = new UploadMediaSingleton();
       }
 
       return UploadMediaSingleton.uploadMedia;
+      }
    }
 
    public boolean isReaderSupported(String mediaFileType)

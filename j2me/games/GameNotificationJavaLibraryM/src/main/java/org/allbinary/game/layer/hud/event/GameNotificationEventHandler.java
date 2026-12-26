@@ -69,8 +69,9 @@ public class GameNotificationEventHandler extends BasicEventHandler
    
    //This is not the default optimal method
    @Override
-   public synchronized void removeAllListeners()
+   public void removeAllListeners()
    {
+       synchronized (this.lockObject) {
        EventListenerInterface eventListenerInterface = NullEventListener.NULL_EVENT_LISTENER;
 
        /*
@@ -100,6 +101,7 @@ public class GameNotificationEventHandler extends BasicEventHandler
        if(eventListenerInterface != NullEventListener.NULL_EVENT_LISTENER)
        {
            this.addListenerInterface(eventListenerInterface);
+       }
        }
    }
    

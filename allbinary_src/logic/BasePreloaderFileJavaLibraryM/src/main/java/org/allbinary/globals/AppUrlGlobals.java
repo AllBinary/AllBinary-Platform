@@ -14,10 +14,13 @@
 package org.allbinary.globals;
 
 import org.allbinary.logic.string.StringUtil;
+import org.allbinary.thread.SynchObject;
 
 //implements
 public class AppUrlGlobals extends UrlGlobalsInterface
 {
+    private final SynchObject lockObject = new SynchObject();
+
     public static final AppUrlGlobals NULL_APP_URL_GLOBALS = new AppUrlGlobals();
     
     //protected final LogUtil logUtil = LogUtil.getInstance();
@@ -36,8 +39,9 @@ public class AppUrlGlobals extends UrlGlobalsInterface
       return this.path;
    }
 
-   public synchronized void setWebappPath(String path)
+   public void setWebappPath(String path)
    {
+      synchronized (this.lockObject) {
       this.path = path;
 
       if(!(this.path.endsWith("\\") || this.path.endsWith("/")))
@@ -46,6 +50,7 @@ public class AppUrlGlobals extends UrlGlobalsInterface
       }
       
       //PreLogUtil.put("Webapp Path: " + this.path, this, "setWebappPath");
+      }
    }  
    
    @Override

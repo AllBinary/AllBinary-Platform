@@ -88,8 +88,9 @@ public class DemoGameMidlet extends GameMidlet
     }
  
     @Override
-    public synchronized void setDemo() throws Exception
+    public void setDemo() throws Exception
     {
+        synchronized (this.lockObject) {
         this.logUtil.putF(this.commonStrings.START, this, "setDemo");
 
         ////TWB - Loading Feature Change - Can remove remark after testing
@@ -98,11 +99,13 @@ public class DemoGameMidlet extends GameMidlet
 
         PrimaryThreadPool.getInstance().runTask(new DemoRunnable(this));
         //this.postDemoSetup();
+        }
     }
 
     @Override
-    public synchronized void createGame() throws Exception
+    public void createGame() throws Exception
     {
+        synchronized (this.lockObject) {
         final String CREATE_GAME = "createGame";
         this.logUtil.putF(this.commonStrings.START, this, CREATE_GAME);
 
@@ -116,6 +119,7 @@ public class DemoGameMidlet extends GameMidlet
         PrimaryThreadPool.getInstance().runTask(new CreateGameRunnable(this, hashtable));
 
         this.logUtil.putF(this.commonStrings.END, this, CREATE_GAME);
+        }
     }
 
     public boolean isReady()

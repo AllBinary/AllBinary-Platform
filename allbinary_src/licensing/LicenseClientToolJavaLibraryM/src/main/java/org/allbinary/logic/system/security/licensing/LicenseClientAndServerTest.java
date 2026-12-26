@@ -25,9 +25,12 @@ import org.allbinary.logic.system.security.licensing.client.XmlRpcAbeLicenseRetr
 import org.allbinary.globals.PATH_GLOBALS;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.thread.SynchObject;
 
 public class LicenseClientAndServerTest
 {
+    private final SynchObject lockObject = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     private BasicArrayList vector = new BasicArrayListD();
@@ -60,8 +63,9 @@ public class LicenseClientAndServerTest
         }
     }
 
-    public synchronized void test()
+    public void test()
     {
+        synchronized (this.lockObject) {
         StringMaker stringBuffer = new StringMaker();
         try
         {
@@ -119,6 +123,7 @@ public class LicenseClientAndServerTest
         } catch (Exception e)
         {
             this.logUtil.put("Test Error: " + stringBuffer.toString(), this, "test", e);
+        }
         }
     }
 

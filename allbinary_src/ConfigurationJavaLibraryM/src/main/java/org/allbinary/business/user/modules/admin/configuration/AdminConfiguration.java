@@ -27,9 +27,12 @@ import org.allbinary.logic.communication.http.request.RequestParams;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.control.crypt.file.CryptFileWriter;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.thread.SynchObject;
 
 public class AdminConfiguration implements AdminConfigurationInterface
 {
+    private final SynchObject lockObject = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     private final CommonStrings commonStrings = CommonStrings.getInstance();
@@ -66,8 +69,9 @@ public class AdminConfiguration implements AdminConfigurationInterface
                 (ContextConfigurationInterface) new ContextConfiguration(storeHashMap));
     }
 
-    public synchronized void write() throws Exception
+    public void write() throws Exception
     {
+        synchronized (this.lockObject) {
         ContextConfigurationDomDocumentMapping contextConfigurationDomDocumentMapping
                 = new ContextConfigurationDomDocumentMapping(
                         this.getContextConfigurationInterface());
@@ -80,6 +84,7 @@ public class AdminConfiguration implements AdminConfigurationInterface
                 ContextConfigurationPathUtil.getAbPath(
                         AdminConfigurationData.CONTEXTNAME),
                 contextConfigurationDomDocumentMapping.toXmlDoc());
+        }
     }
 
     public ContextConfigurationInterface getContextConfigurationInterface()

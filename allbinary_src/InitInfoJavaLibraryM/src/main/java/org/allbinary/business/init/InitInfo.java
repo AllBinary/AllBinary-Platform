@@ -25,6 +25,8 @@ import org.allbinary.logic.string.StringUtil;
 
 public class InitInfo
 {
+	private final Object lockObject = new Object();
+
     //protected final LogUtil logUtil = LogUtil.getInstance();
 
 	private static final InitInfo instance = new InitInfo();
@@ -82,8 +84,9 @@ public class InitInfo
    }
     */
    
-   public synchronized void set() throws InitException
+   public void set() throws InitException
    {
+      synchronized (this.lockObject) {
       try
       {
          InitInfoEntity initInfoEntity = new InitInfoEntity();
@@ -118,10 +121,12 @@ public class InitInfo
             PreLogUtil.putOE("error","InitInfo","set()",e);
          }
       }
+      }
    }
    
-   public synchronized void set(HashMap hashMap)
+   public void set(HashMap hashMap)
    {
+      synchronized (this.lockObject) {
       try
       {
          this.testing = (String) hashMap.get(this.TESTING);
@@ -135,10 +140,12 @@ public class InitInfo
             PreLogUtil.putOE("error","InitInfo","set()",e);
          }
       }
+      }
    }
    
-   private synchronized void get()
+   private void get()
    {
+      synchronized (this.lockObject) {
       try
       {
          this.testing = null;
@@ -156,15 +163,19 @@ public class InitInfo
          }
          return;
       }
+      }
    }
    
-   public synchronized void setHasRead(boolean value)
+   public void setHasRead(boolean value)
    {
+      synchronized (this.lockObject) {
       this.hasRead = value;
+      }
    }
    
-   private synchronized void updateIfNeeded()
+   private void updateIfNeeded()
    {
+      synchronized (this.lockObject) {
       try
       {
          if(!this.hasRead)
@@ -180,6 +191,7 @@ public class InitInfo
             PreLogUtil.putOE("error","InitInfo","updateIfNeeded()",e);
          }
          return;
+      }
       }
    }
    

@@ -23,6 +23,7 @@ import org.allbinary.graphics.paint.NullPaintable;
 import org.allbinary.graphics.paint.PaintableInterface;
 import org.allbinary.layer.AllBinaryLayerManager;
 import org.allbinary.logic.string.StringUtil;
+import org.allbinary.thread.SynchObject;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.view.ViewPosition;
 
@@ -30,6 +31,8 @@ public class TestingInputSingleton
     extends AllBinaryGameLayer
     implements GameInputInterface
 {
+    private final SynchObject lockObject = new SynchObject();
+
     private static final TestingInputSingleton instance = 
         new TestingInputSingleton();
     
@@ -118,11 +121,12 @@ public class TestingInputSingleton
         GameInputProcessorUtil.init(this.inputProcessorArray);
     }
 
-    public synchronized void processInputList(
+    public void processInputList(
             final AllBinaryLayerManager allbinaryLayerManager, 
             final BasicArrayList list)
         throws Exception
     {
+        synchronized (this.lockObject) {
         int key = 0;
         GameKeyEvent gameKeyEvent;
         
@@ -134,14 +138,17 @@ public class TestingInputSingleton
 
             this.inputProcessorArray[key].processEvent(allbinaryLayerManager, GameKeyEvent.NONE);
         }
+        }
     }
     
     @Override
-    public synchronized void processInput(AllBinaryLayerManager allbinaryLayerManager)
+    public void processInput(AllBinaryLayerManager allbinaryLayerManager)
     throws Exception
     {
+        synchronized (this.lockObject) {
         this.processInputList(allbinaryLayerManager, this.getGameKeyEventList());
         this.getGameKeyEventList().clear();
+        }
     }
     
     @Override

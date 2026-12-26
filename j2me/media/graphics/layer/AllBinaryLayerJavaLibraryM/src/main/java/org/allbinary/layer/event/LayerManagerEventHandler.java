@@ -82,9 +82,10 @@ public class LayerManagerEventHandler extends BasicEventHandler
     public final String CREATE = "Create";
     public final String DELETE = "Delete";
     
-    public synchronized void fireDeleteEvent(final AllBinaryEventObject eventObject)
+    public void fireDeleteEvent(final AllBinaryEventObject eventObject)
             throws Exception
     {
+        synchronized (this.lockObject) {
         for (int index = this.list.size(); --index >= 0;)
         {
             try
@@ -116,6 +117,7 @@ public class LayerManagerEventHandler extends BasicEventHandler
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e);
             }
             listenerIndex++;
+        }
         }
     }
 

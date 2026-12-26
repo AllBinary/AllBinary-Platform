@@ -16,10 +16,13 @@ package org.allbinary.input.motion.button;
 
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListUtil;
+import org.allbinary.thread.SynchObject;
 
 
 public class TouchButtonFactory
 {
+    private final SynchObject lockObject = new SynchObject();
+
     //protected final LogUtil logUtil = LogUtil.getInstance();
 
     private static final TouchButtonFactory SINGLETON = new TouchButtonFactory();
@@ -45,9 +48,10 @@ public class TouchButtonFactory
 
     private boolean saved = false;
 
-    public synchronized void toggle(boolean save, BasicArrayList list)
+    public void toggle(boolean save, BasicArrayList list)
     //throws Exception
     {
+        synchronized (this.lockObject) {
         //update savedlist and list if not in saved mode
         if (list != BasicArrayListUtil.getInstance().getImmutableInstance())
         {
@@ -97,6 +101,7 @@ public class TouchButtonFactory
                 */
             }
         }    
+        }
     }
 
     public void setList(BasicArrayList list) throws Exception

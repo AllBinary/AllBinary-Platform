@@ -20,6 +20,9 @@ import org.allbinary.logic.StdUtil;
 
 public class UserEmailEventNameData
 {
+   private static final Object CLASS_LOCK_OBJECT = new Object();
+   private final Object lockObject = new Object();
+
    private static HashMap userNameEvenNameHashMap = StdUtil.getInstance().createHashMap();
    private static int nextId = 0;
    private int eventNameId;
@@ -32,10 +35,12 @@ public class UserEmailEventNameData
       UserEmailEventNameData.userNameEvenNameHashMap.put(this.eventHandlerName, this);
    }
    
-   private synchronized void initNextId()
+   private void initNextId()
    {
+      synchronized (this.lockObject) {
       this.eventNameId = UserEmailEventNameData.nextId;
       UserEmailEventNameData.nextId++;
+      }
    }
 
    public static final UserEmailEventNameData INSTALLER =
@@ -121,9 +126,10 @@ public class UserEmailEventNameData
       return UserEmailEventNameData.userNameEvenNameHashMap.containsKey(userEmailEventNameString);
    }
    
-   public static synchronized UserEmailEventNameData getInstance(
+   public static UserEmailEventNameData getInstance(
       String userEmailEventNameString) throws Exception
    {
+      synchronized (UserEmailEventNameData.CLASS_LOCK_OBJECT) {
       UserEmailEventNameData userEmailEventNameData =
          (UserEmailEventNameData)
          UserEmailEventNameData.userNameEvenNameHashMap.get(
@@ -136,6 +142,7 @@ public class UserEmailEventNameData
       else
       {
          return userEmailEventNameData;
+      }
       }
    }
    

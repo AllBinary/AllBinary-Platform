@@ -45,27 +45,33 @@ public class HighScoresCanvasInputProcessor extends PlayerGameInput
     }
     
     @Override
-    public synchronized void onPressGameKeyEvent(GameKeyEvent gameKeyEvent)
+    public void onPressGameKeyEvent(GameKeyEvent gameKeyEvent)
     {
+        synchronized (this.lockObject) {
         super.onPressGameKeyEvent(gameKeyEvent);
         
         this.update();
+        }
     }
     
     @Override
-    public synchronized void onDownGameKeyEvent(GameKeyEvent gameKeyEvent)
+    public void onDownGameKeyEvent(GameKeyEvent gameKeyEvent)
     {
+        synchronized (this.lockObject) {
         super.onDownGameKeyEvent(gameKeyEvent);
         
         this.update();
+        }
     }
 
     @Override
-    public synchronized void onUpGameKeyEvent(GameKeyEvent gameKeyEvent)
+    public void onUpGameKeyEvent(GameKeyEvent gameKeyEvent)
     {
+        synchronized (this.lockObject) {
         super.onUpGameKeyEvent(gameKeyEvent);
         
         this.update();
+        }
     }
     
     public void paint(Graphics graphics)

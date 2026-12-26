@@ -55,30 +55,38 @@ public class ImageComparisonWorker
         this.imageComparator =new ImageComparator(imageComparatorConstraintsInterface);
     }
     
-    public synchronized boolean isRunning()
+    public boolean isRunning()
     {
+        synchronized (this.lockObject) {
         return this.running;
+        }
     }
     
-    public synchronized void setRunning(boolean running)
+    public void setRunning(boolean running)
     {
+        synchronized (this.lockObject) {
         this.running = running;
+        }
     }
     
-    public synchronized void onCaptureEvent(
+    public void onCaptureEvent(
         final CapturedImageWorkerResultsEvent capturedImageWorkerResultsEvent)
     {
+        synchronized (this.lockObject) {
         this.bufferedImageVector.add(capturedImageWorkerResultsEvent);
         
         if(this.bufferedImageVector.size() > 1)
         {
             this.run();
         }
+        }
     }
     
-    public synchronized void onEvent(final AllBinaryEventObject allBinaryEventObject)
+    public void onEvent(final AllBinaryEventObject allBinaryEventObject)
     {
+        synchronized (this.lockObject) {
         this.onCaptureEvent((CapturedImageWorkerResultsEvent) allBinaryEventObject);
+        }
     }
     
     public void run()

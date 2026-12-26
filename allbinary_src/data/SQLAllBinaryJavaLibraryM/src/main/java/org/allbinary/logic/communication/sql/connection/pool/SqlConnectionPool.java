@@ -29,6 +29,8 @@ import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 public class SqlConnectionPool
 {
+    private final Object lockObject = new Object();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     private static final SqlConnectionPool instance = new SqlConnectionPool();
@@ -63,8 +65,9 @@ public class SqlConnectionPool
     {
     }
      */
-    public synchronized Connection get(String url) throws SQLException
+    public Connection get(String url) throws SQLException
     {
+        synchronized (this.lockObject) {
         if (this.connectionHashMap == null)
         {
             this.connectionHashMap = this.stdUtil.createHashMap();
@@ -153,11 +156,13 @@ public class SqlConnectionPool
         }
 
         return DriverManager.getConnection(url);
+        }
     }
 
-    public synchronized void add(String url, Connection sqlConnection)
+    public void add(String url, Connection sqlConnection)
         throws SQLException
     {
+        synchronized (this.lockObject) {
         //sqlConnection.close();
         //sqlConnection = null;
 
@@ -205,6 +210,7 @@ public class SqlConnectionPool
             LogConfigTypeFactory.getInstance().SQLLOGGINGPOOL))
         {
             this.logUtil.putF(this.CONNECTION_ALLREADY_CLOSED, this, METHOD_ADD);
+        }
         }
     }
 

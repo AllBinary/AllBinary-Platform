@@ -15,9 +15,12 @@ package org.allbinary.graphics.j2me.workarea.tools.event;
 
 import java.util.EventListener;
 import javax.swing.event.EventListenerList;
+import org.allbinary.thread.SynchObject;
 
 public class MyGraphicItemEventService
 {
+   private static final SynchObject CLASS_LOCK_OBJECT = new SynchObject();
+
    private static EventListenerList listenerList =
             new EventListenerList();
       
@@ -33,21 +36,26 @@ public class MyGraphicItemEventService
    {      
    }
     
-   public static synchronized void addListener(MyGraphicItemEventListener listener) 
+   public static void addListener(MyGraphicItemEventListener listener) 
    {
+      synchronized (MyGraphicItemEventService.CLASS_LOCK_OBJECT) {
       //MyGraphicItemEventListener.class
       MyGraphicItemEventService.listenerList.add((Class<EventListener>) (Class<?>) listener.getClass(), (EventListener) listener);
+      }
    }
 
-   public static synchronized void removeListener(MyGraphicItemEventListener listener) 
+   public static void removeListener(MyGraphicItemEventListener listener) 
    {
+      synchronized (MyGraphicItemEventService.CLASS_LOCK_OBJECT) {
       //MyGraphicItemEventListener.class
       MyGraphicItemEventService.listenerList.remove((Class<EventListener>) (Class<?>) listener.getClass(), (EventListener) listener);
+      }
    }
        
-   public static synchronized void fire(MyGraphicItemEvent evt) 
+   public static void fire(MyGraphicItemEvent evt) 
            throws Exception
    {
+      synchronized (MyGraphicItemEventService.CLASS_LOCK_OBJECT) {
       Object[] listeners = listenerList.getListenerList();
       
       for (int i=0; i<listeners.length; i+=2) 
@@ -80,6 +88,7 @@ public class MyGraphicItemEventService
                ((MyGraphicItemEventListener)listeners[i+1]).rotate(evt);
             }               
          }
+      }
       }
    }   
 }

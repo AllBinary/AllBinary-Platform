@@ -22,6 +22,8 @@ import org.allbinary.util.BasicArrayListUtil;
 
 public class ThreadPool
 {
+    protected final Object lockObject = new Object();
+
     private static final String ROOT_NAME = "-PooledThread-";
     //private static int threadPoolID;
 
@@ -80,7 +82,7 @@ public class ThreadPool
     
     public void runTaskWithPriority(final PriorityRunnable task)
     {
-        synchronized (this) {
+        synchronized (this.lockObject) {
 
         if (!this.isAlive)
         {
@@ -115,7 +117,7 @@ public class ThreadPool
             }
             
 
-            this.notify();
+            this.lockObject.notify();
         }
         
         }
@@ -123,7 +125,7 @@ public class ThreadPool
     
     public void runTask(final Runnable task)
     {
-        synchronized (this) {
+        synchronized (this.lockObject) {
 
         if (!this.isAlive)
         {
@@ -137,7 +139,7 @@ public class ThreadPool
             //PreLogUtil.put("Add: ").append(task, this, this.threadPoolStrings.ADD_TASK);
 
             this.taskQueue.add(task);
-            this.notify();
+            this.lockObject.notify();
         }
         
         }
@@ -146,7 +148,7 @@ public class ThreadPool
     protected Runnable getTask()
             throws InterruptedException
     {
-        synchronized (this) {
+        synchronized (this.lockObject) {
             
         while (this.taskQueue.size() == 0)
         {
@@ -154,7 +156,7 @@ public class ThreadPool
             {
                 return this.NULL_RUNNABLE;
             }
-            this.wait();
+            this.lockObject.wait();
         }
         final Runnable runnable = (Runnable) this.taskQueue.removeAt(0);
         return runnable;
@@ -164,7 +166,7 @@ public class ThreadPool
 
     public void clear()
     {
-        synchronized (this) {
+        synchronized (this.lockObject) {
             
         if (this.isAlive)
         {
@@ -177,7 +179,7 @@ public class ThreadPool
     
     public void close()
     {
-        synchronized (this) {
+        synchronized (this.lockObject) {
 
         if (this.isAlive)
         {
@@ -193,12 +195,12 @@ public class ThreadPool
     public void join()
     {
 
-        synchronized (this)
+        synchronized (this.lockObject)
         {
             this.isAlive = false;
             //this.logUtil.putF("clear3", this, this.commonStrings.RUN);
             this.taskQueue.clear();
-            this.notifyAll();
+            this.lockObject.notifyAll();
         }
 
         /*

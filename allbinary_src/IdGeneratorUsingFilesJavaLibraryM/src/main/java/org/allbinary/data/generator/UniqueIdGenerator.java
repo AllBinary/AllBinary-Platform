@@ -29,6 +29,8 @@ import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 public class UniqueIdGenerator implements IdGeneratorInterface
 {
+    private final Object lockObject = new Object();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     public static final String EXT = ".unq";
@@ -63,14 +65,17 @@ public class UniqueIdGenerator implements IdGeneratorInterface
       }
    }
    
-   public synchronized void setFile(final String filePathName, final String name) throws Exception
+   public void setFile(final String filePathName, final String name) throws Exception
    {
+       synchronized (this.lockObject) {
        //uniqueIdFile=filePathName;
        this.newFile = AbFile.createAbFile(filePathName);
+       }
    }
    
-   public synchronized String getNext() throws IOException
+   public String getNext() throws IOException
    {
+       synchronized (this.lockObject) {
 	   AbDataInputStream idData = null;
 	   AbDataOutputStream idOutData = null;
       try
@@ -100,5 +105,6 @@ public class UniqueIdGenerator implements IdGeneratorInterface
     	  StreamUtil.getInstance().close(idData);
     	  StreamUtil.getInstance().close(idOutData);
       }      
+       }
    }
 }

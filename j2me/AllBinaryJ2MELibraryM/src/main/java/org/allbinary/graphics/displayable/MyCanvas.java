@@ -28,11 +28,13 @@ import org.allbinary.media.audio.Sound;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.logic.StdUtil;
+import org.allbinary.thread.SynchObject;
 import org.allbinary.util.ABStack;
 
 public class MyCanvas extends Canvas 
     implements DisplayableInterface, MyCommandInterface
 {
+    protected final SynchObject lockObject = new SynchObject();
 
     protected final LogUtil logUtil = LogUtil.getInstance();
 
@@ -107,36 +109,44 @@ public class MyCanvas extends Canvas
         return this.commandStack;
     }
 
-    public synchronized boolean isCommand(Command command)
+    public boolean isCommand(Command command)
     {
+        synchronized (this.lockObject) {
         return this.commandStack.contains(command);
+        }
     }
 
     @Override
-    public synchronized void addCommand(Command command)
+    public void addCommand(Command command)
     {
+        synchronized (this.lockObject) {
         if(!this.commandStack.contains(command))
         {
             this.commandStack.push(command);
             super.addCommand(command);
         }
+        }
     }
 
     @Override
-    public synchronized void removeCommand(Command command)
+    public void removeCommand(Command command)
     {
+        synchronized (this.lockObject) {
         //commandStack.remove(command);
         this.commandStack.removeElement(command);
         super.removeCommand(command);
+        }
     }
 
     @Override
-    public synchronized void removeAllCommands()
+    public void removeAllCommands()
     {
+        synchronized (this.lockObject) {
         int size = this.commandStack.size();
         for (int index = 0; index < size; index++)
         {
             super.removeCommand((Command) this.commandStack.pop());
+        }
         }
     }
 
@@ -152,9 +162,11 @@ public class MyCanvas extends Canvas
         return this.commandListener;
     }
 
-    public synchronized boolean isPaused()
+    public boolean isPaused()
     {
+        synchronized (this.lockObject) {
         return this.paused;
+        }
     }
 
     public void removePauseCommand()
@@ -162,21 +174,25 @@ public class MyCanvas extends Canvas
         this.removeCommand(MyCommandsFactory.getInstance().PAUSE_COMMAND);
     }
 
-    public synchronized void pause()
+    public void pause()
     {
+        synchronized (this.lockObject) {
         this.logUtil.putF(this.commonStrings.START, this, this.canvasStrings.PAUSE);
         this.removePauseCommand();
         this.addCommand(MyCommandsFactory.getInstance().RESUME_COMMAND);
         this.setPaused(true);
+        }
     }
 
-    public synchronized void unPause()
+    public void unPause()
     {
+        synchronized (this.lockObject) {
         this.logUtil.putF(this.commonStrings.START, this, this.canvasStrings.UN_PAUSE);
 
         this.removeCommand(MyCommandsFactory.getInstance().RESUME_COMMAND);
         this.addCommand(MyCommandsFactory.getInstance().PAUSE_COMMAND);
         this.setPaused(false);
+        }
     }
 
     protected void process() throws Exception

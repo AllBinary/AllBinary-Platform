@@ -21,11 +21,14 @@ import org.allbinary.input.automation.module.generic.configuration.profile.Gener
 import org.allbinary.input.automation.module.generic.constraints.NoImageComparatorConstraints;
 import org.allbinary.input.automation.module.generic.constraints.NoMotionRectangleConstraints;
 import org.allbinary.thread.RunnableInterface;
+import org.allbinary.thread.SynchObject;
 
 public class GenericModuleFactory 
     extends AbstractInputAutomationFactory
     //implements InputAutomationModuleFactoryInterface
 {
+    private final SynchObject lockObject = new SynchObject();
+
     private static String NAME = "Generic" + InputAutomationModuleData.MODULE_NAME_END;
         
     public GenericModuleFactory() throws Exception
@@ -33,8 +36,9 @@ public class GenericModuleFactory
         super(NAME, new GenericModuleConfigurationJPanel());
     }
         
-    public synchronized RunnableInterface getInstance() throws Exception
+    public RunnableInterface getInstance() throws Exception
     {
+        synchronized (this.lockObject) {
         GenericProfile genericProfile =
             ((GenericModuleConfigurationJPanel) 
             this.getConfigurationJPanel()).getSelectedGenericProfile();
@@ -48,5 +52,6 @@ public class GenericModuleFactory
                 genericProfile,
                 new NoMotionRectangleConstraints(), 
                 new NoImageComparatorConstraints());
+        }
     }
 }

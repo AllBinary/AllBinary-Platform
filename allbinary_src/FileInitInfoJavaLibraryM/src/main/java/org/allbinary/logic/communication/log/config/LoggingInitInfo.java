@@ -29,6 +29,8 @@ import org.w3c.dom.NodeList;
 
 public class LoggingInitInfo
 {
+   private static final Object CLASS_LOCK_OBJECT = new Object();
+
     //protected final LogUtil logUtil = LogUtil.getInstance();
 
    private static final String INITFILENAME = "logConfig.xml";
@@ -43,8 +45,9 @@ public class LoggingInitInfo
    {
    }
 
-   public synchronized static Document getDoc() throws Exception
+   public static Document getDoc() throws Exception
    {
+      synchronized (LoggingInitInfo.CLASS_LOCK_OBJECT) {
       //PreLogUtil.put("Webapp Path: " + URLGLOBALS.getWebappPath(), "LoggingInitInfo", "getDoc");
       //PreLogUtil.put("Package: " + PACKAGE, "LoggingInitInfo", "getDoc");
       final String path = URLGLOBALS.getWebappPath() + LoggingInitInfo.PACKAGE;
@@ -57,10 +60,12 @@ public class LoggingInitInfo
          DomDocumentHelper.create(new AbFileLocalInputStream(file));
       
       return document;
+      }
    }
    
-   public synchronized static void write() throws Exception
+   public static void write() throws Exception
    {
+      synchronized (LoggingInitInfo.CLASS_LOCK_OBJECT) {
       try
       {
          //write new logConfigFile
@@ -71,10 +76,12 @@ public class LoggingInitInfo
       {
 	 throw e;
       }
+      }
    }
    
-   private synchronized static void read() throws Exception
+   private static void read() throws Exception
    {
+      synchronized (LoggingInitInfo.CLASS_LOCK_OBJECT) {
       try
       {
          final Document document = LoggingInitInfo.getDoc();
@@ -103,15 +110,19 @@ public class LoggingInitInfo
       {
          throw e;
       }
+      }
    }
    
-   public synchronized static void setHasRead(boolean value)
+   public static void setHasRead(boolean value)
    {
+      synchronized (LoggingInitInfo.CLASS_LOCK_OBJECT) {
       LoggingInitInfo.hasRead = value;
+      }
    }
    
-   private synchronized static void updateIfNeeded() throws Exception
+   private static void updateIfNeeded() throws Exception
    {
+      synchronized (LoggingInitInfo.CLASS_LOCK_OBJECT) {
       if(!LoggingInitInfo.hasRead)
       {
 	 LoggingInitInfo.read();
@@ -120,6 +131,7 @@ public class LoggingInitInfo
 	 {
 	    throw new Exception("Read Failed");
 	 }
+      }
       }
    }
    
@@ -135,9 +147,11 @@ public class LoggingInitInfo
       }
    }
    
-   public synchronized static void set(BasicArrayList logConfigInfoVector)
+   public static void set(BasicArrayList logConfigInfoVector)
    {
+      synchronized (LoggingInitInfo.CLASS_LOCK_OBJECT) {
       LoggingInitInfo.logConfigInfoList = logConfigInfoVector;
+      }
    }
 
    public static BasicArrayList get() throws Exception

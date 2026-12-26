@@ -26,6 +26,8 @@ import org.allbinary.util.BasicArrayListD;
 //BasicPlayerMIDP2JavaLibrary
 public class BasicPlayer implements Player, TimeBaseInterface, Controllable2
 {
+   protected final Object lockObject = new Object();
+
    public static String CONTROL_TYPE = "ToneControl";
    
    protected final BasicArrayList listenersList = new BasicArrayListD();
@@ -61,10 +63,12 @@ public class BasicPlayer implements Player, TimeBaseInterface, Controllable2
    {
    }
    
-   public synchronized void addPlayerListener(PlayerListener playerListener)
+   public void addPlayerListener(PlayerListener playerListener)
    {
+      synchronized (this.lockObject) {
       if(!this.listenersList.contains(playerListener)) {
           this.listenersList.add(playerListener);
+      }
       }
    }
 
@@ -78,9 +82,11 @@ public class BasicPlayer implements Player, TimeBaseInterface, Controllable2
       return this.stateP;
    }
 
-   public synchronized void setState(int state)
+   public void setState(int state)
    {
+      synchronized (this.lockObject) {
       this.stateP = state;
+      }
    }
 
    public long getDuration()
@@ -98,9 +104,11 @@ public class BasicPlayer implements Player, TimeBaseInterface, Controllable2
       return this.timeBase;
    }
    
-   public synchronized void setTimeBase(TimeBase timeBase)
+   public void setTimeBase(TimeBase timeBase)
    {
+      synchronized (this.lockObject) {
       this.timeBase = timeBase;
+      }
    }
    
    public void deallocate()
@@ -115,9 +123,11 @@ public class BasicPlayer implements Player, TimeBaseInterface, Controllable2
    {
    }
       
-   public synchronized void setLoopCount(int count)
+   public void setLoopCount(int count)
    {
+      synchronized (this.lockObject) {
       this.loopCountP = count;
+      }
    }
    
    protected int getLoopCount()
@@ -125,19 +135,25 @@ public class BasicPlayer implements Player, TimeBaseInterface, Controllable2
       return this.loopCountP;
    }
 
-   public synchronized long setMediaTime(long now) throws MediaException
+   public long setMediaTime(long now) throws MediaException
    {
+      synchronized (this.lockObject) {
       return 0;
+      }
    }
    
-   public synchronized void start() throws MediaException
+   public void start() throws MediaException
    {
+      synchronized (this.lockObject) {
       this.setState(Player.STARTED);
+      }
    }
    
-   public synchronized void stop() throws MediaException
+   public void stop() throws MediaException
    {
+      synchronized (this.lockObject) {
       this.setState(Player.PREFETCHED);
+      }
    }
    
    public void setVolume(final int leftVolume, final int rightVolume) {

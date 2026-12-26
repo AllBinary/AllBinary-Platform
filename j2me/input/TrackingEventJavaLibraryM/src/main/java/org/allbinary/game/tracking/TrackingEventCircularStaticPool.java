@@ -15,9 +15,12 @@ package org.allbinary.game.tracking;
 
 import org.allbinary.layer.AllBinaryLayer;
 import org.allbinary.logic.util.event.AllBinaryEventCircularPool;
+import org.allbinary.thread.SynchObject;
 
 public class TrackingEventCircularStaticPool 
 {
+    private final SynchObject lockObject = new SynchObject();
+
     private static TrackingEventCircularStaticPool instance = 
         new TrackingEventCircularStaticPool();
     
@@ -34,13 +37,15 @@ public class TrackingEventCircularStaticPool
         this.EVENT_POOL.initAllBinaryEventCircularPool(new TrackingEventFactory());
     }
     
-    public synchronized TrackingEvent getNextInstance(AllBinaryLayer layerInterface)
+    public TrackingEvent getNextInstance(AllBinaryLayer layerInterface)
           throws Exception
     {
+    	synchronized (this.lockObject) {
     	TrackingEvent trackingEvent = (TrackingEvent) this.EVENT_POOL.getNextInstance();
 
     	trackingEvent.setLayerInterfaceForCircularStaticPool(layerInterface);
 
         return trackingEvent;
+    	}
     }
 }

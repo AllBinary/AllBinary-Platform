@@ -17,9 +17,12 @@ import org.allbinary.game.combat.weapon.WeaponProperties;
 import org.allbinary.game.score.ScoreableInterface;
 import org.allbinary.graphics.RelativeRelationship;
 import org.allbinary.layer.AllBinaryLayer;
+import org.allbinary.thread.SynchObject;
 
 public class BasicWeaponPartCircularPool 
 {
+    private final SynchObject lockObject = new SynchObject();
+
     public static final BasicWeaponPartCircularPool NULL_BASIC_WEAPON_PART_CIRCULAR_POOL = new BasicWeaponPartCircularPool();
     
    //private CircularIndexUtil circularIndexUtil;
@@ -41,13 +44,14 @@ public class BasicWeaponPartCircularPool
       */
    }
 
-   public synchronized BasicWeaponPart getInstance(
+   public BasicWeaponPart getInstance(
            final AllBinaryLayer sourceLayerInterface,
            final WeaponProperties weaponProperties, 
            final ScoreableInterface scoreableInterface,
            final RelativeRelationship relativeRelationship
            )
            throws Exception {
+      synchronized (this.lockObject) {
 
       //BasicWeaponPart basicWeaponPart = (BasicWeaponPart) VECTOR_GRAPHIC_ARRAY[this.circularIndexUtil.getIndex()];
 
@@ -56,5 +60,6 @@ public class BasicWeaponPartCircularPool
       //this.circularIndexUtil.next();
 
       return this.basicWeaponPart;
+      }
    }
 }

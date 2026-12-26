@@ -56,10 +56,12 @@ public class UpKeyEventHandlerBase extends BasicEventHandler
     }
     
     @Override
-    public synchronized void removeListener(EventListenerInterface eventListenerInterface)
+    public void removeListener(EventListenerInterface eventListenerInterface)
    {
+       synchronized (this.lockObject) {
        this.list.remove(eventListenerInterface);
        super.removeListener(eventListenerInterface);
+       }
    }
 
    public void fireEventForInteger(final Integer eventObject) throws Exception

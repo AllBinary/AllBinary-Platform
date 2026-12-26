@@ -22,10 +22,13 @@ import org.allbinary.logic.string.StringUtil;
 import org.allbinary.logic.string.StringValidationUtil;
 import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
 import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
+import org.allbinary.thread.SynchObject;
 
 //Used to correct user input for paths
 public class AbPathUtilOld
 {
+    private final SynchObject lockObject = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
   
     private static final AbPathUtilOld instance = new AbPathUtilOld();
@@ -187,8 +190,9 @@ public class AbPathUtilOld
       return path;
    }
    
-   public synchronized String getNameFromPath(String categoryPath)
+   public String getNameFromPath(String categoryPath)
    {
+      synchronized (this.lockObject) {
       int endIndex = categoryPath.lastIndexOf(this.abPathData.SEPARATOR);
       
       if(endIndex < 0)
@@ -209,10 +213,12 @@ public class AbPathUtilOld
          String categoryName = categoryPath.substring(endIndex + 1);
          return categoryName;
       }
+      }
    }
 
-   public synchronized AbPath removeNameFromPath(String categoryPath) throws Exception
+   public AbPath removeNameFromPath(String categoryPath) throws Exception
    {   
+      synchronized (this.lockObject) {
       int endIndex = categoryPath.lastIndexOf(this.abPathData.SEPARATOR);
 
       if(endIndex < 0)
@@ -234,6 +240,7 @@ public class AbPathUtilOld
       {
          String categoryName = categoryPath.substring(0, endIndex);
          return new AbPath(categoryName, StringUtil.getInstance().EMPTY_STRING);
+      }
       }
    }
 }

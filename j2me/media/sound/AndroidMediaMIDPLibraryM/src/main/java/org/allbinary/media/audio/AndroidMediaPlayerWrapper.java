@@ -104,10 +104,12 @@ public class AndroidMediaPlayerWrapper extends BasicPlayer
     }
     
     @Override
-    public synchronized void addPlayerListener(PlayerListener playerListener)
+    public void addPlayerListener(PlayerListener playerListener)
     {
+        synchronized (this.lockObject) {
         //mediaPlayerHelper = new AndroidMediaPlayerWrapperListener(this, 1);
         super.addPlayerListener(playerListener);
+        }
     }
 
     @Override
@@ -145,8 +147,9 @@ public class AndroidMediaPlayerWrapper extends BasicPlayer
     }
 
     @Override
-    public synchronized void start() throws MediaException
+    public void start() throws MediaException
     {
+        synchronized (this.lockObject) {
         try
         {
             // this.logUtil.putF(this.commonStrings.START, this, CommonStrings.getInstance());
@@ -175,11 +178,13 @@ public class AndroidMediaPlayerWrapper extends BasicPlayer
         {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.START_METHOD_NAME, e);
         }
+        }
     }
 
     @Override
-    public synchronized void stop() throws MediaException
+    public void stop() throws MediaException
     {
+        synchronized (this.lockObject) {
         try
         {
             this.mediaPlayer.stop();
@@ -189,6 +194,7 @@ public class AndroidMediaPlayerWrapper extends BasicPlayer
         catch (Exception e)
         {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "stop", e);
+        }
         }
     }
 

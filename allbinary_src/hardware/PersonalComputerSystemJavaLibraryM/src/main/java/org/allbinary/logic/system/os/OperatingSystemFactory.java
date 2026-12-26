@@ -27,6 +27,8 @@ import org.allbinary.string.CommonStrings;
 
 public class OperatingSystemFactory
 {
+    private final Object lockObject = new Object();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     private static final OperatingSystemFactory instance = new OperatingSystemFactory();
@@ -48,8 +50,9 @@ public class OperatingSystemFactory
     {
     }
     
-    public synchronized GenericOperatingSystem getOperatingSystemInstance() //throws Exception
+    public GenericOperatingSystem getOperatingSystemInstance() //throws Exception
     {
+        synchronized (this.lockObject) {
         try
         {
             final OperatingSystems operatingSystems = OperatingSystems.getInstance();
@@ -113,6 +116,7 @@ public class OperatingSystemFactory
             }
             //throw e;
             return NoOperatingSystem.NO_OPERATING_SYSTEM;
+        }
         }
     }
 }

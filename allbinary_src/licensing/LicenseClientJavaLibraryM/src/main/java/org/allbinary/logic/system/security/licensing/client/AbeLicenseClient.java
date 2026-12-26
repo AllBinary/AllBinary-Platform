@@ -22,10 +22,13 @@ import org.allbinary.logic.string.StringValidationUtil;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.logic.system.security.licensing.AbeLicenseInterface;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.thread.SynchObject;
 import org.allbinary.util.BasicArrayList;
 
 public class AbeLicenseClient
 {
+    private final SynchObject lockObject = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     private final CommonStrings commonStrings = CommonStrings.getInstance();
@@ -37,8 +40,9 @@ public class AbeLicenseClient
       
    }
     
-   public synchronized AbeLicenseInterface get(final AbeClientInformationInterface abeClientInformation) throws Exception
+   public AbeLicenseInterface get(final AbeClientInformationInterface abeClientInformation) throws Exception
    {
+      synchronized (this.lockObject) {
       try
       {
          //if(org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING.contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory.getInstance().LICENSING))
@@ -97,6 +101,7 @@ public class AbeLicenseClient
             //this.logUtil.put("Unknown License Retrieval Failure", this, this.commonStrings.GET, e);
          //}
          throw e;
+      }
       }
    }   
 }

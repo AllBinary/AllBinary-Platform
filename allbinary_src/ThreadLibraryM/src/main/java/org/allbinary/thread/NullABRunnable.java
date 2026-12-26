@@ -29,9 +29,11 @@ public class NullABRunnable extends ABRunnable {
     }
     
     @Override
-    public synchronized boolean isRunning()
+    public boolean isRunning()
     {
+        synchronized (this.lockObject) {
         return false;
+        }
     }
     
 }

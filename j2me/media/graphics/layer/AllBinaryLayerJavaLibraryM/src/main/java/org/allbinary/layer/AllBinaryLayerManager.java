@@ -16,10 +16,12 @@ package org.allbinary.layer;
 
 import org.allbinary.layer.event.LayerManagerEvent;
 import org.allbinary.layer.event.LayerManagerEventHandler;
+import org.allbinary.thread.SynchObject;
 
 
 public class AllBinaryLayerManager extends LayerManager
 {
+    private final SynchObject lockObject = new SynchObject();
 
     //private final CommonLabels commonLabels = CommonLabels.getInstance();
     
@@ -113,9 +115,10 @@ public class AllBinaryLayerManager extends LayerManager
     }
 
     @Override
-    public synchronized void remove(final AllBinaryLayer layerInterface)
+    public void remove(final AllBinaryLayer layerInterface)
         throws Exception
     {
+        synchronized (this.lockObject) {
         //this.logUtil.putF("Remove: " + layerInterface, this, "remove");
         
         this.deleteLayerManagerEvent.setLayerInterface(layerInterface);
@@ -135,6 +138,7 @@ public class AllBinaryLayerManager extends LayerManager
         super.remove(layerInterface);
         
         //PrelogUtil.putF("Remove: " + layerInterface + " Size: " + this.getSize(), this, "remove");
+        }
     }
 
     public void process() throws Exception

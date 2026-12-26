@@ -17,8 +17,10 @@ import org.allbinary.game.input.InputFactory;
 import org.allbinary.input.motion.gesture.MotionGestureInput;
 import org.allbinary.input.motion.gesture.TouchMotionGestureFactory;
 import org.allbinary.logic.util.event.AllBinaryEventCircularPool;
+import org.allbinary.thread.SynchObject;
 
 public class MotionEventCircularPool {
+    private final SynchObject lockObject = new SynchObject();
 
     public static MotionEventCircularPool createPool(int id)
     {
@@ -35,9 +37,11 @@ public class MotionEventCircularPool {
         this.eventPool.initAllBinaryEventCircularPool(new MotionEventFactory(this.eventPool, id));
     }
     
-    public synchronized MotionGestureEvent getInstance(MotionGestureInput motionGestureInput)
+    public MotionGestureEvent getInstance(MotionGestureInput motionGestureInput)
           throws Exception
     {
+        synchronized (this.lockObject) {
         return (MotionGestureEvent) this.eventPool.getInstance(motionGestureInput.getId() - this.MIN);
+        }
     }
 }

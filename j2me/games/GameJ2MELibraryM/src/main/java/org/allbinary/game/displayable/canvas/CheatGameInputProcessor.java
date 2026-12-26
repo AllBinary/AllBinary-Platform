@@ -47,8 +47,9 @@ public class CheatGameInputProcessor extends PlayerGameInput
 //    public static int z;
 
     @Override    
-    public synchronized void update()
+    public void update()
     {
+        synchronized (this.lockObject) {
         try
         {
             final AllBinaryGameLayerManager gameLayerManager = this.gameCanvas.getLayerManager();
@@ -132,6 +133,7 @@ public class CheatGameInputProcessor extends PlayerGameInput
         catch (Exception e)
         {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.UPDATE, e);
+        }
         }
     }
 

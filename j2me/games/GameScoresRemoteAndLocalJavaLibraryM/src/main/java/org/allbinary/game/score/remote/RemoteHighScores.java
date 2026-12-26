@@ -27,10 +27,12 @@ import org.allbinary.logic.system.SoftwareInformation;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.string.CommonLabels;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.thread.SynchObject;
 import org.allbinary.util.ABHashtable;
 import org.allbinary.util.EnumerationUtil;
 
 public class RemoteHighScores extends HighScores {
+    private static final SynchObject CLASS_LOCK_OBJECT = new SynchObject();
     
     protected final LogUtil logUtil = LogUtil.getInstance();
 
@@ -62,17 +64,20 @@ public class RemoteHighScores extends HighScores {
         }
     }
 
-    public static synchronized HighScores getInstance(
+    public static HighScores getInstance(
         final AbeClientInformationInterface abeClientInformation, 
         final SoftwareInformation softwareInformation, final GameInfo gameInfo,
         final String heading, final String columnTwoHeading, final Boolean isAscending) {
+        synchronized (RemoteHighScores.CLASS_LOCK_OBJECT) {
         return RemoteHighScores.getInstancePreload(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, true);
+        }
     }
     
-    public static synchronized HighScores getInstancePreload(
+    public static HighScores getInstancePreload(
         final AbeClientInformationInterface abeClientInformation, 
         final SoftwareInformation softwareInformation, final GameInfo gameInfo,
         final String heading, final String columnTwoHeading, final Boolean isAscending, final boolean preload) {
+        synchronized (RemoteHighScores.CLASS_LOCK_OBJECT) {
         final LogUtil logUtil = LogUtil.getInstance();
         try {
             HighScores highScores = (HighScores) RemoteHighScores.hashTable.get(gameInfo);
@@ -90,6 +95,7 @@ public class RemoteHighScores extends HighScores {
             final CommonStrings commonStrings = CommonStrings.getInstance();
             logUtil.put(commonStrings.EXCEPTION, RemoteErrorHighScoresSingletonFactory.getInstance(), commonStrings.GET_INSTANCE, e);
             return RemoteErrorHighScoresSingletonFactory.getInstance();
+        }
         }
     }
 

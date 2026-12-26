@@ -68,14 +68,18 @@ public class ImageComparisonSearchWorker
             (ImageComparisonResultsEvent) allBinaryEventObject);
     }
     
-    public synchronized boolean isRunning()
+    public boolean isRunning()
     {
+        synchronized (this.lockObject) {
         return this.running;
+        }
     }
     
-    public synchronized void setRunning(boolean running)
+    public void setRunning(boolean running)
     {
+        synchronized (this.lockObject) {
         this.running = running;
+        }
     }
         
     public void run()

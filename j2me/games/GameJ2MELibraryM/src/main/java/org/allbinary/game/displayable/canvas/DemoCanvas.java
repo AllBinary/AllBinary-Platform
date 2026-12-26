@@ -546,23 +546,27 @@ public class DemoCanvas extends RunnableCanvas
     }
 
     @Override
-    public synchronized void pause()
+    public void pause()
     {
+        synchronized (this.lockObject) {
         this.close();
 
         this.setPaused(true);
         this.gameRunnable = NullWaitGameRunnable.getInstance();
         this.gameCanvas.pause();
+        }
     }
 
     @Override
-    public synchronized void unPause()
+    public void unPause()
     {
+        synchronized (this.lockObject) {
         this.open();
 
         this.gameCanvas.unPause();
         this.gameRunnable = this.gameCanvas.gameRunnable;
         this.setPaused(false);
+        }
     }
 
     @Override
@@ -650,9 +654,11 @@ public class DemoCanvas extends RunnableCanvas
     }
     
     @Override
-    public synchronized void processGameOver()
+    public void processGameOver()
     {
+        synchronized (this.lockObject) {
         this.logUtil.putF("Not Implemented since not a game", this, "setGameOver");
+        }
     }
     
     protected void demoStateChange()

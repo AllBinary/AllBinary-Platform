@@ -23,12 +23,15 @@ import org.allbinary.logic.java.bool.BooleanFactory;
 import org.allbinary.logic.system.security.crypt.jcehelper.NoCrypt;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.thread.SynchObject;
 import org.allbinary.util.ABHashtable;
 import org.allbinary.util.HashtableUtil;
 
 public class RemoteHighScoresSubmissionProcessor
         implements RemoteHighScoresSubmissionProcessorInterface
 {
+    private final SynchObject lockObject = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     protected final CommonStrings commonStrings = CommonStrings.getInstance();
@@ -40,8 +43,9 @@ public class RemoteHighScoresSubmissionProcessor
     }
 
     //String customerUserName, 
-    public synchronized void process(final RemoteHighScores remoteHighScores, final AbeClientInformationInterface abeClientInformation, final HighScore highScore)
+    public void process(final RemoteHighScores remoteHighScores, final AbeClientInformationInterface abeClientInformation, final HighScore highScore)
     {
+        synchronized (this.lockObject) {
         try
         {
             this.logUtil.putF("Begin Remote HighScores Submission", this, this.commonStrings.PROCESS);
@@ -91,6 +95,7 @@ public class RemoteHighScoresSubmissionProcessor
         catch (Exception e)
         {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, e);
+        }
         }
     }
 }

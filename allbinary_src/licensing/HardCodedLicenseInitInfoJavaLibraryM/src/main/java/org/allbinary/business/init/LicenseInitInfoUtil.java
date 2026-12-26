@@ -13,8 +13,12 @@
 */
 package org.allbinary.business.init;
 
+import org.allbinary.thread.SynchObject;
+
 public class LicenseInitInfoUtil
 {
+    private final SynchObject lockObject = new SynchObject();
+
     private static final LicenseInitInfoUtil instance = new LicenseInitInfoUtil();
 
     public static LicenseInitInfoUtil getInstance()
@@ -28,22 +32,28 @@ public class LicenseInitInfoUtil
 
     private final String OFFICIAL_ALLBINARY_SERVICES_SERVER = "https://services.allbinary.com/LicServ/serverssl.php";
 
-    public synchronized void setFilePath(String filePath)
+    public void setFilePath(String filePath)
     {
+        synchronized (this.lockObject) {
+        }
     }
 
     private LicenseInitInfoUtil()
     {
     }
 
-    public synchronized void write(LicenseInitInfo initData)
+    public void write(LicenseInitInfo initData)
             throws Exception
     {
+        synchronized (this.lockObject) {
+        }
     }
 
-    public synchronized LicenseInitInfo read() throws Exception
+    public LicenseInitInfo read() throws Exception
     {
+        synchronized (this.lockObject) {
         return this.readAgain(0);
+        }
     }
 
     //This does not work on Android LOL
@@ -57,9 +67,10 @@ public class LicenseInitInfoUtil
     }
     */
 
-    public synchronized LicenseInitInfo readAgain(int initializeCounter)
+    public LicenseInitInfo readAgain(int initializeCounter)
             throws Exception
     {
+        synchronized (this.lockObject) {
         LicenseInitInfo licenseInitInfo = new LicenseInitInfo();
         licenseInitInfo.clearServers();
 
@@ -67,5 +78,6 @@ public class LicenseInitInfoUtil
         licenseInitInfo.addServer(this.OFFICIAL_ALLBINARY_SERVICES_SERVER);
 
         return licenseInitInfo;
+        }
     }
 }

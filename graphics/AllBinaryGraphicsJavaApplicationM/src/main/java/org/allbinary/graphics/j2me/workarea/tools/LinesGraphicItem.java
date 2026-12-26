@@ -33,6 +33,7 @@ import org.allbinary.logic.StdUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.math.PositionStrings;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.thread.SynchObject;
 import org.allbinary.util.BasicArrayList;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
@@ -41,6 +42,8 @@ import java.awt.event.MouseEvent;
 
 public class LinesGraphicItem implements GraphicItemInterface
 {
+    private final SynchObject lockObject = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     private final CommonStrings commonStrings = CommonStrings.getInstance();
@@ -181,8 +184,9 @@ public class LinesGraphicItem implements GraphicItemInterface
       return LinesGraphicItem.NAME;
    }
 
-   private synchronized void addPoint(NodeList pointNodes) throws Exception
+   private void addPoint(NodeList pointNodes) throws Exception
    {
+       synchronized (this.lockObject) {
        BasicArrayList list = DomHelper.getInstance().getWithoutTextNodes(pointNodes);
 
        Node xNode = DomHelper.getInstance().searchNodeList(PositionStrings.getInstance().X, list);
@@ -196,20 +200,24 @@ public class LinesGraphicItem implements GraphicItemInterface
        GPoint point = PointFactory.getInstance().createXY(xInteger.intValue(), yInteger.intValue());
 
        this.addPoint(point);
+       }
    }
 
-   public synchronized void addPoint(GPoint point)
+   public void addPoint(GPoint point)
    {
+      synchronized (this.lockObject) {
       this.points.getPoints().add(point);
       
       this.logUtil.putF(point.toString(), this, "addPoint");
       
       this.pointTreeNodeVector.add(new DefaultMutableTreeNode(point.toString()));
       this.treeNode.add((DefaultMutableTreeNode) this.pointTreeNodeVector.get(this.pointTreeNodeVector.size()-1));
+      }
    }
 
-   public synchronized GPoint removePoint()
+   public GPoint removePoint()
    {
+      synchronized (this.lockObject) {
       GPoint point = null;
       if (this.points.getSize() > 0)
       {
@@ -224,6 +232,7 @@ public class LinesGraphicItem implements GraphicItemInterface
          }
       }
       return point;
+      }
    }
 
    public boolean isActive()

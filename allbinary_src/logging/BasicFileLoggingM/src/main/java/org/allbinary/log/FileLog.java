@@ -26,6 +26,8 @@ import org.allbinary.logic.string.StringMaker;
 
 public class FileLog
 {
+    private static final Object CLASS_LOCK_OBJECT = new Object();
+
     private static final StringUtil stringUtil = StringUtil.getInstance();
 
    private static final long logLength = 33000000;  // 33MB
@@ -45,8 +47,9 @@ public class FileLog
    {
    }
    
-   public static synchronized boolean createLogFile()
+   public static boolean createLogFile()
    {
+      synchronized (FileLog.CLASS_LOCK_OBJECT) {
       try
       {
          FileLog.logFile = new File(logPath, fileName);
@@ -69,10 +72,12 @@ public class FileLog
          System.out.println("Error Creating Log: " + e);
          return false;
       }
+      }
    }
    
-   private static synchronized boolean createLogFileBackup()
+   private static boolean createLogFileBackup()
    {
+      synchronized (FileLog.CLASS_LOCK_OBJECT) {
       try
       {
           final StringMaker stringMaker = new StringMaker();
@@ -112,22 +117,26 @@ public class FileLog
          System.out.println("Error Creating Backup: " + e);
          return false;
       }
+      }
    }
    
-   public synchronized static String put(
+   public static String put(
    String specialMessage,
    Object object,
    String functionName)
    {
+      synchronized (FileLog.CLASS_LOCK_OBJECT) {
       return FileLog.put(specialMessage,object,functionName,null);
+      }
    }
    
-   public synchronized static String put(
+   public static String put(
    String specialMessage,
    Object object,
    String functionName,
    Throwable exception)
    {
+      synchronized (FileLog.CLASS_LOCK_OBJECT) {
       
       try
       {
@@ -168,22 +177,26 @@ public class FileLog
       {
          return new String("Error: " + e);
       }
+      }
    }
 
-   public synchronized static String put(
+   public static String put(
    final String specialMessage,
    final String className,
    final String functionName)
    {
+      synchronized (FileLog.CLASS_LOCK_OBJECT) {
       return FileLog.put(specialMessage, className, functionName, null);
+      }
    }
    
-   public synchronized static String put(
+   public static String put(
    String specialMessage, 
    final String className,
    String functionName,
    final Exception exception)
    {      
+      synchronized (FileLog.CLASS_LOCK_OBJECT) {
       try
       {
          if(FileLog.firstTime==true)
@@ -219,6 +232,7 @@ public class FileLog
       catch (Exception e)
       {
          return new String("Error: " + e);
+      }
       }
    }
    

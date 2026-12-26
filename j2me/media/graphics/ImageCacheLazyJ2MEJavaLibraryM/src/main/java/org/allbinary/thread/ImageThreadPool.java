@@ -36,11 +36,13 @@ public class ImageThreadPool extends ThreadPool
     }
 
     @Override
-    public synchronized void runTask(Runnable task)
+    public void runTask(Runnable task)
     {
+        synchronized (this.lockObject) {
         //this.logUtil.putF(new StringMaker().append(task).append(System.currentTimeMillis()).toString(), this, this.threadPoolStrings.ADD_TASK);
 
         super.runTask(task);
+        }
     }
 
     @Override

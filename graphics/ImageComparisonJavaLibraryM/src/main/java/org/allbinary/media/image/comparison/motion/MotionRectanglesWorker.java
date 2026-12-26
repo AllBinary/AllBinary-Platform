@@ -60,14 +60,18 @@ public class MotionRectanglesWorker
         this.onImageComparisonResultsEvent((ImageComparisonResultsEvent) allBinaryEventObject);
     }
     
-    public synchronized boolean isRunning()
+    public boolean isRunning()
     {
+        synchronized (this.lockObject) {
         return this.running;
+        }
     }
     
-    public synchronized void setRunning(final boolean running)
+    public void setRunning(final boolean running)
     {
+        synchronized (this.lockObject) {
         this.running = running;
+        }
     }
         
     public void run()

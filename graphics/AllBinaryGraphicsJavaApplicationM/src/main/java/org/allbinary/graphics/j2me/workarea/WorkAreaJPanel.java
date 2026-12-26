@@ -46,6 +46,8 @@ public class WorkAreaJPanel
         extends JPanel
         implements WorkAreaJPanelInterface, MyCanvasEventListener, EventListener, Runnable
 {
+    private final Object lockObject = new Object[0];
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     //linked list of CanvasJPanels
@@ -200,19 +202,25 @@ public class WorkAreaJPanel
         return canvasJPanelHashMap;
     }
 
-    public synchronized void play()
+    public void play()
     {
+        synchronized (this.lockObject) {
         this.isPlaying = true;
+        }
     }
 
-    public synchronized void stop()
+    public void stop()
     {
+        synchronized (this.lockObject) {
         this.isPlaying = false;
+        }
     }
 
-    public synchronized boolean isPlaying()
+    public boolean isPlaying()
     {
+        synchronized (this.lockObject) {
         return this.isPlaying;
+        }
     }
 
     public String getName()
@@ -331,8 +339,9 @@ public class WorkAreaJPanel
         this.initDuplicate(newCanvasJPanel);
     }
 
-    private synchronized void select(int index)
+    private void select(int index)
     {
+        synchronized (this.lockObject) {
         if (index < this.canvasJPanelList.size())
         {
             CanvasJPanel canvasJPanel = (CanvasJPanel) this.canvasJPanelList.get(index);
@@ -345,6 +354,7 @@ public class WorkAreaJPanel
                 this.canvasHolderJPanel.repaint();
                 canvasJPanel.repaint();
             }
+        }
         }
     }
 

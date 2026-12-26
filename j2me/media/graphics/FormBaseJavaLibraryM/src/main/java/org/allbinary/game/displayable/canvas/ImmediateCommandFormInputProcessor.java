@@ -41,8 +41,9 @@ public class ImmediateCommandFormInputProcessor
     }
 
     @Override
-    public synchronized void onPressGameKeyEvent(GameKeyEvent gameKeyEvent)
+    public void onPressGameKeyEvent(GameKeyEvent gameKeyEvent)
     {
+        synchronized (this.lockObject) {
         try
         {
             //this.logUtil.putF(this.commonStrings.START, this, "onPressGameKeyEvent: " + gameKeyEvent.getSourceId());
@@ -60,11 +61,13 @@ public class ImmediateCommandFormInputProcessor
         {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.gameInputStrings.ON_PRESS_GAME_KEY, e);
         }
+        }
     }
     
     @Override
-    public synchronized void onDownGameKeyEvent(GameKeyEvent gameKeyEvent)
+    public void onDownGameKeyEvent(GameKeyEvent gameKeyEvent)
     {
+        synchronized (this.lockObject) {
         try
         {
             //this.logUtil.putF(this.commonStrings.START, this, "onDownGameKeyEvent: " + gameKeyEvent.getSourceId());
@@ -82,11 +85,13 @@ public class ImmediateCommandFormInputProcessor
         {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.gameInputStrings.ON_DOWN_GAME_KEY, e);
         }
+        }
     }
 
     @Override
-    public synchronized void onUpGameKeyEvent(GameKeyEvent gameKeyEvent)
+    public void onUpGameKeyEvent(GameKeyEvent gameKeyEvent)
     {
+        synchronized (this.lockObject) {
         try
         {
             //this.logUtil.putF(this.commonStrings.START, this, "onUpGameKeyEvent: " + gameKeyEvent.getSourceId());
@@ -103,6 +108,7 @@ public class ImmediateCommandFormInputProcessor
         catch (Exception e)
         {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.gameInputStrings.ON_UP_GAME_KEY, e);
+        }
         }
     }
 

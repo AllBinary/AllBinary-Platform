@@ -62,12 +62,14 @@ public class DownGameKeyEventHandlerBase extends BasicEventHandler {
     }
 
     @Override
-    public synchronized void removeListener(EventListenerInterface eventListenerInterface) {
+    public void removeListener(EventListenerInterface eventListenerInterface) {
+        synchronized (this.lockObject) {
 
         this.list.remove(eventListenerInterface);
         super.removeListener(eventListenerInterface);
         
         //ForcedLogUtil.log(this.toString(), commonStrings.REMOVE_LISTENER);
+        }
     }
 
     @Override

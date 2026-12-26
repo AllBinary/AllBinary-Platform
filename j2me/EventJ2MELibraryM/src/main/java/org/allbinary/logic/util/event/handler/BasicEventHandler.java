@@ -31,6 +31,8 @@ import jsinterop.annotations.JsProperty;
 @JsType
 public class BasicEventHandler implements BasicEventHandlerInterface
 {
+    protected final Object lockObject = new Object();
+
     @JsProperty
     protected final LogUtil logUtil = LogUtil.getInstance();
 

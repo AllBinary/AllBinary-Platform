@@ -27,6 +27,8 @@ import org.allbinary.time.TimeDelayHelper;
 //BasicPlayer
 public class PlayerComposite implements Controllable, Player
 {
+    private final Object lockObject = new Object();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     private final CommonStrings commonStrings = CommonStrings.getInstance();
@@ -53,9 +55,11 @@ public class PlayerComposite implements Controllable, Player
      */
 
     @Override
-    public synchronized void addPlayerListener(PlayerListener playerListener)
+    public void addPlayerListener(PlayerListener playerListener)
     {
+        synchronized (this.lockObject) {
         this.player.addPlayerListener(playerListener);
+        }
     }
 
     @Override

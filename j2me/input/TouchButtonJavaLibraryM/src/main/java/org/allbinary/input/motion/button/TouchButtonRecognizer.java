@@ -20,10 +20,13 @@ import org.allbinary.graphics.GPoint;
 import org.allbinary.graphics.Rectangle;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.math.RectangleCollisionUtil;
+import org.allbinary.thread.SynchObject;
 import org.allbinary.util.BasicArrayList;
 
 public class TouchButtonRecognizer
 {
+    private final SynchObject lockObject = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     private final RectangleCollisionUtil rectangleCollisionUtil = RectangleCollisionUtil.getInstance();
@@ -98,9 +101,10 @@ public class TouchButtonRecognizer
         this.currentlyPressedTouchButtonSingleton.remove(touchButtonInput);
     }
 
-    public synchronized boolean releaseTouchButtonInput(int x, int y, int deviceId)
+    public boolean releaseTouchButtonInput(int x, int y, int deviceId)
         throws Exception
     {
+        synchronized (this.lockObject) {
       //TWB - Debugging
         //this.currentlyPressedTouchButtonSingleton.clearLog(x, y);
         
@@ -155,11 +159,13 @@ public class TouchButtonRecognizer
         }
         
         return false;
+        }
     }
     
-    public synchronized boolean pressTouchButtonInput(final int x, final int y, final int deviceId)
+    public boolean pressTouchButtonInput(final int x, final int y, final int deviceId)
         throws Exception
     {
+        synchronized (this.lockObject) {
         //this.logUtil.putF(CommonLabels.getInstance().CURRENT + x + commonStrings.SPACE + y, this, "processTouchButtonInput");
         
         /*
@@ -239,6 +245,7 @@ public class TouchButtonRecognizer
             }
         }
         return false;
+        }
     }
 
 }

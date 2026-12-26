@@ -32,10 +32,13 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
 import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
+import org.allbinary.thread.SynchObject;
 
 public class Category
     implements CategoryInterface
 {
+    private final SynchObject lockObject = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
 
@@ -134,14 +137,17 @@ public class Category
             this.categoryHierarchyInterface);
     }
 
-    public synchronized boolean addChildProperty(CategoryPropertiesInterface categoryPropertiesInterface)
+    public boolean addChildProperty(CategoryPropertiesInterface categoryPropertiesInterface)
     {
+        synchronized (this.lockObject) {
         this.typeVector.add(this.PROPERTIES);
         return this.childCategoryVector.add(categoryPropertiesInterface);
+        }
     }
 
-    public synchronized boolean addChild(CategoryInterface categoryInterface)
+    public boolean addChild(CategoryInterface categoryInterface)
     {
+        synchronized (this.lockObject) {
         //remove duplicate if available
         this.removeDuplicateChild(categoryInterface);
 
@@ -159,6 +165,7 @@ public class Category
 
         this.typeVector.add(this.CATEGORY);
         return this.childCategoryVector.add(categoryInterface);
+        }
     }
 
     public BasicArrayList getChildNodes()
@@ -169,8 +176,9 @@ public class Category
     //private static final String CATEGORYINTERFACE = "CategoryInterface";
     //private static final String CATEGORYPROPERTIESINTERFACE = "CategoryPropertiesInterface";
 
-    public synchronized boolean removeChild(CategoryInterface categoryInterface)
+    public boolean removeChild(CategoryInterface categoryInterface)
     {
+        synchronized (this.lockObject) {
         final BasicArrayList removalVector = new BasicArrayListD();
 
         boolean bool_return = false;
@@ -197,6 +205,7 @@ public class Category
         this.removal(removalVector);
 
         return bool_return;
+        }
     }
 
     private final void removal(BasicArrayList removalVector)
@@ -214,8 +223,9 @@ public class Category
         }
     }
 
-    private synchronized boolean removeDuplicateChild(CategoryInterface categoryInterface)
+    private boolean removeDuplicateChild(CategoryInterface categoryInterface)
     {
+        synchronized (this.lockObject) {
         final BasicArrayList removalVector = new BasicArrayListD();
 
         boolean bool_return = false;
@@ -259,6 +269,7 @@ public class Category
         this.removal(removalVector);
 
         return bool_return;
+        }
     }
 
     public boolean isLeaf() throws Exception
@@ -297,8 +308,9 @@ public class Category
         this.categoryHierarchyInterface = categoryHierarchyInterface;
     }
 
-    public synchronized Boolean isValid() throws Exception
+    public Boolean isValid() throws Exception
     {
+        synchronized (this.lockObject) {
         if (!this.categoryPropertiesInterface.isValid().booleanValue())
         {
             return Boolean.FALSE;
@@ -328,6 +340,7 @@ public class Category
             }
         }
         return Boolean.TRUE;
+        }
     }
 
     public Document toValidationInfoDoc() throws Exception

@@ -554,8 +554,9 @@ implements AllBinaryGameCanvasInterface, GameCanvasRunnableInterface,
     }
 
     @Override
-    public synchronized void pause()
+    public void pause()
     {
+        synchronized (this.lockObject) {
     	//final String METHOD_NAME = "pause";
         //this.logUtil.putF(this.commonStrings.START, this, METHOD_NAME);
         // PreLogUtil.put(commonStrings.START, this, METHOD_NAME);
@@ -572,11 +573,13 @@ implements AllBinaryGameCanvasInterface, GameCanvasRunnableInterface,
         this.tsUtil.gc();
 
         //this.logUtil.putF(this.commonStrings.END, this, METHOD_NAME);
+        }
     }
 
     @Override
-    public synchronized void unPause()
+    public void unPause()
     {
+        synchronized (this.lockObject) {
         this.logUtil.putF(this.commonStrings.START, this, this.gameStrings.UNPAUSE);
         // PreLogUtil.put(commonStrings.START, this, gameStrings.UNPAUSE);
 
@@ -587,6 +590,7 @@ implements AllBinaryGameCanvasInterface, GameCanvasRunnableInterface,
 
         this.gameBehavior.unPause(this);
 
+        }
     }
 
     @Override
@@ -779,8 +783,9 @@ implements AllBinaryGameCanvasInterface, GameCanvasRunnableInterface,
         ForcedLogUtil.log(this.commonStrings.NOT_IMPLEMENTED, this);
     }
 
-    protected synchronized void initConfigurable(final AbeClientInformationInterface abeClientInformation) throws Exception
+    protected void initConfigurable(final AbeClientInformationInterface abeClientInformation) throws Exception
     {
+        synchronized (this.lockObject) {
         final ProgressCanvas progressCanvas = ProgressCanvasFactory.getInstance();
         progressCanvas.addNormalPortion(50, "Setting Configurables");
 
@@ -824,6 +829,7 @@ implements AllBinaryGameCanvasInterface, GameCanvasRunnableInterface,
             ResourceLoadingLevelFactory.getInstance();
 
         this.loadResourceLoadingLevel(resourceLoadingLevelFactory.LOAD_GAME);
+        }
     }
 
     protected void initApp(final AbeClientInformationInterface abeClientInformation) throws Exception
@@ -1029,14 +1035,18 @@ implements AllBinaryGameCanvasInterface, GameCanvasRunnableInterface,
     }
 
     @Override
-    public synchronized boolean isGameOver()
+    public boolean isGameOver()
     {
+        synchronized (this.lockObject) {
         return this.gameOver;
+        }
     }
 
-    public synchronized void setGameOver(boolean gameOver)
+    public void setGameOver(boolean gameOver)
     {
+        synchronized (this.lockObject) {
         this.gameOver = gameOver;
+        }
     }
 
     @Override
@@ -1582,10 +1592,10 @@ implements AllBinaryGameCanvasInterface, GameCanvasRunnableInterface,
 
     public void notifyDonePainting()
     {
-        synchronized (this)
+        synchronized (this.lockObject)
         {
             //TWB - Playn Testing - was remarked for GameFrameRunnable but I guess I don't need that runnable?
-            this.threadObjectUtil.notifyObject(this);
+            this.threadObjectUtil.notifyObject(this.lockObject);
         }
     }
 

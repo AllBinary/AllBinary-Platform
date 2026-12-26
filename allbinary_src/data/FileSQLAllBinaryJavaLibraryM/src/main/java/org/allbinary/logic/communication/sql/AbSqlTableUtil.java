@@ -41,6 +41,8 @@ import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 public class AbSqlTableUtil
 {
+    private final Object lockObject = new Object();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     private static final AbSqlTableUtil instance = new AbSqlTableUtil();
@@ -92,8 +94,9 @@ public class AbSqlTableUtil
     protected final CommonSeps commonSeps = CommonSeps.getInstance();
     protected final SqlStrings sqlStrings = SqlStrings.getInstance();
     
-    private synchronized OutputStream getOutputStream(String backupPath, String tableName)
+    private OutputStream getOutputStream(String backupPath, String tableName)
     {
+        synchronized (this.lockObject) {
         try
         {
             String fileName = tableName + this.EXTENSION;
@@ -127,10 +130,12 @@ public class AbSqlTableUtil
             }
             return null;
         }
+        }
     }
 
-    private synchronized boolean backupFile(AbPath path, String backupPath, String tableName)
+    private boolean backupFile(AbPath path, String backupPath, String tableName)
     {
+        synchronized (this.lockObject) {
         try
         {
             Calendar calendar = Calendar.getInstance();
@@ -175,6 +180,7 @@ public class AbSqlTableUtil
             }
             return false;
         }
+        }
     }
 
     private String convertNewLines(String value)
@@ -210,8 +216,9 @@ public class AbSqlTableUtil
     }
 
     //This is not good for large data
-    public synchronized String backupTable(AbSqlTable abSqlTable)
+    public String backupTable(AbSqlTable abSqlTable)
     {
+        synchronized (this.lockObject) {
         final String tableName = abSqlTable.getTableName();
         
         try
@@ -283,10 +290,12 @@ public class AbSqlTableUtil
             }
             return this.TABLE_LABEL + tableName + " Backup Failed";
         }
+        }
     }
 
-    public synchronized String restoreTable(AbSqlTable abSqlTable, Portion portion)
+    public String restoreTable(AbSqlTable abSqlTable, Portion portion)
     {
+        synchronized (this.lockObject) {
         final String tableName = abSqlTable.getTableName();
 
         try
@@ -373,6 +382,7 @@ public class AbSqlTableUtil
             stringBuffer.append(" Restoration Failed");
 
             return stringBuffer.toString();
+        }
         }
     }
 }

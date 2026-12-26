@@ -14,6 +14,7 @@
 package org.allbinary.animation;
 
 import org.allbinary.logic.util.event.handler.BasicEventHandler;
+import org.allbinary.thread.SynchObject;
 
 /**
  *
@@ -21,14 +22,18 @@ import org.allbinary.logic.util.event.handler.BasicEventHandler;
  */
 public class AnimationEventHandler extends BasicEventHandler
 {
+   private static final SynchObject CLASS_LOCK_OBJECT = new SynchObject();
+
    private static final AnimationEventHandler eventHandler = new AnimationEventHandler();
 
    private AnimationEventHandler()
    {
    }
 
-   public synchronized static AnimationEventHandler getInstance()
+   public static AnimationEventHandler getInstance()
    {
+      synchronized (AnimationEventHandler.CLASS_LOCK_OBJECT) {
       return AnimationEventHandler.eventHandler;
+      }
    }
 }

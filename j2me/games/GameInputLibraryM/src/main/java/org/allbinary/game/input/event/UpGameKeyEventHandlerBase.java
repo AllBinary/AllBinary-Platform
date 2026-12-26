@@ -57,10 +57,12 @@ public class UpGameKeyEventHandlerBase extends BasicEventHandler
     }
     
     @Override
-    public synchronized void removeListener(final EventListenerInterface eventListenerInterface)
+    public void removeListener(final EventListenerInterface eventListenerInterface)
    {
+       synchronized (this.lockObject) {
        this.list.remove(eventListenerInterface);
        super.removeListener(eventListenerInterface);
+       }
    }
 
    @Override

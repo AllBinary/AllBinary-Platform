@@ -15,9 +15,12 @@ package org.allbinary.graphics.j2me.workarea.canvas.event;
 
 import java.util.EventListener;
 import javax.swing.event.EventListenerList;
+import org.allbinary.thread.SynchObject;
 
 public class MyCanvasEventService
 {
+   private static final SynchObject CLASS_LOCK_OBJECT = new SynchObject();
+
    private static EventListenerList listenerList =
             new EventListenerList();
       
@@ -36,19 +39,24 @@ public class MyCanvasEventService
    {      
    }
     
-   public static synchronized void addListener(MyCanvasEventListener listener) 
+   public static void addListener(MyCanvasEventListener listener) 
    {      
+      synchronized (MyCanvasEventService.CLASS_LOCK_OBJECT) {
       MyCanvasEventService.listenerList.add((Class<EventListener>) (Class<?>) listener.getClass(), (EventListener) listener);
+      }
    }
 
-   public static synchronized void removeListener(MyCanvasEventListener listener) 
+   public static void removeListener(MyCanvasEventListener listener) 
    {    
+      synchronized (MyCanvasEventService.CLASS_LOCK_OBJECT) {
       MyCanvasEventService.listenerList.remove((Class<EventListener>) (Class<?>) listener.getClass(), (EventListener) listener);
+      }
    }
        
-   public static synchronized void fire(MyCanvasEvent evt) 
+   public static void fire(MyCanvasEvent evt) 
            throws Exception
    {
+      synchronized (MyCanvasEventService.CLASS_LOCK_OBJECT) {
       Object[] listeners = listenerList.getListenerList();
       
       for (int i=0; i<listeners.length; i+=2) 
@@ -90,6 +98,7 @@ public class MyCanvasEventService
                ((MyCanvasEventListener)listeners[i+1]).center(evt);
             }
          }
+      }
       }
    }   
 }

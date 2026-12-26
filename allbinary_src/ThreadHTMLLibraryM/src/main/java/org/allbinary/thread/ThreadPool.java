@@ -22,6 +22,8 @@ import org.allbinary.util.BasicArrayListD;
 
 public class ThreadPool
 {
+    protected final Object lockObject = new Object();
+
     public static final int NORMAL_PRIORITY = 5; //5 = Thread.NORM_PRIORITY
     
     protected final LogUtil logUtil = LogUtil.getInstance();
@@ -102,8 +104,9 @@ public class ThreadPool
     }
 
     
-    public synchronized void runTaskWithPriority(final PriorityRunnable task)
+    public void runTaskWithPriority(final PriorityRunnable task)
     {
+        synchronized (this.lockObject) {
         if (!this.isAlive)
         {
             this.init();
@@ -139,10 +142,12 @@ public class ThreadPool
 
             //notify();
         }
+        }
     }
     
-    public synchronized void runTask(final Runnable task)
+    public void runTask(final Runnable task)
     {
+        synchronized (this.lockObject) {
         if (!this.isAlive)
         {
             this.init();
@@ -157,11 +162,13 @@ public class ThreadPool
             //TWB - Playn Testing
             //notify();
         }
+        }
     }
 
-    protected synchronized Runnable getTask()
+    protected Runnable getTask()
             throws InterruptedException
     {
+        synchronized (this.lockObject) {
         if(this.taskQueue.isEmpty())
         {
             return this.NULL_RUNNABLE;
@@ -178,21 +185,26 @@ public class ThreadPool
         }
         */
         return (Runnable) this.taskQueue.removeAt(0);
+        }
     }
 
-    public synchronized void clear() 
+    public void clear() 
     {
+        synchronized (this.lockObject) {
         this.taskQueue.clear();
+        }
     }
     
-    public synchronized void close()
+    public void close()
     {
+        synchronized (this.lockObject) {
         if (this.isAlive)
         {
             this.isAlive = false;
             this.taskQueue.clear();
             this.currentPriorityRunnable = this.threadObjectUtil.NULL_PRIORITY_RUNNABLE;
             //interrupt();
+        }
         }
     }
 

@@ -20,11 +20,14 @@ import org.allbinary.media.image.comparison.motion.MotionRectanglesWorker;
 import org.allbinary.string.CommonLabels;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.thread.RunnableInterface;
+import org.allbinary.thread.SynchObject;
 import org.allbinary.time.TimeDelayHelper;
 
 public class AbstractInputAutomationWorker
     implements RunnableInterface//, CapturedImageWorkerResultsListener
 {
+    private final SynchObject lockObject = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     protected final CommonStrings commonStrings = CommonStrings.getInstance();
@@ -73,18 +76,23 @@ public class AbstractInputAutomationWorker
     
     }
 
-    public synchronized boolean isRunning()
+    public boolean isRunning()
     {
+        synchronized (this.lockObject) {
         return this.running;
+        }
     }
     
-    public synchronized void setRunning(boolean running)
+    public void setRunning(boolean running)
     {
+        synchronized (this.lockObject) {
         this.running = running;
+        }
     }
 
-    protected synchronized boolean isAnyDataWorkerRunning()
+    protected boolean isAnyDataWorkerRunning()
     {
+        synchronized (this.lockObject) {
         if(this.captureThread != null && 
             (this.captureThread.isAlive() || this.getCaptureWorker().isRunning() ||
             this.getMotionRectanglesWorker().isRunning() ||
@@ -93,10 +101,12 @@ public class AbstractInputAutomationWorker
             return true;
         }
         return false;
+        }
     }
     
-    protected synchronized void startDataWorkers() throws Exception
+    protected void startDataWorkers() throws Exception
     {
+        synchronized (this.lockObject) {
         if(!isAnyDataWorkerRunning())
         {
             this.captureThread = new Thread(this.getCaptureWorker());
@@ -107,14 +117,17 @@ public class AbstractInputAutomationWorker
             this.captureThread.start();
             //this.getCaptureWorker().run();
         }
+        }
     }
     
-    protected synchronized void waitForDataWorkers() throws Exception
+    protected void waitForDataWorkers() throws Exception
     {
+        synchronized (this.lockObject) {
         while(isAnyDataWorkerRunning())
         {
             this.logUtil.putF("Waiting", this, this.commonStrings.RUN);
             Thread.sleep(250);
+        }
         }
     }
     

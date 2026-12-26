@@ -124,9 +124,9 @@ public class RunnableCanvas extends MyCanvas
         if (!this.running)
         {
             this.thread = NullThread.NULL_THREAD;
-            synchronized(this)
+            synchronized(this.lockObject)
             {
-                this.threadObjectUtil.notifyObject(this);
+                this.threadObjectUtil.notifyObject(this.lockObject);
             }
         }
 
@@ -134,8 +134,9 @@ public class RunnableCanvas extends MyCanvas
     }
 
     @Override
-    public synchronized boolean isRunning()
+    public boolean isRunning()
     {
+        synchronized (this.lockObject) {
         if (this.thread == this.currentThread)
         {
             // TWB - Release Change
@@ -163,6 +164,7 @@ public class RunnableCanvas extends MyCanvas
             
             this.logUtil.putF(stringBuffer.toString(), this, this.IS_RUNNING);
             return false;
+        }
         }
     }
 
@@ -215,24 +217,25 @@ public class RunnableCanvas extends MyCanvas
     throws Exception
     {
         this.notified = true;
-        synchronized (this) {
-            this.threadObjectUtil.notifyObject(this);
+        synchronized (this.lockObject) {
+            this.threadObjectUtil.notifyObject(this.lockObject);
         }
         //System.out.println("TWB:RunnableCanvas:stopWaiting:repaint");
         this.repaint();
     }
     
-    public synchronized void waitOnNotify(long wait)
+    public void waitOnNotify(long wait)
         throws Exception
     {
+        synchronized (this.lockObject) {
         if(!this.notified)
         {
             if (wait > 0)
             {
-                this.threadObjectUtil.waitObjectFor(this, (long) wait);
+                this.threadObjectUtil.waitObjectFor(this.lockObject, (long) wait);
             } else
             {
-                this.threadObjectUtil.waitObject(this);
+                this.threadObjectUtil.waitObject(this.lockObject);
             }
         }
 
@@ -251,6 +254,7 @@ public class RunnableCanvas extends MyCanvas
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "waitUntilDisplayed", e);
         }
             */        
+        }
     }
     
     /*

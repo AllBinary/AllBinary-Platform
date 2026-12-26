@@ -13,8 +13,12 @@
 */
 package org.allbinary.media.graphics.geography.map.racetrack;
 
+import org.allbinary.thread.SynchObject;
+
 public class FinalPositionRaceTrackFactory
 {
+   private static final SynchObject CLASS_LOCK_OBJECT = new SynchObject();
+
    public static final int FIRST_POSITION = 1;
 
    private static int index = FinalPositionRaceTrackFactory.FIRST_POSITION;
@@ -23,13 +27,17 @@ public class FinalPositionRaceTrackFactory
    {
    }
    
-   public synchronized static int getInstance()
+   public static int getInstance()
    {
+      synchronized (FinalPositionRaceTrackFactory.CLASS_LOCK_OBJECT) {
       return FinalPositionRaceTrackFactory.index++;
+      }
    }
 
-   public synchronized static void reset()
+   public static void reset()
    {
+      synchronized (FinalPositionRaceTrackFactory.CLASS_LOCK_OBJECT) {
       FinalPositionRaceTrackFactory.index = FinalPositionRaceTrackFactory.FIRST_POSITION;
+      }
    }
 }

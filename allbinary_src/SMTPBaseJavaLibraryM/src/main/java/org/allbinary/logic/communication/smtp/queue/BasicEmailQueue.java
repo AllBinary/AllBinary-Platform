@@ -21,10 +21,13 @@ import org.allbinary.logic.communication.smtp.EmailInterface;
 import org.allbinary.logic.util.queue.BasicQueue;
 import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
 import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
+import org.allbinary.thread.SynchObject;
 
 public class BasicEmailQueue extends BasicQueue
    implements EmailQueueInterface
 {
+    private static final SynchObject CLASS_LOCK_OBJECT = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
 	private static final BasicEmailQueue instance = new BasicEmailQueue();
@@ -35,45 +38,56 @@ public class BasicEmailQueue extends BasicQueue
    {
    }
 
-   public static synchronized BasicEmailQueue getInstance()
+   public static BasicEmailQueue getInstance()
    {
+      synchronized (BasicEmailQueue.CLASS_LOCK_OBJECT) {
       if(BasicEmailQueue.basicEmailQueue == null)
       {
          BasicEmailQueue.basicEmailQueue = new BasicEmailQueue();
       }
       return BasicEmailQueue.basicEmailQueue;
+      }
    }
 
-   public synchronized boolean offer(EmailInterface emailInterface)
+   public boolean offer(EmailInterface emailInterface)
       throws Exception
    {
+      synchronized (this.lockObject) {
       this.offer((Object) emailInterface);
       this.post(emailInterface);
       return true;
+      }
    }
 
-   private synchronized void remove(EmailInterface emailInterface) 
+   private void remove(EmailInterface emailInterface) 
    {
+      synchronized (this.lockObject) {
       this.remove((Object) emailInterface);
+      }
    }
 
-   public synchronized EmailInterface remove()
+   public EmailInterface remove()
    {
+      synchronized (this.lockObject) {
       return null;
+      }
    }
 
-   private synchronized void post(EmailInterface emailInterface) 
+   private void post(EmailInterface emailInterface) 
       throws Exception
    {
+      synchronized (this.lockObject) {
       if(this.send(emailInterface))
       {
          this.remove(emailInterface);
          this.processAllUnsent();
       }
+      }
    }
 
-   protected synchronized void processAllUnsent() throws Exception
+   protected void processAllUnsent() throws Exception
    {
+      synchronized (this.lockObject) {
       final int size = queueVector.size();
       for(int index = 0; index < size; index++)
       {
@@ -86,10 +100,12 @@ public class BasicEmailQueue extends BasicQueue
              this.processAllUnsent();
          }
       }
+      }
    }
 
-   private synchronized boolean send(EmailInterface emailInterface)
+   private boolean send(EmailInterface emailInterface)
    {
+      synchronized (this.lockObject) {
       try
       {
          //Should start thread here
@@ -115,6 +131,7 @@ public class BasicEmailQueue extends BasicQueue
             this.logUtil.put("Failed Email Send Debug: " + emailInterface.getDebugInfo(), this, "send", e);
          }
          return false;
+      }
       }
    }
 }

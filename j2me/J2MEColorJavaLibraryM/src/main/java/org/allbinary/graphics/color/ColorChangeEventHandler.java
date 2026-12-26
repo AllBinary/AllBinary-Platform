@@ -17,6 +17,8 @@ import org.allbinary.logic.util.event.handler.BasicEventHandler;
 
 public class ColorChangeEventHandler extends BasicEventHandler
 {
+   private static final Object CLASS_LOCK_OBJECT = new Object();
+
    private static final ColorChangeEventHandler eventHandler = 
       new ColorChangeEventHandler();
 
@@ -24,8 +26,10 @@ public class ColorChangeEventHandler extends BasicEventHandler
    {
    }
 
-   public synchronized static ColorChangeEventHandler getInstance()
+   public static ColorChangeEventHandler getInstance()
    {
+      synchronized (ColorChangeEventHandler.CLASS_LOCK_OBJECT) {
       return ColorChangeEventHandler.eventHandler;
+      }
    }
 }

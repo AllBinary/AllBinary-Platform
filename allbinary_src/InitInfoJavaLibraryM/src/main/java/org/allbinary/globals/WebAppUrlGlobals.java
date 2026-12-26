@@ -18,6 +18,8 @@ import org.allbinary.logic.string.StringValidationUtil;
 
 public class WebAppUrlGlobals extends UrlGlobalsInterface
 {
+   private final Object lockObject = new Object();
+
    private String path;
    private boolean isWebappPathSet = false;
    
@@ -31,10 +33,12 @@ public class WebAppUrlGlobals extends UrlGlobalsInterface
       return this.path;
    }
 
-   public synchronized void setWebappPath(String path)
+   public void setWebappPath(String path)
    {
+      synchronized (this.lockObject) {
       path = path;
       this.isWebappPathSet = true;
+      }
    }  
    
    public String getTestHtmlPath()

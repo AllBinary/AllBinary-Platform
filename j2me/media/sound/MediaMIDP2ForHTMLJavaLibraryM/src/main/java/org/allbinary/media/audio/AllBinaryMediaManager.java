@@ -23,10 +23,13 @@ import org.allbinary.game.configuration.feature.GameFeatureFactory;
 import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.thread.SynchObject;
 
 //MediaMIDP2ForHTMLJavaLibrary
 public class AllBinaryMediaManager
 {
+    private static final SynchObject CLASS_LOCK_OBJECT = new SynchObject();
+
     //protected final LogUtil logUtil = LogUtil.getInstance();
 
     private static final String THIS = "AllBinaryMediaManagerHTML5";
@@ -95,12 +98,14 @@ public class AllBinaryMediaManager
         }
     }
 
-    public synchronized static void playTone(int frequency, int time, int volume)
+    public static void playTone(int frequency, int time, int volume)
             throws MediaException
     {
+        synchronized (AllBinaryMediaManager.CLASS_LOCK_OBJECT) {
         if (Features.getInstance().isFeature(GameFeatureFactory.getInstance().SOUND))
         {
             Manager.playTone(frequency, time, volume);
+        }
         }
     }
 }

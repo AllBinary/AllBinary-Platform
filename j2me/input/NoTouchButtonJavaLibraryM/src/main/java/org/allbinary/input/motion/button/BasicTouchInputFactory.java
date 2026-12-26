@@ -19,12 +19,14 @@ import org.allbinary.logic.NullUtil;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringMaker;
 import org.allbinary.string.CommonLabels;
+import org.allbinary.thread.SynchObject;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
 public class BasicTouchInputFactory
         //extends BaseTouchInputFactory
 {
+    private final SynchObject lockObject = new SynchObject();
 
     private static Object instance = NullUtil.getInstance().NULL_OBJECT;
 
@@ -65,8 +67,9 @@ public class BasicTouchInputFactory
     private boolean initialized = false;
     
     private final BasicArrayList list = new BasicArrayListD();
-    public synchronized void init(InputToGameKeyMapping inputToGameKeyMapping)
+    public void init(InputToGameKeyMapping inputToGameKeyMapping)
     {
+        synchronized (this.lockObject) {
         if (!this.initialized)
         {
             this.initialized = true;
@@ -82,6 +85,7 @@ public class BasicTouchInputFactory
             this.list.add(SPECIAL_BUTTON_FIVE);
             this.list.add(SPECIAL_BUTTON_SIX);
             this.updateAllList(this.list, inputToGameKeyMapping);
+        }
         }
     }
 

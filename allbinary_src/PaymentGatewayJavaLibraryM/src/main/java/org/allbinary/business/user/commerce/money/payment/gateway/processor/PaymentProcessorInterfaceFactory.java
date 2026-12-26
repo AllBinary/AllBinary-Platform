@@ -23,9 +23,12 @@ import org.allbinary.logic.visual.transform.info.TransformInfoInterface;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
 import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
+import org.allbinary.thread.SynchObject;
 
 public class PaymentProcessorInterfaceFactory
 {
+    private final SynchObject lockObject = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
 	private static final PaymentProcessorInterfaceFactory instance = new PaymentProcessorInterfaceFactory();
@@ -38,10 +41,11 @@ public class PaymentProcessorInterfaceFactory
    {
    }
 
-   public synchronized PaymentProcessorInterface getInstance(
+   public PaymentProcessorInterface getInstance(
       TransformInfoInterface transformInfoInterface)
       throws Exception
    {
+      synchronized (this.lockObject) {
       try
       {
          PaymentTransactionInterface paymentTransactionInterface =
@@ -88,6 +92,7 @@ public class PaymentProcessorInterfaceFactory
             this.logUtil.put(commonStrings.EXCEPTION, this, commonStrings.GET_INSTANCE, e);
          }
          throw e;
+      }
       }
    }
 }

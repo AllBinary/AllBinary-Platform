@@ -104,6 +104,7 @@ import org.allbinary.time.TimeDelayHelper;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.EnumerationUtil;
 import org.allbinary.logic.StdUtil;
+import org.allbinary.thread.SynchObject;
 import org.allbinary.util.ABHashtable;
 
 /**
@@ -118,6 +119,8 @@ import org.allbinary.util.ABHashtable;
 public class GameMidlet extends ProgressMidlet
     implements CommandListener //, GameMidletEventListener
 {
+    protected final SynchObject lockObject = new SynchObject();
+
     private final EnumerationUtil enumerationUtil = EnumerationUtil.getInstance();
     
     protected final BasicColorFactory basicColorFactory = BasicColorFactory.getInstance();
@@ -383,8 +386,9 @@ public class GameMidlet extends ProgressMidlet
     }
     
     @Override
-    public synchronized void commandAction(final Command command, final Displayable displayable)
+    public void commandAction(final Command command, final Displayable displayable)
     {
+        synchronized (this.lockObject) {
         try
         {
             String displayableAsString = this.NO_DISPLAYABLE;
@@ -841,6 +845,7 @@ public class GameMidlet extends ProgressMidlet
             {
                 this.exitProgress(false);
             }
+        }
         }
     }
 

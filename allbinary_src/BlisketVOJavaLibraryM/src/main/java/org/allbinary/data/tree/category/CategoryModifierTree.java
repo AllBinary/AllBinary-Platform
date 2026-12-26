@@ -41,10 +41,11 @@ public class CategoryModifierTree extends CategoryPrivateTree implements Categor
    }
 
    //Add Category
-   public synchronized void insert(
+   public void insert(
       CategoryInterface parentCategoryInterface,
       CategoryInterface newChildCategoryInterface)
    {
+      synchronized (this.lockObject) {
       try
       {
          if(LogConfigTypes.LOGGING.contains(LogConfigTypeFactory.getInstance().CATEGORY))
@@ -79,12 +80,14 @@ public class CategoryModifierTree extends CategoryPrivateTree implements Categor
             this.logUtil.put(this.commonStrings.FAILURE, this, "insert", e);
          }
       }
+      }
    }
 
-   public synchronized void delete(
+   public void delete(
       CategoryInterface parentCategoryInterface,
       CategoryInterface existingChildCategoryInterface)
    {
+      synchronized (this.lockObject) {
       try
       {
          if(parentCategoryInterface.isValid().booleanValue())
@@ -109,6 +112,7 @@ public class CategoryModifierTree extends CategoryPrivateTree implements Categor
          {
             this.logUtil.put(this.commonStrings.FAILURE, this, this.commonStrings.delete, e);
          }
+      }
       }
    }
 }

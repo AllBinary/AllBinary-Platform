@@ -38,6 +38,8 @@ import org.xml.sax.InputSource;
  * @author User
  */
 public class XmlDocumentHelper {
+    private final Object lockObject = new Object();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     
@@ -59,9 +61,11 @@ public class XmlDocumentHelper {
         this.init(4, true);
     }
 
-    public synchronized void init(final int indent, final boolean ignoreDeclaration) {
+    public void init(final int indent, final boolean ignoreDeclaration) {
+        synchronized (this.lockObject) {
         this.indent = indent;
         this.ignoreDeclaration = ignoreDeclaration;
+        }
     }   
 
     private Transformer createTransformer(final int indent, final boolean ignoreDeclaration)
@@ -84,7 +88,7 @@ public class XmlDocumentHelper {
     public Transformer createTransformer() throws TransformerConfigurationException {
         final int currentIndent;
         final boolean currentIgnoreDeclaration;
-        synchronized (this) {
+        synchronized (this.lockObject) {
             currentIndent = this.indent;
             currentIgnoreDeclaration = this.ignoreDeclaration;
         }

@@ -22,9 +22,12 @@ import org.allbinary.logic.communication.smtp.event.EmailEvent;
 import org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface;
 import org.allbinary.logic.communication.smtp.event.UserEmailEventNameData;
 import org.allbinary.logic.communication.smtp.info.EmailInfo;
+import org.allbinary.thread.SynchObject;
    
 public class UserEmailEventHandler
 {
+   private final SynchObject lockObject = new SynchObject();
+
    private BasicArrayList emailVector;
    private EmailInfo emailInfo;
    private UserEmailEventNameData userEmailEventNameData;
@@ -34,17 +37,20 @@ public class UserEmailEventHandler
       this.emailVector = new BasicArrayListD();
    }
    
-   public synchronized void receiveEmailInfo(
+   public void receiveEmailInfo(
       UserEmailEventNameData userEmailEventNameData, EmailInfo emailInfo)
       throws Exception
    {
+      synchronized (this.lockObject) {
       this.userEmailEventNameData = userEmailEventNameData;
       this.emailInfo = emailInfo;
       this.fireEmailEvent();
+      }
    }
    
-   public synchronized void addListener(BasicArrayList vector)
+   public void addListener(BasicArrayList vector)
    {
+      synchronized (this.lockObject) {
       final int size = vector.size();
       for(int index = 0; index < size; index++)
       {
@@ -52,22 +58,28 @@ public class UserEmailEventHandler
             (UserEmailEventListenerInterface) vector.get(index);
          this.addListener(userEmailEventListenerInterface);
       }
+      }
    }
    
-   public synchronized void addListener(
+   public void addListener(
       UserEmailEventListenerInterface emailEventListenerInterface)
    {
+      synchronized (this.lockObject) {
       this.emailVector.add(emailEventListenerInterface);
+      }
    }
    
-   public synchronized void removeListener(
+   public void removeListener(
       UserEmailEventListenerInterface emailEventListenerInterface)
    {
+      synchronized (this.lockObject) {
       this.emailVector.remove(emailEventListenerInterface);
+      }
    }
    
-   public synchronized void fireEmailEvent() throws Exception
+   public void fireEmailEvent() throws Exception
    {
+      synchronized (this.lockObject) {
       EmailEvent emailEvent = new EmailEvent(this,
          this.userEmailEventNameData, this.emailInfo, 0);
       final int size = this.emailVector.size();
@@ -77,6 +89,7 @@ public class UserEmailEventHandler
             (UserEmailEventListenerInterface) this.emailVector.get(index);
          
          emailEventListenerInterface.onEmailSendRequest(emailEvent);
+      }
       }
    }
 }

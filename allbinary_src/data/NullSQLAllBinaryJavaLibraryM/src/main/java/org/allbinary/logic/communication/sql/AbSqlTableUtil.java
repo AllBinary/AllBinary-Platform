@@ -21,6 +21,8 @@ import org.allbinary.string.CommonStrings;
 
 public class AbSqlTableUtil
 {
+    private final Object lockObject = new Object();
+
     private static final AbSqlTableUtil instance = new AbSqlTableUtil();
 
     /**
@@ -39,14 +41,17 @@ public class AbSqlTableUtil
     protected final SqlStrings sqlStrings = SqlStrings.getInstance();
     
     //This is not good for large data
-    public synchronized String backupTable(AbSqlTable abSqlTable)
+    public String backupTable(AbSqlTable abSqlTable)
     {
+        synchronized (this.lockObject) {
         final String tableName = abSqlTable.getTableName();
         return this.TABLE_LABEL + tableName + " Backup Failed";
+        }
     }
 
-    public synchronized String restoreTable(AbSqlTable abSqlTable, Portion portion)
+    public String restoreTable(AbSqlTable abSqlTable, Portion portion)
     {
+        synchronized (this.lockObject) {
         final String tableName = abSqlTable.getTableName();
 
         final StringMaker stringBuffer = new StringMaker();
@@ -56,5 +61,6 @@ public class AbSqlTableUtil
         stringBuffer.append(" Restoration Failed");
 
         return stringBuffer.toString();
+        }
     }
 }

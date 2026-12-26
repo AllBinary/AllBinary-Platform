@@ -59,8 +59,9 @@ public class AbSqlRow extends AbSqlColumn
     }
 
     //Don't allow "null"
-    private synchronized String getValue(final String value)
+    private String getValue(final String value)
     {
+        synchronized (this.lockObject) {
         if (StringValidationUtil.getInstance().isEmpty(value))
         {
             return this.stringUtil.EMPTY_STRING;
@@ -68,10 +69,12 @@ public class AbSqlRow extends AbSqlColumn
         {
             return value;
         }
+        }
     }
 
-    public synchronized void updateWhere(final String key, final String value, final HashMap updatedKeyValuePairs)
+    public void updateWhere(final String key, final String value, final HashMap updatedKeyValuePairs)
     {
+        synchronized (this.lockObject) {
         final StringMaker stringBuffer = new StringMaker();
 
         stringBuffer.append(this.sqlStrings.UPDATE);
@@ -128,10 +131,12 @@ public class AbSqlRow extends AbSqlColumn
                 this.logUtil.put(this.FAILED_SQL_STATEMENT + stringBuffer, this, METHOD_UPDATE_WHERE, e);
             }
         }
+        }
     }
 
-    public synchronized void updateWhere(final HashMap whereKeyValuePairs, final HashMap updatedKeyValuePairs) throws Exception
+    public void updateWhere(final HashMap whereKeyValuePairs, final HashMap updatedKeyValuePairs) throws Exception
     {
+        synchronized (this.lockObject) {
         final StringMaker stringBuffer = new StringMaker();
 
         stringBuffer.append(this.sqlStrings.UPDATE);
@@ -212,10 +217,12 @@ public class AbSqlRow extends AbSqlColumn
             }
             throw e;
         }
+        }
     }
 
-    public synchronized void deleteWhere(final String key, final String value)
+    public void deleteWhere(final String key, final String value)
     {
+        synchronized (this.lockObject) {
         final StringMaker stringBuffer = new StringMaker();
 
         stringBuffer.append(this.sqlStrings.DELETE);
@@ -243,10 +250,12 @@ public class AbSqlRow extends AbSqlColumn
                 this.logUtil.put(this.FAILED_SQL_STATEMENT + stringBuffer.toString(), this, this.METHOD_DELETE_WHERE, e);
             }
         }
+        }
     }
 
-    public synchronized void deleteWhere(final HashMap keysAndValues)
+    public void deleteWhere(final HashMap keysAndValues)
     {
+        synchronized (this.lockObject) {
         final StringMaker stringBuffer = new StringMaker();
 
         stringBuffer.append(this.sqlStrings.DELETE);
@@ -288,6 +297,7 @@ public class AbSqlRow extends AbSqlColumn
             {
                 this.logUtil.put(this.FAILED_SQL_STATEMENT + stringBuffer.toString(), this, this.METHOD_DELETE_WHERE, e);
             }
+        }
         }
     }
 

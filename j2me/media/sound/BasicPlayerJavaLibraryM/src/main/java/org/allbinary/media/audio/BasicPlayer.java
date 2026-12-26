@@ -26,6 +26,8 @@ import org.allbinary.util.BasicArrayListD;
 //BasicPlayerJavaLibrary
 public class BasicPlayer implements Player, Controllable2
 {
+   protected final Object lockObject = new Object();
+
    protected final CommonStrings commonStrings = CommonStrings.getInstance();
 
    public static String CONTROL_TYPE = "ToneControl";
@@ -68,10 +70,12 @@ public class BasicPlayer implements Player, Controllable2
    }
    
    @Override
-   public synchronized void addPlayerListener(PlayerListener playerListener)
+   public void addPlayerListener(PlayerListener playerListener)
    {
+      synchronized (this.lockObject) {
       if(!this.listenersList.contains(playerListener)) {
           this.listenersList.add(playerListener);
+      }
       }
    }
 
@@ -87,9 +91,11 @@ public class BasicPlayer implements Player, Controllable2
       return this.stateP;
    }
 
-   public synchronized void setState(int state)
+   public void setState(int state)
    {
+      synchronized (this.lockObject) {
       this.stateP = state;
+      }
    }
 
    @Override
@@ -132,9 +138,11 @@ public class BasicPlayer implements Player, Controllable2
    }
 
    @Override
-   public synchronized void setLoopCount(int count)
+   public void setLoopCount(int count)
    {
+      synchronized (this.lockObject) {
       this.loopCountP = count;
+      }
    }
 
    protected int getLoopCount()
@@ -143,21 +151,27 @@ public class BasicPlayer implements Player, Controllable2
    }
 
    @Override
-   public synchronized long setMediaTime(long now) throws MediaException
+   public long setMediaTime(long now) throws MediaException
    {
+      synchronized (this.lockObject) {
       return 0;
+      }
    }
    
    @Override
-   public synchronized void start() throws MediaException
+   public void start() throws MediaException
    {
+      synchronized (this.lockObject) {
       this.setState(Player.STARTED);
+      }
    }
    
    @Override
-   public synchronized void stop() throws MediaException
+   public void stop() throws MediaException
    {
+      synchronized (this.lockObject) {
       this.setState(Player.PREFETCHED);
+      }
    }
    
    @Override

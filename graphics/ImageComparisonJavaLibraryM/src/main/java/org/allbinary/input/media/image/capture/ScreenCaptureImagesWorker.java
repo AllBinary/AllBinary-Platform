@@ -38,12 +38,16 @@ public class ScreenCaptureImagesWorker extends BasicEventHandler
         ScreenCaptureImagesWorker.index = ProcessingFrameIndexFactory.next();
     }
 
-    public synchronized boolean isRunning() {
+    public boolean isRunning() {
+        synchronized (this.lockObject) {
         return this.running;
+        }
     }
 
-    public synchronized void setRunning(boolean running) {
+    public void setRunning(boolean running) {
+        synchronized (this.lockObject) {
         this.running = running;
+        }
     }
 
     public void setThread(Thread thread) throws Exception {

@@ -14,23 +14,30 @@
 package org.allbinary.logic.system.loader;
 
 import org.allbinary.logic.NullUtil;
+import org.allbinary.thread.SynchObject;
 
 public class WebappClassLoaderInfo
 {      
+   private static final SynchObject CLASS_LOCK_OBJECT = new SynchObject();
+
    private static Object classLoader = NullUtil.getInstance().NULL_OBJECT;
    
    private WebappClassLoaderInfo()
    {
    }
 
-   public static synchronized void setLoader(ClassLoader classLoader)
+   public static void setLoader(ClassLoader classLoader)
    {
+      synchronized (WebappClassLoaderInfo.CLASS_LOCK_OBJECT) {
       WebappClassLoaderInfo.classLoader = classLoader;
+      }
    }
 
-   public static synchronized ClassLoader getLoader()
+   public static ClassLoader getLoader()
    {
+      synchronized (WebappClassLoaderInfo.CLASS_LOCK_OBJECT) {
       return (ClassLoader) WebappClassLoaderInfo.classLoader;
+      }
    }
    
 }

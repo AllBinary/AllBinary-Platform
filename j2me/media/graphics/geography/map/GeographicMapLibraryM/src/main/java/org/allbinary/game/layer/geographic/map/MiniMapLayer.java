@@ -37,11 +37,14 @@ import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition;
 import org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEvent;
 import org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventHandler;
 import org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventListenerInterface;
+import org.allbinary.thread.SynchObject;
 import org.allbinary.view.ViewPositionBase;
 
 public class MiniMapLayer
     extends AllBinaryLayer
     implements GeographicMapCellPositionEventListenerInterface {
+    private final SynchObject lockObject = new SynchObject();
+
     //protected final LogUtil logUtil = LogUtil.getInstance();
 
     //private final SimpleGeographicMap simpleGeographicMap;
@@ -97,8 +100,9 @@ public class MiniMapLayer
     }
 
     @Override
-    public synchronized void onRemoveGeographicMapCellPositionEvent(final GeographicMapCellPositionEvent geographicMapCellPositionEvent)
+    public void onRemoveGeographicMapCellPositionEvent(final GeographicMapCellPositionEvent geographicMapCellPositionEvent)
         throws Exception {
+        synchronized (this.lockObject) {
         final ColorCompositeInterface colorCompositeInterface =
             (ColorCompositeInterface) geographicMapCellPositionEvent.getSource();
 
@@ -109,11 +113,13 @@ public class MiniMapLayer
             this.basicColorList.removeAt(index);
             this.positionList.removeAt(index);
         }
+        }
     }
 
     @Override
-    public synchronized void onGeographicMapCellPositionEvent(final GeographicMapCellPositionEvent geographicMapCellPositionEvent)
+    public void onGeographicMapCellPositionEvent(final GeographicMapCellPositionEvent geographicMapCellPositionEvent)
         throws Exception {
+        synchronized (this.lockObject) {
         //this.logUtil.putF(this.commonStrings.START, this, "onEvent");
 
         final ColorCompositeInterface colorCompositeInterface =
@@ -147,6 +153,7 @@ public class MiniMapLayer
         } else {
             //update
             this.positionList.set(layerIndex, point);
+        }
         }
     }
 

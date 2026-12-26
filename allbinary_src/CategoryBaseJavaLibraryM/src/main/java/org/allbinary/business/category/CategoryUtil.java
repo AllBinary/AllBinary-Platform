@@ -18,6 +18,7 @@ import org.allbinary.data.tree.dom.DomSearchHelper;
 import org.allbinary.logic.io.path.AbPath;
 import org.allbinary.logic.io.path.AbPathData;
 import org.allbinary.logic.string.StringUtil;
+import org.allbinary.thread.SynchObject;
 import org.apache.commons.lang3.StringUtils;
 import org.w3c.dom.Attr;
 import org.w3c.dom.NamedNodeMap;
@@ -25,6 +26,8 @@ import org.w3c.dom.Node;
 
 public class CategoryUtil
 {
+   private static final SynchObject CLASS_LOCK_OBJECT = new SynchObject();
+
    private CategoryUtil()
    {
    }
@@ -41,17 +44,20 @@ public class CategoryUtil
    }
    */
    
-   public static synchronized int getPathLevel(AbPath categoryPath)
+   public static int getPathLevel(AbPath categoryPath)
    {
+      synchronized (CategoryUtil.CLASS_LOCK_OBJECT) {
       int count = StringUtils.countMatches(
     		  categoryPath.toString(), 
     		  AbPathData.getInstance().SEPARATOR);
 
       return count;
+      }
    }
    
-   public static synchronized String getNameFromNode(Node node)
+   public static String getNameFromNode(Node node)
    {
+      synchronized (CategoryUtil.CLASS_LOCK_OBJECT) {
       NamedNodeMap attributes = node.getAttributes();
       Attr attrNode = (Attr) attributes.getNamedItem(CategoryData.getInstance().LABEL);
       if(attrNode!=null)
@@ -70,5 +76,6 @@ public class CategoryUtil
          }
       }
       return StringUtil.getInstance().EMPTY_STRING;
+      }
    }
 }

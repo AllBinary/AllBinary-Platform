@@ -17,6 +17,8 @@ import org.allbinary.logic.util.event.AllBinaryEventCircularPool;
 
 public class TerrainEventCircularStaticPool
 {
+    private final Object lockObject = new Object();
+
     private static final TerrainEventCircularStaticPool instance = new TerrainEventCircularStaticPool();
 
     public static TerrainEventCircularStaticPool getInstance()
@@ -31,12 +33,14 @@ public class TerrainEventCircularStaticPool
         this.EVENT_POOL.initAllBinaryEventCircularPool(new TerrainEventFactory());
     }
     
-    public synchronized TerrainEvent getNext(BasicTerrainInfo basicTerrainInfo)
+    public TerrainEvent getNext(BasicTerrainInfo basicTerrainInfo)
           throws Exception
     {
+    	synchronized (this.lockObject) {
     	TerrainEvent trackingEvent = (TerrainEvent) this.EVENT_POOL.getNextInstance();
     	trackingEvent.setBasicTerrainInfoForCircularStaticPool(basicTerrainInfo);
 
         return trackingEvent;
+    	}
     }       
 }

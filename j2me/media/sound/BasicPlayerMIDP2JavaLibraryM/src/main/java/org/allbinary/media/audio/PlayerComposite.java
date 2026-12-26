@@ -31,6 +31,8 @@ import org.allbinary.time.TimeDelayHelper;
 
 public class PlayerComposite implements Controllable, Player
 {
+    private final Object lockObject = new Object();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     private final CommonStrings commonStrings = CommonStrings.getInstance();
@@ -57,9 +59,11 @@ public class PlayerComposite implements Controllable, Player
      * player; this.repeatTime = repeatTime; timeElapsedHelper.setStartTime(); }
      */
 
-    public synchronized void addPlayerListener(PlayerListener playerListener)
+    public void addPlayerListener(PlayerListener playerListener)
     {
+        synchronized (this.lockObject) {
         this.player.addPlayerListener(playerListener);
+        }
     }
 
     public void removePlayerListener(PlayerListener playerListener)
@@ -98,10 +102,12 @@ public class PlayerComposite implements Controllable, Player
       return ((TimeBaseInterface) this.player).getTimeBase();
    }
 
-   public synchronized void setTimeBase(TimeBase timeBase)
+   public void setTimeBase(TimeBase timeBase)
        throws MediaException
    {
+      synchronized (this.lockObject) {
       ((TimeBaseInterface) this.player).setTimeBase(timeBase);
+      }
    }
 
     public void prefetch()

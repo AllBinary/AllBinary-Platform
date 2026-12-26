@@ -37,12 +37,15 @@ import org.allbinary.logic.system.security.licensing.AbeClientInformationInterfa
 import org.allbinary.persistance.PlatformRecordIdUtil;
 import org.allbinary.string.CommonSeps;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.thread.SynchObject;
 import org.allbinary.util.ABHashtable;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListD;
 
 public class RecordStoreHighScores extends HighScores
 {
+    private static final SynchObject CLASS_LOCK_OBJECT = new SynchObject();
+    private final SynchObject lockObject = new SynchObject();
 
     private static final ABHashtable<Object, Object> hashTable = StdUtil.getInstance().createHashtable();
 
@@ -78,11 +81,12 @@ public class RecordStoreHighScores extends HighScores
         this.load();
     }
 
-    public static synchronized HighScores getInstance(
+    public static HighScores getInstance(
         final AbeClientInformationInterface abeClientInformation, final GameInfo gameInfo, 
         final String highScoreName, final String heading, final String columnTwoHeading,
         final RecordComparator recordComparatorInterface)
     {
+        synchronized (RecordStoreHighScores.CLASS_LOCK_OBJECT) {
         final Object highScoresCanBeNull = RecordStoreHighScores.hashTable.get((Object) highScoreName);
 
         if (highScoresCanBeNull == null)
@@ -93,6 +97,7 @@ public class RecordStoreHighScores extends HighScores
         }
 
         return (HighScores) highScoresCanBeNull;
+        }
     }
 
     private String getRecordId(final AbeClientInformationInterface abeClientInformation) {
@@ -100,8 +105,9 @@ public class RecordStoreHighScores extends HighScores
     }
     
     @Override
-    public synchronized void addHighScore(final HighScore newHighScore) // throws Exception
+    public void addHighScore(final HighScore newHighScore) // throws Exception
     {
+        synchronized (this.lockObject) {
         RecordStore recordStore = NullRecordStore.NULL_RECORD_STORE;
         try
         {
@@ -154,6 +160,7 @@ public class RecordStoreHighScores extends HighScores
             }
         }
 
+        }
     }
 
     private void removeLowestHighScore() // throws Exception
@@ -330,9 +337,10 @@ public class RecordStoreHighScores extends HighScores
     }
 
     @Override
-    public synchronized boolean isBestScore(HighScore newHighScore)
+    public boolean isBestScore(HighScore newHighScore)
     throws Exception
     {
+        synchronized (this.lockObject) {
         try
         {
             // search scores and validate if a high score has been acheived
@@ -367,6 +375,7 @@ public class RecordStoreHighScores extends HighScores
         {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.ADD, e);
             throw e;
+        }
         }
     }
 

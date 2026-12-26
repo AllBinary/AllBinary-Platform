@@ -18,6 +18,8 @@ import org.allbinary.util.BasicArrayListD;
 
 public class LoggingInitInfo
 {      
+   private static final Object CLASS_LOCK_OBJECT = new Object();
+
    private static BasicArrayList logConfigInfoList = null;
    
    private static boolean hasRead = false;
@@ -30,8 +32,9 @@ public class LoggingInitInfo
 //   {
 //   }
    
-   public synchronized static void write() throws Exception
+   public static void write() throws Exception
    {
+      synchronized (LoggingInitInfo.CLASS_LOCK_OBJECT) {
       try
       {
          //write new logConfigFile
@@ -42,10 +45,12 @@ public class LoggingInitInfo
       {
 	 throw e;
       }
+      }
    }
    
-   private synchronized static void read() throws Exception
+   private static void read() throws Exception
    {
+      synchronized (LoggingInitInfo.CLASS_LOCK_OBJECT) {
       try
       {
           /*
@@ -75,15 +80,19 @@ public class LoggingInitInfo
       {
          throw e;
       }
+      }
    }
    
-   public synchronized static void setHasRead(boolean value)
+   public static void setHasRead(boolean value)
    {
+      synchronized (LoggingInitInfo.CLASS_LOCK_OBJECT) {
       LoggingInitInfo.hasRead = value;
+      }
    }
    
-   private synchronized static void updateIfNeeded() throws Exception
+   private static void updateIfNeeded() throws Exception
    {
+      synchronized (LoggingInitInfo.CLASS_LOCK_OBJECT) {
       if(!LoggingInitInfo.hasRead)
       {
 	 LoggingInitInfo.read();
@@ -92,6 +101,7 @@ public class LoggingInitInfo
 	 {
 	    throw new Exception("Read Failed");
 	 }
+      }
       }
    }
    
@@ -107,9 +117,11 @@ public class LoggingInitInfo
       }
    }
    
-   public synchronized static void set(BasicArrayList logConfigInfoList)
+   public static void set(BasicArrayList logConfigInfoList)
    {
+      synchronized (LoggingInitInfo.CLASS_LOCK_OBJECT) {
       LoggingInitInfo.logConfigInfoList = logConfigInfoList;
+      }
    }
 
    public static BasicArrayList get() throws Exception

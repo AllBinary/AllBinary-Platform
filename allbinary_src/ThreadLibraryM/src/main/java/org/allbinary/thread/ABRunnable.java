@@ -20,6 +20,7 @@ package org.allbinary.thread;
  */
 
 public class ABRunnable implements RunnableInterface {
+    protected final SynchObject lockObject = new SynchObject();
     
     private boolean running = false;
     
@@ -29,15 +30,19 @@ public class ABRunnable implements RunnableInterface {
     }
 
     @Override
-    public synchronized boolean isRunning()
+    public boolean isRunning()
     {
+        synchronized (this.lockObject) {
         return this.running;
+        }
     }
 
     @Override
-    public synchronized void setRunning(boolean running)
+    public void setRunning(boolean running)
     {
+        synchronized (this.lockObject) {
         this.running = running;
+        }
     }
     
     @Override

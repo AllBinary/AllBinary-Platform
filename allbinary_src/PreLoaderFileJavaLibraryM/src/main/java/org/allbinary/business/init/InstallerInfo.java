@@ -30,6 +30,9 @@ import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 public class InstallerInfo
 {
+    private static final Object CLASS_LOCK_OBJECT = new Object();
+    private final Object lockObject = new Object();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
 	private static final InstallerInfo instance = new InstallerInfo();
@@ -48,8 +51,9 @@ public class InstallerInfo
    {
    }
    
-   public synchronized void write() throws Exception
+   public void write() throws Exception
    {
+      synchronized (this.lockObject) {
       AbPath FILEABPATH = 
          new AbPath(URLGLOBALS.getMainPath() + InstallerInfo.PACKAGE, InstallerInfo.INITFILENAME);
       try
@@ -75,10 +79,12 @@ public class InstallerInfo
          }
          throw e;
       }      
+      }
    }
       
-   private synchronized void read() throws Exception
+   private void read() throws Exception
    {
+      synchronized (this.lockObject) {
       AbPath FILEABPATH = 
          new AbPath(URLGLOBALS.getMainPath() + InstallerInfo.PACKAGE, InstallerInfo.INITFILENAME);
       try
@@ -110,11 +116,14 @@ public class InstallerInfo
             this.logUtil.putF("Failed", this, "read");
          }
       }
+      }
    }
 
-   public synchronized static void setHasRead(boolean value)
+   public static void setHasRead(boolean value)
    {
+      synchronized (InstallerInfo.CLASS_LOCK_OBJECT) {
       InstallerInfo.hasRead = value;
+      }
    }
    
    public void setUserName(String userName)
@@ -127,8 +136,9 @@ public class InstallerInfo
       InstallerInfo.password = password;
    }
 
-   private synchronized void updateIfNeeded() throws Exception
+   private void updateIfNeeded() throws Exception
    {
+      synchronized (this.lockObject) {
       if(!InstallerInfo.hasRead)
       {
          InstallerInfo.hasRead = true;
@@ -142,6 +152,7 @@ public class InstallerInfo
             //throw new InitException();
          }
       }            
+      }
    }
    
    public String getUserName() throws Exception

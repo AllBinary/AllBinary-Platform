@@ -28,6 +28,8 @@ import org.allbinary.util.BasicArrayListD;
 
 public class BasicEventHandler implements BasicEventHandlerInterface
 {
+    protected final Object lockObject = new Object();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     public static final String PERFORMANCE_MESSAGE = "Use Custom onEvent Methods for needed optimization";
@@ -71,9 +73,11 @@ public class BasicEventHandler implements BasicEventHandlerInterface
         return stringBuffer.toString();
     }
 
-    public synchronized void removeAllListeners()
+    public void removeAllListeners()
     {
+        synchronized (this.lockObject) {
         this.eventListenerInterfaceList = new BasicArrayListD();
+        }
     }
 
     /*
@@ -100,9 +104,10 @@ public class BasicEventHandler implements BasicEventHandlerInterface
         }
     }
     
-    public synchronized void addListenerInterface(
+    public void addListenerInterface(
             EventListenerInterface eventListenerInterface)
         {
+        synchronized (this.lockObject) {
 
         /*
          * reentrantLock.lock(); try {
@@ -124,6 +129,7 @@ public class BasicEventHandler implements BasicEventHandlerInterface
          *  } catch(Exception e) { this.logUtil.put(this.commonStrings.EXCEPTION, this,
          * commonStrings.ADD_LISTENER, e); } finally { reentrantLock.unlock(); }
          */
+        }
     }
 
     public void removeListenerSingleThreaded(
@@ -136,9 +142,10 @@ public class BasicEventHandler implements BasicEventHandlerInterface
          this.eventListenerInterfaceList.remove(eventListenerInterface);
     }
     
-    public synchronized void removeListener(
+    public void removeListener(
             EventListenerInterface eventListenerInterface)
         {
+            synchronized (this.lockObject) {
             /*
              * reentrantLock.lock(); try {
              *
@@ -158,11 +165,13 @@ public class BasicEventHandler implements BasicEventHandlerInterface
              * LogFactory.getInstance(this.commonStrings.EXCEPTION, this, this.commonStrings.REMOVE_LISTENER, e)); } finally {
              * reentrantLock.unlock(); }
              */
+            }
         }
 
-    public synchronized void fireEvent(AllBinaryEventObject eventObject)
+    public void fireEvent(AllBinaryEventObject eventObject)
         throws Exception
     {
+        synchronized (this.lockObject) {
         /*
          * reentrantLock.lock(); try {
          *
@@ -201,6 +210,7 @@ public class BasicEventHandler implements BasicEventHandlerInterface
             index++;
         }
 
+        }
     }
 
     protected void process(AllBinaryEventObject eventObject,

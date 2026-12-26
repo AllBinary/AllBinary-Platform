@@ -76,8 +76,9 @@ public class HighScoresCanvasLevelChangeInputProcessor
     }
 
     @Override
-    public synchronized void update()
+    public void update()
     {
+        synchronized (this.lockObject) {
         final BasicArrayList list = this.getGameKeyEventList();
 
         final int size = list.size();
@@ -102,6 +103,7 @@ public class HighScoresCanvasLevelChangeInputProcessor
             this.getHighScoresCanvas().executeUpdate();
         }
         list.clear();
+        }
     }
     
     @Override

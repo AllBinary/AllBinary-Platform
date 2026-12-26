@@ -27,6 +27,8 @@ public class AbFileInputStream
     //extends FileInputStream
     extends InputStream
 {
+    private final Object lockObject = new Object();
+
     /*
     public AbFileInputStream(String name) throws FileNotFoundException {
         super(name);
@@ -64,10 +66,12 @@ public class AbFileInputStream
     }
 
     @Override
-    public synchronized void reset()
+    public void reset()
     throws IOException
     {
+        synchronized (this.lockObject) {
         this.fileInputStream.reset();
+        }
     }
 
     @Override

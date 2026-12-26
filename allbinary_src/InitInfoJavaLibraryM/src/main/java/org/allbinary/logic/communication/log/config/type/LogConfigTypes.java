@@ -25,6 +25,8 @@ import org.w3c.dom.Node;
 
 public class LogConfigTypes
 {
+   private static final Object CLASS_LOCK_OBJECT = new Object();
+
     //protected final LogUtil logUtil = LogUtil.getInstance();
 
    public static final String JSP_ERROR_NO_FUNCTION = "in JSP Not In Function";
@@ -69,8 +71,9 @@ public class LogConfigTypes
    }
     */
    
-   public static synchronized void init()
+   public static void init()
    {
+      synchronized (LogConfigTypes.CLASS_LOCK_OBJECT) {
       try
       {
          PreLogUtil.put("Initialize LogconfigTypes" ,"LogConfigTypes","init()");
@@ -89,6 +92,7 @@ public class LogConfigTypes
       catch(Exception e)
       {
          PreLogUtil.putSE("Unable to initialize LogConfigTypes","LogConfigTypes","init()", e);
+      }
       }
    }
    

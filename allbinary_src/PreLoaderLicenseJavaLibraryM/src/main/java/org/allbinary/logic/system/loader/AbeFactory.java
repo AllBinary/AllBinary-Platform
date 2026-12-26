@@ -24,9 +24,12 @@ import org.allbinary.logic.system.security.licensing.LicensingException;
 import org.allbinary.string.CommonSeps;
 import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
 import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
+import org.allbinary.thread.SynchObject;
         
 public class AbeFactory
 {
+    private final SynchObject lockObject = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
 	private static final AbeFactory instance = new AbeFactory();
@@ -41,9 +44,10 @@ public class AbeFactory
    {
    }
    
-   public synchronized Object getInstance(final AbeClientInformationInterface abeClientInformation, final String className) 
+   public Object getInstance(final AbeClientInformationInterface abeClientInformation, final String className) 
       throws LicensingException
    {
+      synchronized (this.lockObject) {
       try
       {
           /*
@@ -70,12 +74,14 @@ public class AbeFactory
          }
          return null;         
       }
+      }
    }
    
-   public synchronized Object getInstance(
+   public Object getInstance(
       final AbeClientInformationInterface abeClientInformation, String className, Class classes[], Object params[]) 
       throws LicensingException
    {
+      synchronized (this.lockObject) {
       Constructor constructor = null;
       try
       {
@@ -131,6 +137,7 @@ public class AbeFactory
         	 this.logUtil.put(stringBuffer.toString(), this, "getInstance(className,params)", e);
          }
          return null;
+      }
       }
    }
 
@@ -228,9 +235,10 @@ public class AbeFactory
    }
      */
    
-   public synchronized Class getClass(final AbeClientInformationInterface abeClientInformation, final String className) 
+   public Class getClass(final AbeClientInformationInterface abeClientInformation, final String className) 
       throws LicensingException
    {
+      synchronized (this.lockObject) {
       try
       {
          ClassLoader parent = WebappClassLoaderInfo.getLoader();
@@ -263,6 +271,7 @@ public class AbeFactory
             this.logUtil.put("Failure for: " + className, this,"getClass(className)", e);
          }
          return null;
+      }
       }
    }
    

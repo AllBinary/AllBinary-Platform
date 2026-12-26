@@ -24,19 +24,23 @@ import jsinterop.annotations.JsProperty;
 @JsType
 public class BaseCircularPool
 {
+    private final Object lockObject = new Object();
+
     @JsProperty
     protected CircularIndexUtil circularIndexUtil = CircularIndexUtil.NULL_CIRCULAR_INDEX_UTIL;
     @JsProperty
     protected Object[] OBJECT_ARRAY = NullUtil.getInstance().NULL_OBJECT_ARRAY;
 
     @JsMethod
-    public synchronized Object getNextInstance() throws Exception
+    public Object getNextInstance() throws Exception
     {
+        synchronized (this.lockObject) {
         Object object = this.OBJECT_ARRAY[this.circularIndexUtil.getIndex()];
 
         this.circularIndexUtil.next();
 
         return object;
+        }
     }
     
     @JsMethod

@@ -103,6 +103,8 @@ public class XslHelper
 
     /** Caches a single stylesheet and recompiles it when the selected processor changes. */
     public static final class TemplatesCache {
+        private final Object lockObject = new Object();
+
         private final URIResolver resolver;
         private Processor processor;
         private Templates templates;
@@ -111,7 +113,8 @@ public class XslHelper
             this.resolver = resolver;
         }
 
-        public synchronized Templates get(final Callable<? extends Source> stylesheet) throws Exception {
+        public Templates get(final Callable<? extends Source> stylesheet) throws Exception {
+            synchronized (this.lockObject) {
             final Processor selected = XslHelper.getInstance().getProcessor();
             if (this.templates == null || this.processor != selected) {
                 final TransformerFactory factory = selected.newTransformerFactory();
@@ -120,6 +123,7 @@ public class XslHelper
                 this.processor = selected;
             }
             return this.templates;
+            }
         }
     }
     private static final XslHelper instance = new XslHelper();

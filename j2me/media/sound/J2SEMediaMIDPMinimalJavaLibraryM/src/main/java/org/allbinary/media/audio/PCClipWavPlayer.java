@@ -53,21 +53,25 @@ public class PCClipWavPlayer extends BasicPlayer implements LineListener, RateCo
     private long request;
 
     @Override
-    public synchronized long getMediaTime() {
+    public long getMediaTime() {
+        synchronized (this.lockObject) {
         final long position = this.clip.getMicrosecondPosition();
         final long duration = this.clip.getMicrosecondLength();
         final long offset = this.getLoopCount() < 0 && duration > 0 ? position % duration : position;
         return Math.round(offset * (double) this.rate / PCClipWavPlayer.NORMAL_RATE);
+        }
     }
 
     @Override
-    public synchronized long setMediaTime(final long micros) throws MediaException {
+    public long setMediaTime(final long micros) throws MediaException {
+        synchronized (this.lockObject) {
         final long position = Math.max(0L, Math.min(Math.round(micros * (double) PCClipWavPlayer.NORMAL_RATE / this.rate), this.clip.getMicrosecondLength()));
         this.clip.setMicrosecondPosition(position);
         if (!this.clip.isRunning()) {
             this.nextStartMicros = position;
         }
         return this.getMediaTime();
+        }
     }
 
     public PCClipWavPlayer(final InputStream inputStream) {
@@ -117,7 +121,7 @@ public class PCClipWavPlayer extends BasicPlayer implements LineListener, RateCo
     }
 
     @Override
-    public synchronized int getRate() { return this.rate; }
+    public int getRate() { synchronized (this.lockObject) { return this.rate; } }
 
     @Override
     public int getMinRate() { return PCClipWavPlayer.NORMAL_RATE / 2; }
@@ -126,7 +130,8 @@ public class PCClipWavPlayer extends BasicPlayer implements LineListener, RateCo
     public int getMaxRate() { return PCClipWavPlayer.NORMAL_RATE * 4; }
 
     @Override
-    public synchronized int setRate(final int requested) {
+    public int setRate(final int requested) {
+        synchronized (this.lockObject) {
         final int next = Math.min(this.getMaxRate(), Math.max(this.getMinRate(), requested));
         if (next == this.rate || !this.clip.isOpen()) { return this.rate; }
         try {
@@ -151,16 +156,19 @@ public class PCClipWavPlayer extends BasicPlayer implements LineListener, RateCo
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.PROCESS, failure);
         }
         return this.rate;
+        }
     }
 
     @Override
-    public synchronized void close() {
+    public void close() {
+        synchronized (this.lockObject) {
         this.request++;
         this.clip.removeLineListener(this);
         this.clip.stop();
         this.clip.close();
         this.samples = NullUtil.getInstance().NULL_BYTE_ARRAY;
         this.setState(Player.CLOSED);
+        }
     }
 
     @Override
@@ -170,8 +178,9 @@ public class PCClipWavPlayer extends BasicPlayer implements LineListener, RateCo
     }
 
     @Override
-    public synchronized void start() throws MediaException
+    public void start() throws MediaException
     {
+        synchronized (this.lockObject) {
         // The request is visible to a same-frame channel query before the worker runs.
         this.setState(Player.STARTED);
         final long token = ++this.request;
@@ -186,6 +195,7 @@ public class PCClipWavPlayer extends BasicPlayer implements LineListener, RateCo
             }
         }
         );
+        }
     }
 
     private int clipRepeatCount() {
@@ -194,20 +204,24 @@ public class PCClipWavPlayer extends BasicPlayer implements LineListener, RateCo
         return count < 0 ? Clip.LOOP_CONTINUOUSLY : Math.max(0, count - 1);
     }
 
-    private synchronized void start2(final long token) throws Exception {
+    private void start2(final long token) throws Exception {
+        synchronized (this.lockObject) {
         if (token != this.request || this.getState() == Player.CLOSED) { return; }
         this.clip.setMicrosecondPosition(this.nextStartMicros);
         this.nextStartMicros = 0;
         this.clip.loop(this.clipRepeatCount());
         this.clip.start();
         super.start();
+        }
     }
 
     @Override
-    public synchronized void stop() throws MediaException {
+    public void stop() throws MediaException {
+        synchronized (this.lockObject) {
         this.request++;
         this.clip.stop();
         super.stop();
+        }
     }
 
     @Override
@@ -254,8 +268,9 @@ public class PCClipWavPlayer extends BasicPlayer implements LineListener, RateCo
     }
 
     @Override
-    public synchronized void update(final LineEvent event)
+    public void update(final LineEvent event)
     {
+        synchronized (this.lockObject) {
         if (event.getLine() != this.clip || this.getState() == Player.CLOSED) { return; }
         //this.logUtil.putF("LineEvent: " + event.getType(), this, "update");
         if (event.getType().equals(LineEvent.Type.STOP))
@@ -272,6 +287,7 @@ public class PCClipWavPlayer extends BasicPlayer implements LineListener, RateCo
                 listener.playerUpdate(this, PlayerListener.END_OF_MEDIA, null);
             }
 
+        }
         }
     }
 }

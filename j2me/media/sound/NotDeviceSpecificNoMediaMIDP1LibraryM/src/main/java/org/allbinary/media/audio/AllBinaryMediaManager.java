@@ -22,9 +22,12 @@ import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.string.StringUtil;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.thread.SynchObject;
 
 //NotDeviceSpecificNoMediaMIDP1Library
 public class AllBinaryMediaManager {
+    private static final SynchObject CLASS_LOCK_OBJECT = new SynchObject();
+
     //protected final LogUtil logUtil = LogUtil.getInstance();
 
 
@@ -86,8 +89,10 @@ public class AllBinaryMediaManager {
         return (Player) NoPlayer.NO_PLAYER;
     }
 
-    public synchronized static void playTone(int frequency, int time, int volume) {
+    public static void playTone(int frequency, int time, int volume) {
+        synchronized (AllBinaryMediaManager.CLASS_LOCK_OBJECT) {
         //"MIDP 1.0 does not have playTone"
+        }
     }
 
     public static String[] getSupportedContentTypes(String protocol) {

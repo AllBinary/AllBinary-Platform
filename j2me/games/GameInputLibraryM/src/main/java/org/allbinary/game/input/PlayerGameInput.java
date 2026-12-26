@@ -49,42 +49,54 @@ public class PlayerGameInput extends GameInput
    */
 
    @Override
-   public synchronized void onPressGameKeyEvent(final GameKeyEvent gameKeyEvent)
+   public void onPressGameKeyEvent(final GameKeyEvent gameKeyEvent)
    {
+       synchronized (this.lockObject) {
        //PreLogUtil.put(new StringMaker().append(CommonLabels.getInstance().START_LABEL).append(gameKeyEvent.toString()).toString(), this, gameInputStrings.ON_PRESS_GAME_KEY);
        this.add(gameKeyEvent);
        this.addForRemoval(gameKeyEvent);
+       }
    }
    
    @Override
-   public synchronized void onDownGameKeyEvent(final GameKeyEvent gameKeyEvent)
+   public void onDownGameKeyEvent(final GameKeyEvent gameKeyEvent)
    {
+       synchronized (this.lockObject) {
        //PreLogUtil.put(new StringMaker().append(CommonLabels.getInstance().START_LABEL).append(gameKeyEvent.toString()).toString(), this, gameInputStrings.ON_DOWN_GAME_KEY);
        this.add(gameKeyEvent);
+       }
    }
 
-   public synchronized void onDownKeyEvent(final GameKeyEvent gameKeyEvent)
+   public void onDownKeyEvent(final GameKeyEvent gameKeyEvent)
    {
+       synchronized (this.lockObject) {
        //PreLogUtil.put(new StringMaker().append(CommonLabels.getInstance().START_LABEL).append(gameKeyEvent.toString()).toString(), this, gameInputStrings.ON_DOWN_GAME_KEY);
        this.add(gameKeyEvent);
        this.addForRemoval(gameKeyEvent);
+       }
    }
    
-   public synchronized void onDownKey(final Integer gameKeyEvent)
+   public void onDownKey(final Integer gameKeyEvent)
    {
+       synchronized (this.lockObject) {
        PreLogUtil.put(new StringMaker().append(CommonLabels.getInstance().START_LABEL).append(gameKeyEvent.toString()).toString(), this, this.gameInputStrings.ON_DOWN_GAME_KEY);
+       }
    }
    
    @Override
-   public synchronized void onUpGameKeyEvent(final GameKeyEvent gameKeyEvent)
+   public void onUpGameKeyEvent(final GameKeyEvent gameKeyEvent)
    {
+       synchronized (this.lockObject) {
        //PreLogUtil.put(new StringMaker().append(CommonLabels.getInstance().START_LABEL).append(gameKeyEvent.toString()).toString(), this, gameInputStrings.ON_UP_GAME_KEY);
        this.addForRemoval(gameKeyEvent);
+       }
    }
 
-   public synchronized void onUpKeyEvent(final Integer gameKeyEvent)
+   public void onUpKeyEvent(final Integer gameKeyEvent)
    {
+       synchronized (this.lockObject) {
        //PreLogUtil.put(new StringMaker().append(CommonLabels.getInstance().START_LABEL).append(gameKeyEvent.toString()).toString(), this, gameInputStrings.ON_UP_GAME_KEY);
+       }
    }
    
    @Override

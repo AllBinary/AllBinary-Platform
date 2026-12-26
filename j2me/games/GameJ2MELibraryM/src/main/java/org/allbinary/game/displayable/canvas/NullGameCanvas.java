@@ -72,9 +72,11 @@ public class NullGameCanvas extends AllBinaryGameCanvas
     }
 
     @Override
-    public synchronized boolean isGameOver()
+    public boolean isGameOver()
     {
+        synchronized (this.lockObject) {
         return false;
+        }
     }
 
     private boolean runningNull = true;
@@ -85,21 +87,27 @@ public class NullGameCanvas extends AllBinaryGameCanvas
     }
 
     @Override
-    public synchronized boolean isRunning()
+    public boolean isRunning()
     {
+        synchronized (this.lockObject) {
         return this.runningNull;
+        }
     }
     
     @Override
-    public synchronized void pause()
+    public void pause()
     {
+        synchronized (this.lockObject) {
         this.setPaused(true);
+        }
     }
 
     @Override
-    public synchronized void unPause()
+    public void unPause()
     {
+        synchronized (this.lockObject) {
         this.setPaused(false);
+        }
     }
 
     @Override

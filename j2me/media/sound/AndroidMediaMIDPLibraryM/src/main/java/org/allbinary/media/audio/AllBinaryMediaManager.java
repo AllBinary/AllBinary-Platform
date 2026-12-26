@@ -27,10 +27,13 @@ import org.allbinary.logic.ABSystemWrapper;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonLabels;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.thread.SynchObject;
 
 //AndroidMediaMIDPLibrary
 public class AllBinaryMediaManager
 {
+    private static final SynchObject CLASS_LOCK_OBJECT = new SynchObject();
+
     //protected final LogUtil logUtil = LogUtil.getInstance();
 
     private static final String THIS = "AllBinaryMediaManagerAndroid";
@@ -170,11 +173,13 @@ public class AllBinaryMediaManager
         throw new MediaException("No Input Stream Player");
     }
 
-    public synchronized static void playTone(int frequency, int time, int volume)
+    public static void playTone(int frequency, int time, int volume)
             throws MediaException
     {
+        synchronized (AllBinaryMediaManager.CLASS_LOCK_OBJECT) {
         // TWB not in Android .9
         throw new MediaException("No Tone Player");
+        }
     }
 
     public static boolean isInitialized()

@@ -18,6 +18,8 @@ import org.allbinary.util.ABHashtable;
 
 public class BasicColorCacheFactory
 {
+    private final Object lockObject = new Object();
+
     private static final BasicColorCacheFactory instance = new BasicColorCacheFactory();
 
     public static BasicColorCacheFactory getInstance()
@@ -37,8 +39,9 @@ public class BasicColorCacheFactory
         this.hashtable.put(new Integer(basicDefaultColor.intValue()),basicDefaultColor);
     }
 
-    public synchronized BasicColor getAndOrCreate(final Integer integer)
+    public BasicColor getAndOrCreate(final Integer integer)
     {
+        synchronized (this.lockObject) {
         BasicColor basicColor = (BasicColor) this.hashtable.get(integer);
 
         if (basicColor == null)
@@ -48,5 +51,6 @@ public class BasicColorCacheFactory
         }
 
         return basicColor;
+        }
     }
 }

@@ -41,6 +41,8 @@ import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 //data/init/views/TestStore/template/type/genericTemplateObjectConfig.xml
 public class FileUtil
 {
+    private final Object lockObject = new Object();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     private static final FileUtil instance = new FileUtil();
@@ -715,8 +717,9 @@ public class FileUtil
     //otherwise the fromFile directory will be copied and all of its contents
     //Example: fromFile = /home/dir to = /home/dest/ then the result will be /home/dest/dir
     //Example: fromFile = /home/dir/ to = /home/dest/ then the result will be /home/dest/(all subdirectories of /home/dir/)
-    public synchronized boolean copy(final AbPath fromAbPath, final AbPath to) throws Exception
+    public boolean copy(final AbPath fromAbPath, final AbPath to) throws Exception
     {
+        synchronized (this.lockObject) {
         final String COPY = "copy";
         try
         {
@@ -850,6 +853,7 @@ public class FileUtil
                 this.logUtil.put(stringBuffer.toString(), getInstance(), COPY, e);
             }
             throw e;
+        }
         }
     }
     //TWB -Could add

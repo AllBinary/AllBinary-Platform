@@ -21,6 +21,8 @@ import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
 
 public class AbSqlTable extends AbSqlBasic
 {
+    protected final Object lockObject = new Object();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     private String tableName;
@@ -46,8 +48,9 @@ public class AbSqlTable extends AbSqlBasic
         return this.tableName;
     }
 
-    public synchronized String createTable(String data)
+    public String createTable(String data)
     {
+        synchronized (this.lockObject) {
         try
         {
             this.executeSQLStatement(data);
@@ -64,10 +67,12 @@ public class AbSqlTable extends AbSqlBasic
             }
             return "Failed to Create " + this.tableName + " table.";
         }
+        }
     }
 
-    public synchronized String dropTable()
+    public String dropTable()
     {
+        synchronized (this.lockObject) {
         String sqlStatement = this.sqlStrings.DROP_TABLE + this.tableName;
         try
         {
@@ -84,6 +89,7 @@ public class AbSqlTable extends AbSqlBasic
                 this.logUtil.put(this.FAILED_SQL_STATEMENT + sqlStatement, this, this.METHOD_DROP_TABLE, e);
             }
             return "Failed to Drop " + tableName + " table.";
+        }
         }
     }
 

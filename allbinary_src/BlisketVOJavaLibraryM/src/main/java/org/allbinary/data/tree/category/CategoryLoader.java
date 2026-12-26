@@ -47,8 +47,9 @@ public class CategoryLoader
     }
 
     //Creates new root category if possible
-    public synchronized Document getDoc(CategoryInterface categoryInterface)
+    public Document getDoc(CategoryInterface categoryInterface)
     {
+        synchronized (this.lockObject) {
         try
         {
             if (categoryInterface.getProperties().getPath(
@@ -101,6 +102,7 @@ public class CategoryLoader
             }
             return null;
         }
+        }
     }
 
     /*
@@ -122,8 +124,9 @@ public class CategoryLoader
     }
     }
      */
-    public synchronized CategoryInterface get(CategoryInterface categoryInterface)
+    public CategoryInterface get(CategoryInterface categoryInterface)
     {
+        synchronized (this.lockObject) {
         try
         {
             Document document = this.getDoc(categoryInterface);
@@ -138,6 +141,7 @@ public class CategoryLoader
                 this.logUtil.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
             }
             return null;
+        }
         }
     }
 
@@ -188,8 +192,9 @@ public class CategoryLoader
     }
     }
      */
-    public synchronized CategoryInterface get(Document document)
+    public CategoryInterface get(Document document)
     {
+        synchronized (this.lockObject) {
         try
         {
             Node categoryNode = DomSearchHelper.getNode(
@@ -206,6 +211,7 @@ public class CategoryLoader
                 this.logUtil.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
             }
             return null;
+        }
         }
     }
 
@@ -229,8 +235,9 @@ public class CategoryLoader
     }
     }
      */
-    public synchronized CategoryInterface getAll(CategoryInterface categoryInterface)
+    public CategoryInterface getAll(CategoryInterface categoryInterface)
     {
+        synchronized (this.lockObject) {
         try
         {
             Document document = this.getDoc(categoryInterface);
@@ -244,10 +251,12 @@ public class CategoryLoader
             }
             return null;
         }
+        }
     }
 
-    private synchronized CategoryInterface getAll(Document document)
+    private CategoryInterface getAll(Document document)
     {
+        synchronized (this.lockObject) {
         try
         {
             Node categoryNode = DomSearchHelper.getNode(
@@ -266,11 +275,13 @@ public class CategoryLoader
             }
             return null;
         }
+        }
     }
 
-    private synchronized CategoryInterface getAll(
+    private CategoryInterface getAll(
         CategoryInterface parentCategoryInterface, NodeList categoryNodeList)
     {
+        synchronized (this.lockObject) {
         try
         {
             if (categoryNodeList != null)
@@ -301,12 +312,14 @@ public class CategoryLoader
             }
             return null;
         }
+        }
     }
 
     //This could be in the category constructor
-    private synchronized CategoryInterface addProperties(
+    private CategoryInterface addProperties(
         CategoryInterface loadedCategoryInterface, NodeList categoryNodeList)
     {
+        synchronized (this.lockObject) {
         try
         {
             if (categoryNodeList != null)
@@ -334,6 +347,7 @@ public class CategoryLoader
                 this.logUtil.put(this.commonStrings.FAILURE, this, this.commonStrings.GET, e);
             }
             return null;
+        }
         }
     }
 }

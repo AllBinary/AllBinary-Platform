@@ -46,6 +46,8 @@ import org.allbinary.logic.communication.log.PreLogUtil;
 
 public class DbInitInfo extends DbConnectionInfo
 {
+   private final Object lockObject = new Object();
+
     //protected final LogUtil logUtil = LogUtil.getInstance();
 
    public DbInitInfo(String initFileName, boolean read)
@@ -67,12 +69,15 @@ public class DbInitInfo extends DbConnectionInfo
       return url;
    }
    
-   public synchronized void write() throws Exception
+   public void write() throws Exception
    {
+       synchronized (this.lockObject) {
+       }
    }
    
-   private synchronized void load() throws Exception
+   private void load() throws Exception
    {            
+       synchronized (this.lockObject) {
             //this.setJdbcDriver(new WeakCrypt(1).decrypt(decryptedJdbcDriver));
             //this.setName(new WeakCrypt(2).decrypt(decryptedName));
             //this.setUserName(new WeakCrypt(3).decrypt(decryptedUserName));
@@ -90,9 +95,12 @@ public class DbInitInfo extends DbConnectionInfo
             //this.setPort(stringUtil.EMPTY_STRING);
             
             //PreLogUtil.put("Host: " + this.getHost(), this, this.commonStrings.LOAD);
+       }
    }
    
-   public synchronized void setHasRead(boolean value)
+   public void setHasRead(boolean value)
    {
+       synchronized (this.lockObject) {
+       }
    }
 }

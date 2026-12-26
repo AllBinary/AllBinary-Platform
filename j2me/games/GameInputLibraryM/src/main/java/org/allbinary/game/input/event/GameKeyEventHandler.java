@@ -17,10 +17,13 @@ package org.allbinary.game.input.event;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.util.event.EventListenerInterface;
 import org.allbinary.string.CommonStrings;
+import org.allbinary.thread.SynchObject;
 
 
 public class GameKeyEventHandler
 {
+    private final SynchObject lockObject = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     private static final GameKeyEventHandler instance = new GameKeyEventHandler();
@@ -39,11 +42,13 @@ public class GameKeyEventHandler
     private final DownGameKeyEventHandler downGameKeyEventHandler = 
             DownGameKeyEventHandler.getInstance();
 
-    public synchronized void removeAllListeners()
+    public void removeAllListeners()
     {
+        synchronized (this.lockObject) {
         this.pressGameKeyEventHandler.removeAllListeners();
         this.upGameKeyEventHandler.removeAllListeners();
         this.downGameKeyEventHandler.removeAllListeners();
+        }
     }
 
     /*

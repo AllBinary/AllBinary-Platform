@@ -80,8 +80,9 @@ extends BasicEventHandler
         super.fireEvent(eventObject);
     }
 
-    public synchronized void fireRemoveEvent(AllBinaryEventObject eventObject) throws Exception
+    public void fireRemoveEvent(AllBinaryEventObject eventObject) throws Exception
     {
+        synchronized (this.lockObject) {
         BasicArrayList list = this.eventListenerInterfaceList;
         
         for (int index = this.list.size(); --index >= 0;)
@@ -113,6 +114,7 @@ extends BasicEventHandler
             {
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, EventStrings.getInstance().FIRE_EVENT, e);
             }
+        }
         }
     }
 

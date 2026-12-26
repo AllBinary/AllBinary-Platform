@@ -39,9 +39,12 @@ import org.allbinary.logic.system.security.licensing.AbeClientInformationInterfa
 import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory;
 import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory;
 import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
+import org.allbinary.thread.SynchObject;
 
 public class StoreFrontsRequestHelper extends ModifyTable
 {
+    private final SynchObject lockObject = new SynchObject();
+
     protected final LogUtil logUtil = LogUtil.getInstance();
 
     private final AbeClientInformationInterface abeClientInformation = 
@@ -157,8 +160,9 @@ public class StoreFrontsRequestHelper extends ModifyTable
             UserEmailEventNameData.STORECREATED, adminEmailInfo);
     }
 
-    public synchronized String install()
+    public String install()
     {
+        synchronized (this.lockObject) {
         try
         {
             StringMaker stringBuffer = new StringMaker();
@@ -188,10 +192,12 @@ public class StoreFrontsRequestHelper extends ModifyTable
             }
             return error;
         }
+        }
     }
 
-    public synchronized String insert()
+    public String insert()
     {
+        synchronized (this.lockObject) {
         try
         {
             String success = "Added Successfully";
@@ -213,6 +219,7 @@ public class StoreFrontsRequestHelper extends ModifyTable
                 this.logUtil.put(this.commonStrings.EXCEPTION, this, "insert()", e);
             }
             return error;
+        }
         }
     }
 

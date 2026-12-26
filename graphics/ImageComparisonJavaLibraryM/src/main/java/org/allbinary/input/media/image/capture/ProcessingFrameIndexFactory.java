@@ -13,14 +13,20 @@
 */
 package org.allbinary.input.media.image.capture;
 
+import org.allbinary.thread.SynchObject;
+
 public class ProcessingFrameIndexFactory
 {
+    private static final SynchObject CLASS_LOCK_OBJECT = new SynchObject();
+
     private static long currentFrame = 0L;
     
     private ProcessingFrameIndexFactory() {
     }
     
-    public static synchronized long next() {
+    public static long next() {
+        synchronized (ProcessingFrameIndexFactory.CLASS_LOCK_OBJECT) {
 	return ProcessingFrameIndexFactory.currentFrame++;
+        }
     }
 }
