@@ -133,8 +133,18 @@ public class LazyImageRotationAnimation extends RotationAnimation {
         try {
             final IndexedAnimation animation = this.animation;
             this.animationInterfaceFactoryInterface.setInitialScale(this.scaleProperties);
-            this.animation = (IndexedAnimation) this.animationInterfaceFactoryInterface.getInstance(this.instanceId);
-            this.animation.setState(animation);
+            final IndexedAnimation loaded = (IndexedAnimation) this.animationInterfaceFactoryInterface.getInstance(this.instanceId);
+            final int frame = animation.getFrame();
+            final int size = loaded.getSize();
+            // A rotation placeholder can advance before a shorter sprite strip is loaded.
+            if (size > 0 && frame >= size) {
+                loaded.setFrame(frame % size);
+                loaded.setDx(animation.getDx());
+                loaded.setDy(animation.getDy());
+            } else {
+                loaded.setState(animation);
+            }
+            this.animation = loaded;
             //this.animation.setScale(this.scaleX, this.scaleY);
             //this.logUtil.putF(new StringMaker().append(this.toString()).append(this.animation.getClass().getName()).toString(), this, SET_REAL_ANIMATION);
         } catch (Exception e) {

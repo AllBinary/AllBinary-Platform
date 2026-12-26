@@ -92,11 +92,41 @@ public class TextAnimation extends IndexedAnimation
         this.paintXYNoUpdate(graphics, x, y);
     }
     
-    public void paintXYNoUpdate(Graphics graphics, int x, int y)
-    {
-        this.basicSetColorUtil.setBasicColorP3(
-                graphics, this.getBasicColorP(), this.getColor());
+    private boolean hasTextAlpha;
 
+    @Override
+    public void setAlpha(final int alpha)
+    {
+        super.setAlpha(alpha);
+        this.hasTextAlpha = true;
+    }
+
+    public void paintXYNoUpdate(final Graphics graphics, final int x, final int y)
+    {
+        if (!this.hasTextAlpha || this.alphaP >= 255)
+        {
+            this.basicSetColorUtil.setBasicColorP3(
+                    graphics, this.getBasicColorP(), this.getColor());
+            this.drawLines(graphics, x, y);
+        }
+        else if (this.alphaP > 0)
+        {
+            final int previousColor = graphics.getColor();
+            try
+            {
+                final int color = (this.alphaP << 24) | (this.getColor() & 0x00ffffff);
+                this.basicSetColorUtil.setBasicColorP3(graphics, this.getBasicColorP(), color);
+                this.drawLines(graphics, x, y);
+            }
+            finally
+            {
+                graphics.setColor(previousColor);
+            }
+        }
+    }
+
+    private void drawLines(final Graphics graphics, final int x, final int y)
+    {
         final int size = this.textArrayP.length;
         for(int index = 0; index < size; index++) {
             //this.logUtil.putF(new StringMaker().append(textArray[index]).append(CommonSeps.getInstance().SPACE).append(x).append(CommonSeps.getInstance().SPACE).append(y).toString(), this, this.commonStrings.PROCESS);

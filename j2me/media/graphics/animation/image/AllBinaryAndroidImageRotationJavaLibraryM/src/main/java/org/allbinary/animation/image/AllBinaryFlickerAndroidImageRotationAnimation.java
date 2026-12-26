@@ -15,6 +15,7 @@ package org.allbinary.animation.image;
 
 import android.graphics.Matrix;
 
+import javax.microedition.lcdui.Graphics;
 import javax.microedition.lcdui.Image;
 
 import org.allbinary.animation.AnimationBehavior;
@@ -64,100 +65,61 @@ extends ImageBaseRotationAnimation
         //this.logUtil.putF(this.toString(), this, this.commonStrings.CONSTRUCTOR);
     }
     
-    @Override
-    public void setBasicColorP(final BasicColor basicColor) {
-        
-        boolean changed = false;
-        if(this.getBasicColorP() == null || this.getBasicColorP().intValue() != basicColor.intValue()) {
-            this.imageModifierUtil.setColor(this.originalImage, this.getImage(), 0, basicColor);
-            changed = true;
-        }
-        
-        super.setBasicColorP(basicColor);
+    private int paintedFrame;
+    private boolean paintChanged;
 
-        if(changed) {
-            this.matrix.setRotate(0.0f, (float) this.halfWidth, (float) this.halfHeight);
-            this.updateImage();
+    @Override
+    public synchronized void setBasicColorP(final BasicColor basicColor) {
+        if (this.getBasicColorP() == null || this.getBasicColorP().intValue() != basicColor.intValue()) {
+            this.imageModifierUtil.setColor(this.originalImage, this.getImage(), 0, basicColor);
+            this.paintChanged = true;
         }
+        super.setBasicColorP(basicColor);
     }
 
     @Override
     public void changeBasicColor(final BasicColor basicColor) {
-        
         this.setBasicColorP(basicColor);
     }
-    
+
     @Override
-    public void setAlpha(final int alpha) {
-        
-        boolean changed = false;
-        if(this.alphaP != alpha) {
-            changed = true;
+    public synchronized void setAlpha(final int alpha) {
+        if (this.alphaP != alpha) {
+            this.paintChanged = true;
         }
-        
         super.setAlpha(alpha);
-
         this.imageModifierUtil.setAlpha(this.originalImage, this.getImage(), 0, this.alphaP);
-
-        if(changed) {
-            this.matrix.setRotate(0.0f, (float) this.halfWidth, (float) this.halfHeight);
-            this.updateImage();
-        }
     }
-    
+
     @Override
-    public void nextRotation()
-    {
+    public synchronized void nextRotation() {
         super.nextRotation();
-        //this.logUtil.putF("Frame: " + this.getFrame(), this, "nextRotation");
-
-        this.matrix.setRotate((float) this.increment, (float) this.halfWidth, (float) this.halfHeight);
-        //matrix.setRotate(this.angleInfo.getAngle(), this.halfWidth, this.halfHeight);
-
-        this.updateImage();
     }
 
     @Override
-    public void previousRotation()
-    {
+    public synchronized void previousRotation() {
         super.previousRotation();
-        //this.logUtil.putF("Frame: " + this.getFrame(), this, "previousRotation");
-
-        this.matrix.setRotate((float) -this.increment, (float) this.halfWidth, (float) this.halfHeight);        
-        //matrix.setRotate(this.angleInfo.getAngle(), this.halfWidth, this.halfHeight);
-
-        this.updateImage();
     }
 
-    private void updateImage() {
-
-        this.androidImageUtil.rotate(this.getImage(), originalImage, matrix, imageModifierUtil.paint);
-    }
-    
     @Override
-    public void setFrame(final int index)
-    {
-        //this.logUtil.putF(this.commonLabels.INDEX_LABEL + index, this, "setRotation");
+    public synchronized void setFrame(final int index) {
+        super.setFrame(index);
+    }
 
-        final int currentFrame = this.circularIndexUtil.getIndex();
-        //this.logUtil.putF("currentFrame: " + currentFrame, this, "setRotation");
-        
-        this.circularIndexUtil.setIndex(index);
-
-        final int newFrame = this.circularIndexUtil.getIndex();
-        //this.logUtil.putF("newFrame: " + newFrame, this, "setRotation");
-
-        this.angleInfo.adjustAngle(newFrame);
-
-        this.matrix.setRotate((float) (newFrame - currentFrame) * this.increment, (float) this.halfWidth, (float) this.halfHeight);
-
-        this.updateImage();
-    }  
-    
-//    public void paint(Graphics graphics, int x, int y)
-//    {
-//        graphics.drawString(this.toString(), x, y, anchor);
-//        super.paint(graphics, x, y);
-//    }
+    @Override
+    public synchronized void paintXY(final Graphics graphics, final int x, final int y) {
+        // Android can replay a recorded draw after paintXY returns. Only the
+        // rendering thread may clear and redraw the bitmap handed to Canvas.
+        final int frame = this.getFrame();
+        if (this.paintChanged || frame != this.paintedFrame) {
+            // AndroidImageUtil concatenates the transform onto the bitmap's canvas.
+            // Apply the delta from the last painted frame, skipping intermediate ticks.
+            this.matrix.setRotate((frame - this.paintedFrame) * this.increment, this.halfWidth, this.halfHeight);
+            this.androidImageUtil.rotate(this.getImage(), this.originalImage, this.matrix, this.imageModifierUtil.paint);
+            this.paintedFrame = frame;
+            this.paintChanged = false;
+        }
+        super.paintXY(graphics, x, y);
+    }
     
 }

@@ -30,6 +30,11 @@ public class OpenGLVersionValidator {
         return OpenGLVersionValidator.instance;
     }
 
+    // AndroidRenderer records the selected context even on builds that do not use GL.
+    public void record(final String version, final int selected) {
+        this.EGL_CONTEXT_CLIENT_VERSION_VALUE = selected;
+    }
+
     public boolean isGL31OrHigher() {
         return false;
     }

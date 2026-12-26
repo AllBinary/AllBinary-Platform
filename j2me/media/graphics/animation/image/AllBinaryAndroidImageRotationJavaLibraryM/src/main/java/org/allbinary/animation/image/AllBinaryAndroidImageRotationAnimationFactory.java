@@ -129,58 +129,37 @@ public class AllBinaryAndroidImageRotationAnimationFactory
         this.resizeCanvasForRotation = resizeCanvasForRotation;
     }
 
-    private Image getCanvasImage() throws Exception {
-        final Features features = Features.getInstance();
-        if(this.resizeCanvasForRotation && !features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)) {
-            return ImageCopyUtil.getInstance().createImageScale(this.getImage(), 1.44f, false);
-        } else {
-            return this.getImage();
-        }
-    }
-    
-//    private Image secondImage = null;
-    
     @Override
     public Animation getInstance(final int instanceId) throws Exception
     {
-        final Image canvasImage = this.getCanvasImage();
-        final Image scaledImage = this.animationFactoryImageScaleUtil.createImage(canvasImage, 
-            this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height, 
+        // The requested dimensions describe the visible sprite. Padding the source
+        // before scaling would shrink the sprite into its own rotation margins.
+        final Image sprite = this.animationFactoryImageScaleUtil.createImage(this.getImage(),
+            this.animationFactoryInitializationVisitor.width, this.animationFactoryInitializationVisitor.height,
             this.scaleProperties.scaleWidth, this.scaleProperties.scaleHeight);
-//        if(this.resizeCanvasForRotation) {
-//            if (this.animationFactoryInitializationVisitor.dx == 0 || this.animationFactoryInitializationVisitor.dy == 0) {
-//                this.animationFactoryInitializationVisitor.dx -= scaledImage.getWidth() / 8;
-//                this.animationFactoryInitializationVisitor.dy -= scaledImage.getHeight() / 8;
-//                this.animationFactoryInitializationVisitor.originalDx = this.animationFactoryInitializationVisitor.dx;
-//                this.animationFactoryInitializationVisitor.originalDy = this.animationFactoryInitializationVisitor.dy;
-//            }
-//        }
-        final Image copyOfScaledImage = ImageCopyUtil.getInstance().createImage(scaledImage);
-//        Image copyOfScaledImage = secondImage;
-//        if(copyOfScaledImage == null) {
-//            secondImage = copyOfScaledImage = ImageCopyUtil.getInstance().createImage(scaledImage);
-//        }
-
-        if (this.animationFactoryInitializationVisitor.dx != 0 || this.animationFactoryInitializationVisitor.dy != 0) {
-            
-            //this.logUtil.putF(new StringMaker().append(PositionStrings.getInstance().DX_LABEL).append((float) this.animationFactoryInitializationVisitor.dx).append(PositionStrings.getInstance().DY_LABEL).append((float) this.animationFactoryInitializationVisitor.dy).toString(), this, "getInstance");
-            this.animationFactoryImageScaleUtil.processAdjust(this);
-            
-            return new AllBinaryAdjustedAndroidImageRotationAnimation(
-                scaledImage, copyOfScaledImage,
-                AngleInfo.getInstance(this.angleIncrement),
-                AngleFactory.getInstance().TOTAL_ANGLE, 
-                this.animationFactoryInitializationVisitor.dx, this.animationFactoryInitializationVisitor.dy, animationBehaviorFactory.getOrCreateInstance());
-
+        final Image canvas;
+        if (this.resizeCanvasForRotation && !Features.getInstance().isDefault(OpenGLFeatureFactory.getInstance().OPENGL)) {
+            canvas = ImageCopyUtil.getInstance().createImageScale(sprite, 1.44f, false);
         } else {
-            //return new AllBinaryNoFlickerAndroidImageRotationAnimation(
-            return new AllBinaryFlickerAndroidImageRotationAnimation(
-                scaledImage, copyOfScaledImage,
-                AngleInfo.getInstance(this.angleIncrement),
-                AngleFactory.getInstance().TOTAL_ANGLE, this.animationBehaviorFactory.getOrCreateInstance());
-
+            canvas = sprite;
         }
-        
+        final Image copy = ImageCopyUtil.getInstance().createImage(canvas);
+        if (this.animationFactoryInitializationVisitor.dx != 0 || this.animationFactoryInitializationVisitor.dy != 0) {
+            this.animationFactoryImageScaleUtil.processAdjust(this);
+        }
+
+        // Match the integer centering in ImageCopyUtil.createImageScale without
+        // accumulating padding in the factory's shared placement offsets.
+        final int dx = this.animationFactoryInitializationVisitor.dx - (canvas.getWidth() - sprite.getWidth()) / 2;
+        final int dy = this.animationFactoryInitializationVisitor.dy - (canvas.getHeight() - sprite.getHeight()) / 2;
+        if (dx != 0 || dy != 0) {
+            return new AllBinaryAdjustedAndroidImageRotationAnimation(
+                canvas, copy, AngleInfo.getInstance(this.angleIncrement),
+                AngleFactory.getInstance().TOTAL_ANGLE, dx, dy, this.animationBehaviorFactory.getOrCreateInstance());
+        }
+        return new AllBinaryFlickerAndroidImageRotationAnimation(
+            canvas, copy, AngleInfo.getInstance(this.angleIncrement),
+            AngleFactory.getInstance().TOTAL_ANGLE, this.animationBehaviorFactory.getOrCreateInstance());
     }
 
 }
