@@ -64,6 +64,12 @@
             <artifactId>android</artifactId>
             <version>1.5_r4</version>
             <scope>provided</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.apache.httpcomponents</groupId>
+                    <artifactId>httpclient</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>com.google.android</groupId>
@@ -71,6 +77,12 @@
             <version>1.5_r4</version>
             <scope>provided</scope>
             <classifier>sources</classifier>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.apache.httpcomponents</groupId>
+                    <artifactId>httpclient</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
     </dependencies>
