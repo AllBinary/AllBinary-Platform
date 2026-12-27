@@ -81,7 +81,8 @@ public class CustomTextBoxIndexedAnimation extends IndexedAnimation
     public void setText(final String text)
     {
         //this.logUtil.putF(new StringMaker().append(" text: ").append(text).toString(), this, this.commonStrings.PROCESS);        
-        if(this.lastText != text) {
+        // Keyboard input changes the field directly between scripted assignments.
+        if (this.lastText != text || (text != null && !text.equals(this.getText()))) {
             this.hasChanged = true;
             this.lastText = text;
             this.customTextBox.getTextFieldItem().setString(text);
