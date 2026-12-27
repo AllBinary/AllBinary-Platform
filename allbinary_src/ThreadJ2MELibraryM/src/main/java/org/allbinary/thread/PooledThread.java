@@ -52,6 +52,10 @@ public class PooledThread extends Thread {
             Runnable task2 = this.threadObjectUtil.NULL_PRIORITY_RUNNABLE;
             try {
                 task2 = this.threadPool.getTask();
+                if (task2 == this.threadPool.NULL_RUNNABLE) {
+                    //The pool was closed. It may already be in use again with new threads, so do not call threadStopped.
+                    return;
+                }
                 //this.logUtil.putF(task + " with Thread: " + this.toString(), this, this.commonStrings.RUN);
                 this.threadPool.runningTask = true;
 

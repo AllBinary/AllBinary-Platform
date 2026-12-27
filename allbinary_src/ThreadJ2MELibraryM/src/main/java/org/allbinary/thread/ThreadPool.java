@@ -187,6 +187,7 @@ public class ThreadPool
             //this.logUtil.putF("clear2", this, this.commonStrings.RUN);
             this.taskQueue.clear();
             //interrupt();
+            this.lockObject.notifyAll();
         }
         
         }
