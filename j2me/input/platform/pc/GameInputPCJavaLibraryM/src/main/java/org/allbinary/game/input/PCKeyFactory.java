@@ -29,7 +29,7 @@ public class PCKeyFactory
 
     private final ABKeyEventWrapper keyEventWrapper = ABKeyEventWrapper.getInstance();
     public final PCGameKey UNKNOWN = new PCGameKey(this.keyEventWrapper.VK_UNDEFINED, "UNKNOWN");
-    public final PCGameKey ENTER = new PCGameKey(5, "Enter");
+    public final PCGameKey ENTER = new PCGameKey(this.keyEventWrapper.VK_ENTER, "Enter");
     public final PCGameKey _A = new PCGameKey(this.keyEventWrapper.VK_A, "A");
     public final PCGameKey _B = new PCGameKey(this.keyEventWrapper.VK_B, "B");
     public final PCGameKey _C = new PCGameKey(this.keyEventWrapper.VK_C, "C");
