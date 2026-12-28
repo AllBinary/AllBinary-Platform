@@ -80,18 +80,16 @@ public class ImageCache extends ImageCacheBase
             //if(logit) this.logUtil.put(new StringMaker().append(caller).append(" Image: ").append(image).toString(), this, this.commonStrings.GET, new Exception());
             //else this.logUtil.putF(new StringMaker().append(caller).append(" Image: ").append(image).toString(), this, this.commonStrings.GET);
 
-            //if(nextIndex < widths.length) {
-                if (foundIndex == -1) {
-                    foundIndex = this.nextIndex;
-
-                    this.widths[this.nextIndex] = width;
-                    this.heights[this.nextIndex] = height;
-
-                    this.nextIndex++;
-                }
-
+            if (foundIndex == -1 && this.nextIndex < this.widths.length) {
+                foundIndex = this.nextIndex;
+                this.widths[foundIndex] = width;
+                this.heights[foundIndex] = height;
+                this.nextIndex++;
+            }
+            // New dimensions beyond the fixed cache capacity still have a usable image.
+            if (foundIndex >= 0) {
                 this.listOfList[foundIndex].add(image);
-            //}
+            }
             
         }
 
