@@ -19,6 +19,7 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 
 import org.allbinary.data.resource.ResourceUtil;
+import org.allbinary.graphics.font.MyFontProcessor;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 import org.eclipse.swt.widgets.Display;
@@ -59,6 +60,7 @@ public class SwtResourceFont {
                 throw new Exception(path);
             }
             SwtFontManager.setFaceName(name);
+            MyFontProcessor.getInstance().setFontLoaded(true);
             ((SwtFontManager) DeviceFactory.getDevice().getFontManager()).init();
         } catch (Exception e) {
             this.logUtil.put(CommonStrings.getInstance().EXCEPTION, this, this.INSTALL, e);

@@ -18,6 +18,7 @@ import javax.microedition.lcdui.Graphics;
 
 import org.allbinary.game.graphics.hud.BasicHud;
 import org.allbinary.graphics.color.BasicColorFactory;
+import org.allbinary.graphics.font.MyFontProcessor;
 import org.allbinary.graphics.paint.PaintableInterface;
 import org.allbinary.logic.NullUtil;
 import org.allbinary.logic.math.PrimitiveLongUtil;
@@ -64,8 +65,9 @@ public class LevelHudWidget extends BasicHud
     public void updateMeasurement(final Graphics graphics) {
         
         final Font font = graphics.getFont();
-        this.updateMaxWidth = font.getSize() * 4;
         this.offset = font.charsWidth(this.levelString, 0, this.levelString.length) + font.getSize();
+        //The font size is not the text width: keep room for 2 digits so that the level is not cut off at the right side.
+        this.updateMaxWidth = Math.max(font.getSize() * 4, this.offset + MyFontProcessor.defaultStringWidth(font, 2));
         
         super.updateMeasurement(graphics);
     }

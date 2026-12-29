@@ -15,10 +15,8 @@ package org.allbinary.graphics.form;
 
 
 import javax.microedition.lcdui.Command;
-import javax.microedition.lcdui.Font;
 import javax.microedition.lcdui.Graphics;
 
-import org.allbinary.AndroidUtil;
 import org.allbinary.J2MEUtil;
 import org.allbinary.animation.Animation;
 import org.allbinary.animation.NullAnimationFactory;
@@ -26,8 +24,6 @@ import org.allbinary.animation.vector.RectangleAdjustedAnimation;
 import org.allbinary.animation.vector.RectangleFilledAdjustedAnimation;
 import org.allbinary.graphics.color.BasicColor;
 import org.allbinary.graphics.color.BasicColorFactory;
-import org.allbinary.graphics.displayable.DisplayInfoSingleton;
-import org.allbinary.graphics.font.FontDebugFactory;
 import org.allbinary.graphics.font.UpdateMyFontInterface;
 import org.allbinary.graphics.form.item.CommandTextItem;
 import org.allbinary.graphics.form.item.ABCustomItem;
@@ -37,18 +33,8 @@ public class CommandCurrentSelectionForm extends ScrollCurrentSelectionForm
     implements UpdateMyFontInterface
 {
     private static final int BUTTON_GAP = 3;
-    //The menu over a running game has this border, the menus of the other screens have less
-    private static final int GAME_MENU_BORDER = 25;
-    //The large text is this part of the height of the display
-    private static final int LARGE_TEXT_PART = 22;
-    private static final int SMALLEST_LARGE_TEXT = 12;
 
-    private final FontDebugFactory fontDebugFactory = FontDebugFactory.getInstance();
     private final CommandFormColors commandFormColors = CommandFormColors.getInstance();
-    //A phone has large text already
-    private final boolean isLargeText;
-    private boolean isFontReady = false;
-    private Font font = Font.getDefaultFont();
 
     // Command menus reserve a left inset, but their right edge is the full display width.
     private int centeredLeft(final int width) {
@@ -77,8 +63,6 @@ public class CommandCurrentSelectionForm extends ScrollCurrentSelectionForm
             throws Exception
     {
         super(title, items, ItemPaintableFactory.getInstance(), border, -3, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor);
-
-        this.isLargeText = border == CommandCurrentSelectionForm.GAME_MENU_BORDER && !AndroidUtil.isAndroid() && !J2MEUtil.isJ2ME();
 
         this.initAnimations();
         this.addAll(items);
@@ -277,62 +261,9 @@ public class CommandCurrentSelectionForm extends ScrollCurrentSelectionForm
     @Override
     public void paint(final Graphics graphics)
     {
-        final Font existingFont = graphics.getFont();
-        if (!this.isFontReady)
-        {
-            this.font = this.isLargeText ? this.createLargeFont(existingFont) : existingFont;
-            this.isFontReady = true;
-        }
-
-        if (this.isLargeText)
-        {
-            this.fontDebugFactory.setFont(this.font, graphics);
-        }
         this.myFontProcessor.process(graphics);
         super.paint(graphics);
-        if (this.isLargeText)
-        {
-            this.fontDebugFactory.setFont(existingFont, graphics);
-        }
     }    
-
-    /**
-     * Large enough to read on a monitor, but the buttons still fit beside each other
-     */
-    private Font createLargeFont(final Font existingFont)
-    {
-        final int width = this.rectangle.getWidth();
-        int textSize = DisplayInfoSingleton.getInstance().getLastHeight() / CommandCurrentSelectionForm.LARGE_TEXT_PART;
-        Font largeFont = existingFont;
-        boolean isFitting = false;
-        while (!isFitting && textSize > CommandCurrentSelectionForm.SMALLEST_LARGE_TEXT)
-        {
-            largeFont = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, textSize);
-            isFitting = this.getTextWidth(largeFont) < width;
-            textSize = textSize - 2;
-        }
-
-        if (!isFitting || largeFont.getHeight() < existingFont.getHeight())
-        {
-            return existingFont;
-        }
-        return largeFont;
-    }
-
-    private int getTextWidth(final Font largeFont)
-    {
-        final boolean isHorizontal = this.formType == FormTypeFactory.getInstance().HORIZONTAL_FORM;
-        final int size = this.size();
-        int total = 0;
-        int itemWidth;
-        for (int index = 0; index < size; index++)
-        {
-            //An item is up to half wider than its text
-            itemWidth = (largeFont.stringWidth(this.get(index).getLabel()) * 3 / 2) + this.border;
-            total = isHorizontal ? total + itemWidth : Math.max(total, itemWidth);
-        }
-        return total;
-    }
 
     /**
      * A filled button with the colors of the game and the text in its middle
@@ -348,7 +279,7 @@ public class CommandCurrentSelectionForm extends ScrollCurrentSelectionForm
         graphics.setColor(this.commandFormColors.getTextBasicColor().intValue());
         graphics.drawRect(x - offset, y - offset, width, height);
         item.paintUnselected(graphics,
-            x - offset + ((width - this.font.stringWidth(item.getLabel())) >> 1),
+            x - offset + ((width - graphics.getFont().stringWidth(item.getLabel())) >> 1),
             y - offset + ((height - item.getMinimumHeight()) >> 1));
         return this.scrollSelectionFormFormTypeItemIndexPaintable.paint(graphics, index, item, x, y);
     }

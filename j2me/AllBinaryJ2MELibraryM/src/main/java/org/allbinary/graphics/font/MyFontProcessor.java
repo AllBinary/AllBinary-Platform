@@ -41,6 +41,19 @@ public class MyFontProcessor {
         return MyFontProcessor.instance;
     }
 
+    private boolean fontLoaded = false;
+
+    /**
+     * @return true when the game draws its text with a font that it loaded, false for the font of the platform
+     */
+    public boolean isFontLoaded() {
+        return this.fontLoaded;
+    }
+
+    public void setFontLoaded(final boolean fontLoaded) {
+        this.fontLoaded = fontLoaded;
+    }
+
     public void process(final Graphics graphics) {
         
     }

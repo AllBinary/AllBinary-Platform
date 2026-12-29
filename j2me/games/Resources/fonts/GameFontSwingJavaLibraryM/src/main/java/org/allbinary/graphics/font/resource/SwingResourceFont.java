@@ -18,6 +18,7 @@ import java.awt.GraphicsEnvironment;
 import java.io.InputStream;
 
 import org.allbinary.data.resource.ResourceUtil;
+import org.allbinary.graphics.font.MyFontProcessor;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.string.CommonStrings;
 import org.microemu.device.DeviceFactory;
@@ -55,6 +56,7 @@ public class SwingResourceFont {
             //This is false when the font is installed on the computer, then the name finds that font.
             GraphicsEnvironment.getLocalGraphicsEnvironment().registerFont(font);
             J2SEFontManager.setFaceName(name);
+            MyFontProcessor.getInstance().setFontLoaded(true);
             ((J2SEFontManager) DeviceFactory.getDevice().getFontManager()).init();
         } catch (Exception e) {
             this.logUtil.put(CommonStrings.getInstance().EXCEPTION, this, this.INSTALL, e);
