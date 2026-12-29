@@ -55,7 +55,8 @@ public class MyFormUtil
         final Features features = Features.getInstance();
         final boolean isOpenGL = features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL);
         
-        final int TOTAL_CHAR_WIDTH = SWTJOGLProcessor.getInstance().isJOGL() && isOpenGL ? 2 : 3;
+        //A font that the game loads needs less extra width than the font of the platform
+        final int TOTAL_CHAR_WIDTH = (SWTJOGLProcessor.getInstance().isJOGL() && isOpenGL) || MyFontProcessor.getInstance().isFontLoaded() ? 2 : 3;
         final int width = MyFontProcessor.defaultStringWidth(font, TOTAL_CHAR_WIDTH);
 
         final PointFactory pointFactory = PointFactory.getInstance();

@@ -114,7 +114,7 @@ public class BasicPopupMenuPaintable extends Paintable implements UpdateMyFontIn
 
         int BORDER = 0;
         //AndroidUtil.isAndroid() && 
-        if(J2MEUtil.isHTML() || isOpenGL) {
+        if(J2MEUtil.isHTML() || isOpenGL || MyFontProcessor.getInstance().isFontLoaded()) {
             BORDER = MyFontProcessor.defaultCharWidth(font) / 2;
         } else if(AndroidUtil.isAndroid() || J2MEUtil.isJ2SE() || SWTUtil.isSWT) {
             BORDER = MyFontProcessor.defaultCharWidth(font);
