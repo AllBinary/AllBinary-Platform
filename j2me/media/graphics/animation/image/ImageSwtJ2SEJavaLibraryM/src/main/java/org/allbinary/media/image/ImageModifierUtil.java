@@ -76,11 +76,11 @@ public class ImageModifierUtil {
         final short g = basicColor.green;
         final short b = basicColor.blue;
 
-        final int width = image.getWidth();
-        final int height = image.getHeight();
-
         final ImageData imageData = newBufferedImage.getImageData();
         if (imageData.depth == 24) {
+            final int width = imageData.width;
+            final int height = imageData.height;
+            final int bytesPerPixel = imageData.depth / Byte.SIZE;
             //int ax;
             int rx;
             int gx;
@@ -90,7 +90,7 @@ public class ImageModifierUtil {
                 for (int index2 = 0; index2 < height; index2++) {
                     //ax = imageData.getAlpha(index,index2);
                     //pixel = imageData.getPixel(index, index2);
-                    index3 = (index2 * imageData.bytesPerLine) + (index * 4);
+                    index3 = (index2 * imageData.bytesPerLine) + (index * bytesPerPixel);
                     rx = (imageData.data[index3] & 0xFF) << 16;
                     gx = (imageData.data[index3 + 1] & 0xFF) << 8;
                     bx = (imageData.data[index3 + 2] & 0xFF);
