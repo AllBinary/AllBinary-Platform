@@ -43,7 +43,7 @@ public class BasicPlatormGeographicMapCellTypeFactory extends GeographicMapCellT
         this.maxTileId = maxTileId;
         
         //GeographicMapCellTypeFactory.getInstance().EMPTY_CELL_TYPE = 
-        new GeographicMapCellType(0, 0);
+        GeographicMapCellTypeFactory.getOrCreate(0);
         //new GeographicMapCellType(1);
         BasicPlatormGeographicMapCellType BLOCK_CELL_TYPE = BasicPlatormGeographicMapCellType.createType(1);
         BasicPlatormGeographicMapCellType JUMP_THRU_CELL_TYPE = BLOCK_CELL_TYPE;
@@ -82,8 +82,8 @@ public class BasicPlatormGeographicMapCellTypeFactory extends GeographicMapCellT
         this.JUMP_THRU_CELL_TYPE = JUMP_THRU_CELL_TYPE;
         this.LADDER_CELL_TYPE = LADDER_CELL_TYPE;
         
-        new GeographicMapCellType(this.maxTileId - 1, 0);
-        new GeographicMapCellType(this.maxTileId - 2, 0);
+        if (this.maxTileId >= 1) { GeographicMapCellTypeFactory.getOrCreate(this.maxTileId - 1); }
+        if (this.maxTileId >= 2) { GeographicMapCellTypeFactory.getOrCreate(this.maxTileId - 2); }
         
     }
 

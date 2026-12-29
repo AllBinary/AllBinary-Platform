@@ -26,7 +26,25 @@ public class GeographicMapCellTypeFactory
         return GeographicMapCellTypeFactory.instance;
     }
 
-    private final GeographicMapCellType[] geographicMapCellTypeArray = new GeographicMapCellType[512];  //512 should be the max tileid
+    private GeographicMapCellType[] geographicMapCellTypeArray = new GeographicMapCellType[512];
+
+    /** Terrain groups and map layers can intentionally share an existing tile ID. */
+    public static GeographicMapCellType getOrCreate(final int type) {
+        final GeographicMapCellTypeFactory registry = GeographicMapCellTypeFactory.getInstance();
+        return registry.resolveType(type);
+    }
+
+    private GeographicMapCellType resolveType(final int type) {
+        if (type < 0) { throw new IllegalArgumentException("Negative geographic cell type"); }
+        final GeographicMapCellType[] previous = this.geographicMapCellTypeArray;
+        if (type >= previous.length) {
+            final GeographicMapCellType[] expanded = new GeographicMapCellType[Math.max(type + 1, previous.length * 2)];
+            System.arraycopy(previous, 0, expanded, 0, previous.length);
+            this.geographicMapCellTypeArray = expanded;
+        }
+        if (this.geographicMapCellTypeArray[type] == null) { return new GeographicMapCellType(type, 0); }
+        return this.geographicMapCellTypeArray[type];
+    }
         
     public GeographicMapCellType get(int type)
     {

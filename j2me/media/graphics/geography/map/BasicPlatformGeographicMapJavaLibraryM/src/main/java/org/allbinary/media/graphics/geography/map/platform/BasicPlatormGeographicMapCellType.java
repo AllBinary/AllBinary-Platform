@@ -15,6 +15,7 @@ package org.allbinary.media.graphics.geography.map.platform;
 
 import org.allbinary.logic.math.SmallIntegerSingletonFactory;
 import org.allbinary.media.graphics.geography.map.GeographicMapCellType;
+import org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory;
 import org.allbinary.util.BasicArrayList;
 import org.allbinary.util.BasicArrayListS;
 
@@ -52,7 +53,7 @@ public class BasicPlatormGeographicMapCellType //extends GeographicMapCellType
         for(int index = 0; index < size; index++) {
             typeAsInteger = ((Integer) types.get(index));
             type = typeAsInteger.intValue();
-            new GeographicMapCellType(type, 0);
+            GeographicMapCellTypeFactory.getOrCreate(type);
             typeArray[index] = type;
         }
         
