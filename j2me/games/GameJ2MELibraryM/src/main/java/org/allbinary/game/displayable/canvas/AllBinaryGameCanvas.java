@@ -678,6 +678,15 @@ implements AllBinaryGameCanvasInterface, GameCanvasRunnableInterface,
         this.basicMotionGesturesHandler.removeListener(this.menuInputProcessor);
         this.gameKeyEventHandler.removeListener(this.menuInputProcessor);
 
+        //open() adds the popup menu processor, but while the menu is open menuInputProcessor is the main menu processor.
+        //Without this the event handlers keep the popup menu processor and with it this canvas.
+        final BasicMenuInputProcessor popupMenuInputProcessor = this.getPopupMenuInputProcessor();
+        if (popupMenuInputProcessor != this.menuInputProcessor)
+        {
+            this.basicMotionGesturesHandler.removeListener(popupMenuInputProcessor);
+            this.gameKeyEventHandler.removeListener(popupMenuInputProcessor);
+        }
+
         this.primaryPlayerQueue.clear();
         this.secondaryPlayerQueue.clear();
     }

@@ -142,6 +142,7 @@ public class DemoCanvas extends RunnableCanvas
     private Animation paintedSpecialAnimationInterface = SpecialAnimation.getInstance();
     private final FullScreenUtil fullScreenUtil = FullScreenUtil.getInstance();
     private AllBinaryGameCanvas gameCanvas = NullGameCanvas.getInstance();
+    private boolean demoEnded;
     
     private final HighScoresHelperBase highScoresHelper = new HighScoresHelper();
 
@@ -1106,8 +1107,13 @@ public class DemoCanvas extends RunnableCanvas
     }
     
     @Override
-    public void setRunning(boolean running) 
+    public void setRunning(final boolean running)
     {
+        if (running) {
+            synchronized (this) {
+                this.demoEnded = false;
+            }
+        }
         super.setRunning(running);
 
         try
@@ -1144,6 +1150,15 @@ public class DemoCanvas extends RunnableCanvas
 
     public void end() throws Exception
     {
+        // The stopping thread and the loop can both reach end(). Only one
+        // may remove listeners. Release the monitor before joining the game thread.
+        synchronized (this) {
+            if (this.demoEnded) {
+                return;
+            }
+            this.demoEnded = true;
+        }
+
         final ProgressCanvas progressCanvas = ProgressCanvasFactory.getInstance();
         final Features features = Features.getInstance();
         
