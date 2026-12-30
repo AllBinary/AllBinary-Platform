@@ -173,7 +173,9 @@ public class RaceTrackAdjacentDropCellPositionGenerator
             geographicMapCellPosition.getColumn(),
             geographicMapCellPosition.getRow());
 
-        if (randomGeographicMapCellPosition == null)
+        // A road without a free neighboring cell has no valid drop direction.
+        if (randomGeographicMapCellPosition == null
+                || randomGeographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)
         {
             return;
         }
