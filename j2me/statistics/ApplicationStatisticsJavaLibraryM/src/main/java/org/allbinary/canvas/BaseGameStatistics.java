@@ -14,7 +14,6 @@
 package org.allbinary.canvas;
 
 
-import org.allbinary.logic.communication.log.PreLogUtil;
 import org.allbinary.logic.math.PrimitiveLongSingleton;
 import org.allbinary.logic.math.ScaleFactorFactory;
 import org.allbinary.logic.string.StringMaker;

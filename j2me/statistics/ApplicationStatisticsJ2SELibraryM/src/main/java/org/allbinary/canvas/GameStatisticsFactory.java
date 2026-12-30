@@ -27,23 +27,30 @@ public class GameStatisticsFactory extends BaseGameStatistics
         return GameStatisticsFactory.instance;
     }
     
-    private StringMaker stringBuffer = new StringMaker();
+    private final StringMaker stringBuffer = new StringMaker();
+    private final Object lockObject = new Object();
     
     @Override
     //ActualPlatform
-    public void add(String string)
+    public void add(final String string)
     {
-        if(this.stringBuffer.length() > 12000)
+        synchronized (this.lockObject)
         {
-            this.stringBuffer.delete(0, this.stringBuffer.length());
-            this.stringBuffer.append("Old Stats Cleared");
+            if(this.stringBuffer.length() > 12000)
+            {
+                this.stringBuffer.delete(0, this.stringBuffer.length());
+                this.stringBuffer.append("Old Stats Cleared");
+            }
+            this.stringBuffer.append(string);
         }
-        this.stringBuffer.append(string);
     }
     
     //ActualPlatform
     public String toString()
     {
-        return new StringMaker().append(super.toString()).append(this.stringBuffer.toString()).toString();
+        synchronized (this.lockObject)
+        {
+            return new StringMaker().append(super.toString()).append(this.stringBuffer.toString()).toString();
+        }
     }
 }
