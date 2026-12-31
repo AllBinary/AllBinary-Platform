@@ -86,6 +86,8 @@ public class CustomTextBoxIndexedAnimation extends IndexedAnimation
             this.hasChanged = true;
             this.lastText = text;
             this.customTextBox.getTextFieldItem().setString(text);
+            // Typing goes on behind the assigned text.
+            this.customTextBox.getTextFieldItem().setCaretPosition(-1);
         }
 
 //        if(font != null) {
