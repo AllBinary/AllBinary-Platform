@@ -101,6 +101,20 @@ public class CustomTextBoxIndexedAnimation extends IndexedAnimation
         return this.customTextBox.getTextFieldItem().getString();
     }
 
+    public int getCaretPosition() {
+        return this.customTextBox.getTextFieldItem().getCaretPosition();
+    }
+
+    public void setCaretPosition(final int position) {
+        this.customTextBox.getTextFieldItem().setCaretPosition(position);
+    }
+
+    /** The place in the text that is nearest to so many pixels behind the left side of the box. */
+    public int getCaretPositionAt(final int x) {
+        // The box paints its text 2 pixels inside.
+        return this.customTextBox.getCaretPositionAt(x - 2);
+    }
+
     @Override
     public void onEventRaw(final int keyCode, final int deviceId, final boolean repeated) {
         this.customTextBox.onEventRaw(keyCode, deviceId, repeated);

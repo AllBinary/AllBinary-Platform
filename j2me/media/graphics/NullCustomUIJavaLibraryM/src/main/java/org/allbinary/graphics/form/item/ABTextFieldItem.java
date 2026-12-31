@@ -37,6 +37,13 @@ public class ABTextFieldItem extends ABTextItem
     public void setString(String string) {
     }
     
+    public int getCaretPosition() {
+        return 0;
+    }
+
+    public void setCaretPosition(int position) {
+    }
+
     public void setFocus(boolean state)
     {
     }

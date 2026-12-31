@@ -35,6 +35,7 @@ public class CustomTextBox extends GameCommandCanvas
     implements RawKeyEventListener
 {    
     private final ABTextFieldItem textFieldItem;
+    private final Font textFont;
 
     public CustomTextBox(final CommandListener cmdListener, final String label, final String text, 
         final int maxSize, final int constraints,
@@ -54,6 +55,7 @@ public class CustomTextBox extends GameCommandCanvas
         textFieldItem.setString(text);
         
         this.textFieldItem = textFieldItem;
+        this.textFont = font;
 
         //this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
         this.setTitle(label);
@@ -155,6 +157,21 @@ public class CustomTextBox extends GameCommandCanvas
         this.textFieldItem.paintXY(graphics, x, y);
     }
     
+    /** The place in the text that is nearest to so many pixels behind its start. */
+    public int getCaretPositionAt(final int x)
+    {
+        final String text = this.textFieldItem.getString();
+        int width = 0;
+        for (int index = 1; index <= text.length(); index++) {
+            final int nextWidth = this.textFont.stringWidth(text.substring(0, index));
+            if (x < (width + nextWidth) / 2) {
+                return index - 1;
+            }
+            width = nextWidth;
+        }
+        return text.length();
+    }
+
     public ABTextFieldItem getTextFieldItem()
     {
         return this.textFieldItem;
