@@ -16,6 +16,7 @@ package org.allbinary.game.layer.hud.basic;
 import javax.microedition.lcdui.Font;
 import javax.microedition.lcdui.Graphics;
 
+import org.allbinary.J2MEUtil;
 import org.allbinary.graphics.opengles.OpenGLFeatureUtil;
 
 import org.allbinary.game.graphics.hud.BasicHud;
@@ -97,8 +98,8 @@ public class VelocityWidget extends BasicHud
             //this.string = primitiveLongUtil.getString(this.velocity * 18);
             this.string = this.primitiveLongUtil.getCharArray(this.velocity * 18);
             
-            //I add one extra for open gl font issue
-            if(OpenGLFeatureUtil.getInstance().isAnyThreed())
+            //I add one extra for open gl font issue. A browser draws the HUD with its own fonts, and one extra would be an old digit.
+            if(!J2MEUtil.isHTML() && OpenGLFeatureUtil.getInstance().isAnyThreed())
             {
                 this.totalDigits = this.primitiveLongUtil.getCurrentTotalDigits() + 1;
             }
